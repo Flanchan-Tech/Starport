@@ -132,14 +132,14 @@
 ### Android（推荐）
 
 - 版本 **v0.7.2**（`versionCode 13`），要求 **Android 8.0+**（minSdk 26，targetSdk 37）；APK 约 **26.9 MB**。
-- 在 [GitHub Releases](https://github.com/Flanchan-Tech/Starport/releases) 下载 `starport-0.7.2-android.apk`，安装前可先校验 SHA-256：
+- APK 体积超过仓库常规管理范围，因此不进入 Git 历史，计划通过 [GitHub Releases](https://github.com/Flanchan-Tech/Starport/releases) 分发；**发布附件尚未上传**，现阶段可按下方「从源码构建 Android APK」生成。构建说明见 [release/README.md](release/README.md)。
+- 本地构建产物 `release/starport-0.7.2-android.apk` 的 SHA-256：
 
 ```text
 48bb5f09eed459a05c803a6c2e4ecb98c33ef1994fbd386eccf612f712c70a9b  starport-0.7.2-android.apk
 ```
 
-- APK 体积超过仓库常规管理范围，因此不进入 Git 历史，只通过 Releases 分发；构建说明见 [release/README.md](release/README.md)。
-- 当前签名使用的是开发期演示证书，公开分发前会轮换新密钥（见 [docs/GITHUB_READINESS.md](docs/GITHUB_READINESS.md)）。
+- 当前签名使用的是开发期演示证书，**公开分发前需先轮换新密钥**（见 [docs/GITHUB_READINESS.md](docs/GITHUB_READINESS.md)）。
 
 ### Web 开发运行
 
