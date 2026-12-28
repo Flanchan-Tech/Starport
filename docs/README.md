@@ -2,7 +2,8 @@
 
 | 文档 | 内容 |
 | --- | --- |
-| [`../README.md`](../README.md) | 项目总览、功能、构建、安装 |
+| [`../README.md`](../README.md) | GitHub 首页：项目介绍、功能亮点、截图、下载与构建 |
+| [`PROJECT_REFERENCE.md`](PROJECT_REFERENCE.md) | 旧版详细技术参考（功能细节、数据口径、构建与验证记录） |
 | [`APP_STATUS.md`](APP_STATUS.md) | 当前版本、功能、数据、验证与待办盘点 |
 | [`AUTO_UPDATE_AUDIT.md`](AUTO_UPDATE_AUDIT.md) | 自动更新矩阵、本次源站审计、42Kit 自动更新结论 |
 | [`REPO_STRUCTURE.md`](REPO_STRUCTURE.md) | 仓库目录、平台边界、命令 |

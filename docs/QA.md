@@ -86,7 +86,7 @@
 - 设置页顶部有四个语言选项（简体中文 / 繁體中文 / English / 日本語）；语言按钮名称始终保持母语原文，不随界面语言翻译。
 - English 切换后：底栏 `Home / Ships / Loadout / Codex / Me`，页面标题 `Starport · Star Citizen Companion`，`<html lang="en">`；刷新后保持；`starport.language.v1 === "en"`。
 - English 下 `/ships`、`/calculator?ship=…`、`/me` 的正文与 `placeholder`/`aria-label`/`title`/`alt` 属性均无未翻译中文；设置页属性也无残留。繁體中文切换后底栏为 `首頁 / 艦船 / 配裝 / 圖鑑 / 我的`，设置页为「外觀與設定」；日本語为 `ホーム / 艦船 / ロードアウト / 図鑑 / マイ`、`外観と設定`、`Starport · Star Citizen コンパニオン`。
-- 关于区：简体显示「软件版本 v0.7.2」「GitHub 地址 github.com/Flanchan-Tech」，链接指向 `https://github.com/Flanchan-Tech` 且 `target=_blank`；English/日本語下对应标签本地化。
+- 关于区：简体显示「软件版本 v0.7.2」「GitHub 地址 github.com/Flanchan-Tech/Starport」，链接指向 `https://github.com/Flanchan-Tech/Starport` 且 `target=_blank`；English/日本語下对应标签本地化。2026-12-28 仓库公开后测试断言同步改为仓库地址（`tests/qa-profile-i18n.mjs`、`tests/webview-cdp-profile.mjs`）。
 - 本地舰长档案：默认名「舰长」；点击「编辑档案」打开 BottomSheet；名字改为「星港测试舰长」并选择火箭预设头像后保存到 `starport.profile.v1`；刷新后恢复。
 - 头像上传：选择一张本机 JPG，预览为 256×256 裁剪图，保存后以 JPEG data URL 存在 `starport.profile.v1`，刷新后仍显示；结果文件记录了 17,871 字节的压缩头像。
 - 用户自定义名字在切到 English 后保持「星港测试舰长」，不被界面翻译；English 下档案编辑器的标题/字段/按钮均已本地化。
@@ -172,10 +172,10 @@
 ## 4. Android 构建、签名与原生 WebView 验证
 
 - 构建：`gradlew.bat assembleRelease --no-daemon`（JDK 25，Android SDK Platform 37 / Build-Tools 37，AGP 9.4.1，Gradle 9.8.2）；中文路径工程已配置 `android.overridePathCheck=true`。
-- 产物：`release/starport-0.7.2-android.apk`，26,968,818 字节（约 26.9 MB）；`applicationId=com.starport.companion`，`versionName=0.7.2`，`versionCode=13`，`minSdk=26`，`targetSdk=37`，`application-label=星港`。
-- 签名：`apksigner verify --verbose --print-certs` 通过（APK Signature Scheme v2，证书 `CN=Starport Companion, OU=Mobile, O=Starport, L=Shanghai, ST=Shanghai, C=CN`）。APK SHA-256：`59663310c3755a37887ff64cae946b5b77fa870f68a77b71fe709452feeacd61`。
+- 产物：`release/starport-0.7.2-android.apk`，26,969,022 字节（约 26.9 MB）；`applicationId=com.starport.companion`，`versionName=0.7.2`，`versionCode=13`，`minSdk=26`，`targetSdk=37`，`application-label=星港`。
+- 签名：`apksigner verify --verbose --print-certs` 通过（APK Signature Scheme v2，证书 `CN=Starport Companion, OU=Mobile, O=Starport, L=Shanghai, ST=Shanghai, C=CN`）。APK SHA-256：`48bb5f09eed459a05c803a6c2e4ecb98c33ef1994fbd386eccf612f712c70a9b`。
 - 两台设备：Android 16（API 36）x86_64 模拟器（无硬件 GPU，视口 540×1100 / density 210）与 **Xiaomi 13（M2102K1G，Android 13，1080×2400，density 396）** 真机；真机由 v0.5.1 通过 `adb install -r` 覆盖升级，v0.7.2 安装在两台设备上。
-- 2026-12-28 仓库整理后，Android 工程移到 `platforms/android/` 并从这里重新执行 `npm run build`、`npx cap sync android` 与 `gradlew assembleRelease`，产物刷新为上述哈希；下方原生 QA 结果来自同一 v0.7.2 应用代码在目录迁移前的签名包，迁移后已重新执行浏览器首页/路线图/中文映射专项和构建验证。
+- 2026-12-28 仓库整理后，Android 工程移到 `platforms/android/` 并从这里重新执行 `npm run build`、`npx cap sync android` 与 `gradlew assembleRelease`；随后为接入 GitHub 仓库链接（`src/lib/about.ts`）再次构建，产物刷新为上述哈希。下方原生 QA 结果来自同一 v0.7.2 应用代码在目录迁移前的签名包；迁移后已重新执行浏览器首页/路线图/中文映射专项与构建验证，并将 GitHub 链接相关测试断言更新为 `https://github.com/Flanchan-Tech/Starport`。
 
 ### 4.1 原生首页 / 图鉴 QA（`tests/webview-cdp-home.mjs`）
 
@@ -219,7 +219,7 @@
 
 设备上实测通过（测试结束把 WebView localStorage 恢复到进入前状态）：
 
-- 设置页四个语言选项完整；简体默认选中；关于区显示「软件版本 v0.7.2」「GitHub 地址 github.com/Flanchan-Tech」，GitHub 链接 `href` 正确。
+- 设置页四个语言选项完整；简体默认选中；关于区显示「软件版本 v0.7.2」「GitHub 地址 github.com/Flanchan-Tech」（该轮原生测试包所用链接；2026-12-28 后关于页已改为 `github.com/Flanchan-Tech/Starport`，浏览器断言与 APK 同步更新），GitHub 链接 `href` 正确。
 - English 切换后底栏 `Home / Ships / Loadout / Codex / Me`、设置页标题与关于条目变为英文；写入 localStorage 并在重载后保持；繁體中文、日本語切换与对应底栏/设置文本均正确；返回简体后自定义档案名不被翻译。
 - `/me` 在 English 下默认名为 `Captain`；BottomSheet 标题为 `Edit captain profile`；改名为 `Captain Vega`、点选火箭预设头像并保存到 `starport.profile.v1`；重载后头像与名字保持。
 - 语言切换不改动用户自己填写的名字；原生 `<html lang>`、页面标题与 DOM 文本在 Android WebView 中同步；没有 JS 异常。
@@ -282,7 +282,7 @@
 - 自动更新只更新 erkul 数据，蓝图/任务/UEX 快照不更新（首页统计条是独立的来源总量刷新，见上条）；Android 8–12 未测试；当前测试设备为 Android 13（Xiaomi 13）与 Android 16 模拟器。正式上架前建议将 `capacitor.config.ts` 的 `webContentsDebuggingEnabled` 设为 `false` 并重新构建。
 - **多语言范围**：英文/日文 UI、按钮、提示、数据标签随语言切换；日本語下游戏数据保持英文原文，不逐句日译；繁體中文对整段中文内容做 OpenCC 转换。v0.7.1 起，简体 / 繁體中文使用 42Kit global.ini 映射显示游戏名称、任务、蓝图、矿石与地点（覆盖见 `docs/findings/chinese-localization.md`）；English / 日本語 仍保持英文游戏数据。语言选项的母语名称不翻译。翻译字典是离线随包的，不依赖在线翻译服务。
 - **本地舰长档案**：名字和头像只存本机 `starport.profile.v1`；头像上传会裁为 256×256，清除应用数据/卸载会丢失；名字上限 24 个字符。默认名随界面语言（舰长/Captain/艦長），自行填写的名字不会被翻译。
-- **GitHub 地址**：当前无公开项目仓库，设置条目指向 `https://github.com/Flanchan-Tech`（账号主页）；如在 `src/lib/about.ts` 替换为仓库地址，请重新构建并更新本记录。软件版本从同一文件读取。
+- **GitHub 地址**：设置条目指向项目仓库 `https://github.com/Flanchan-Tech/Starport`（`src/lib/about.ts` 的 `APP_GITHUB_URL`）；2026-12-28 替换地址后已重新构建 APK 并刷新本记录中的哈希。软件版本从同一文件读取。
 - **配装管理 / 分享 / 购物清单**：方案只在本机 `starport.loadouts.v1`（最多 30 套，按配置去重）；`SP1:` 是未加密的 Base64URL JSON，只含与原厂不同的挂点、部件、手动供电、SCM/NAV 模式、系统开关与空槽；导入时不兼容项回退原厂。购物清单是逐项差集，不含价格、库存或采购路线（当前 UEX 行情数据未接入该弹层）。输入名称为空时保存为「舰船名 · 爆发 DPS」。
 - **电力模拟（v0.6.2）**：支持 SCM/NAV、系统与单件断电、空槽和 2–3 台动力并联；不模拟组件损伤/耐久、继电器/保险丝、电力节流、完整热容/热传导与武器电容曲线；3 台以上并联效率用近似系数（3 台 ×0.55、4 台及以上 ×0.5），少数舰船（如 Scorpius Antares）与通用曲线的差异未做特例；本机 LIVE 4.10.0 文件仅作只读版本核对，规则核对主要基于 5.0 数据与公开 API，详见 `docs/findings/power-network.md`。
 - **贸易航线（v0.7.0）**：UEX 2026-12-24 常见单程航线的离线快照（7,730 条）；搜索为束搜索而非全量穷举；不含燃料、时间、风险、货柜限制，且不参与自动更新。仅安全区按排除 Pyro 定义。

@@ -110,11 +110,11 @@ try {
   );
   check(
     "version and GitHub rows are visible",
-    rowsZh.includes("软件版本") && rowsZh.includes("v0.7.2") && rowsZh.includes("GitHub 地址") && rowsZh.includes("github.com/Flanchan-Tech"),
+    rowsZh.includes("软件版本") && rowsZh.includes("v0.7.2") && rowsZh.includes("GitHub 地址") && rowsZh.includes("github.com/Flanchan-Tech/Starport"),
     rowsZh,
   );
   const github = await evalJS(`document.querySelector('.about-row-link')?.getAttribute('href') || ''`);
-  check("GitHub row links to the configured address", github === "https://github.com/Flanchan-Tech", github);
+  check("GitHub row links to the configured address", github === "https://github.com/Flanchan-Tech/Starport", github);
 
   // English
   await evalJS(`document.querySelectorAll('.language-option')[2].click(); true`);

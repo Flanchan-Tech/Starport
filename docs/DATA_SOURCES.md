@@ -228,7 +228,7 @@ _research/
 - 界面语言字典位于 `src/i18n/locales/en.json` / `ja.json`，随 APK 离线打包；繁體中文使用 `opencc-js` 在浏览器/WebView 内做 s2twp 转换，不请求在线翻译服务。界面语言选择与 `starport.language.v1` 保存在本机。
 - 渲染时以中文源文为键，DOM 文本节点/属性在运行时替换；舰船数据的长描述在 English / 日本語 界面回退为游戏原始英文文本，数据标签（舰船角色、制造商、UEX 分类、部件标签等）也在翻译字典内。
 - 本地舰长档案（名字、预设或上传头像）保存在 `starport.profile.v1`；上传头像裁为 256×256 后以 JPEG data URL 保存。该档案不上传、不参与任何数据请求。
-- 软件版本与 GitHub 地址来自 `src/lib/about.ts`；当前 GitHub 条目指向 `https://github.com/Flanchan-Tech`。
+- 软件版本与 GitHub 地址来自 `src/lib/about.ts`；当前 GitHub 条目指向项目仓库 `https://github.com/Flanchan-Tech/Starport`。
 - 翻译字典的生成脚本与原始字符串抽取脚本是开发工具，不参与运行时请求；它们只在维护 UI 文案时使用。
 
 ## 7. 蓝图制造台与品质模型（v0.6）

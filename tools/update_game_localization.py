@@ -59,7 +59,7 @@ def download(url: str, destination: Path, etag: str | None = None) -> dict:
         temp_path = destination.with_name(destination.name + f".{os.getpid()}.part")
         try:
             headers = {
-                "User-Agent": "StarportLocalizationUpdater/1.0 (+https://github.com/Flanchan-Tech)",
+                "User-Agent": "StarportLocalizationUpdater/1.0 (+https://github.com/Flanchan-Tech/Starport)",
                 "Accept": "application/octet-stream",
             }
             if etag and destination.exists():

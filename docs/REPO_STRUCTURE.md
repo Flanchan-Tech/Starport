@@ -26,6 +26,7 @@ starport/
 ├─ docs/
 │  ├─ APP_STATUS.md
 │  ├─ AUTO_UPDATE_AUDIT.md
+│  ├─ PROJECT_REFERENCE.md   # 旧版详细 README（历史参考）
 │  ├─ REPO_STRUCTURE.md
 │  ├─ WINDOWS_PLAN.md
 │  ├─ GITHUB_READINESS.md

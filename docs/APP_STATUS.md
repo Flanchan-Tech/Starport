@@ -9,7 +9,7 @@
 | Web 核心 | 根目录 `src/` + Vite + React 19 + TypeScript；E2E 与数据校验脚本已移到 `tests/`、`tools/` |
 | Windows | **仅脚手架**：`platforms/windows/` 为 Tauri 2 目录与配置，所在机器无 Rust，因此尚未编译验证；见 `docs/WINDOWS_PLAN.md` |
 | Android 壳 | 从旧根目录 `android/` 移到 `platforms/android/`；`capacitor.config.ts` 设置 `android.path = "platforms/android"`；已从新路径重新构建成功 |
-| 仓库 | 尚未有 GitHub 远端；已按 GitHub 上传做目录、忽略规则、CI/Actions、协作模板准备 |
+| 仓库 | 已推送至 GitHub `main`：<https://github.com/Flanchan-Tech/Starport>（2026-12-28）；仓库整理、忽略规则、CI/Actions、协作模板与宣传版 README 均已提交 |
 
 ## 2. 功能面
 
@@ -46,5 +46,5 @@
 - **自动更新缺口**：蓝图/任务/UEX 明细、贸易/采矿/维克洛/新闻没有自动更新；首页只给总数。需要按 `docs/AUTO_UPDATE_AUDIT.md` 的优先级补数据包/定时脚本。
 - **汉化**：42Kit 构建期更新已自动化；运行期热更新尚未实现，需公开托管派生映射后再做。
 - **Windows**：Tauri 脚手架未编译；共享代码仍有 2 处 Capacitor 直接调用（`rsi.ts`、`liveCounts.ts`），需要平台适配层；汉化注入/设置/日志功能尚未落地。
-- **发布**：APK 被 `.gitignore` 排除，应走 GitHub Releases；`platforms/android` 的 release build 需要本地 JDK/Android SDK/签名配置。
+- **发布**：APK 被 `.gitignore` 排除，应走 GitHub Releases；`platforms/android` 的 release build 需要本地 JDK/Android SDK/签名配置。当前 APK（`48bb5f09…`）已包含指向 GitHub 仓库的关于页链接，但尚未上传为 Release 资产。
 - **体积**：数据快照、图片、i18n 映射与 42Kit 文件较大；`_research`/`node_modules`/`dist`/APK 不应进入 git。 

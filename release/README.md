@@ -6,8 +6,8 @@ Binary release files are intentionally ignored by git (see the repository
 ## Android v0.7.2
 
 - Local artifact in this workspace: `release/starport-0.7.2-android.apk`
-- SHA-256: see `release/starport-0.7.2-android.apk.sha256` (`59663310c3755a37887ff64cae946b5b77fa870f68a77b71fe709452feeacd61`)
-- Size: 26,968,818 bytes
+- SHA-256: see `release/starport-0.7.2-android.apk.sha256` (`48bb5f09eed459a05c803a6c2e4ecb98c33ef1994fbd386eccf612f712c70a9b`)
+- Size: 26,969,022 bytes
 - `versionCode 13`, `versionName 0.7.2`, `applicationId com.starport.companion`
 - Rebuilt on 2026-12-28 from the relocated `platforms/android/` project; signature verifies with APK Signature Scheme v2.
 - Build from the new platform layout:

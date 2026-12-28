@@ -72,13 +72,13 @@ try {
   check(
     "settings shows software version and GitHub entries",
     zhRows.some((text) => text.includes("软件版本") && text.includes("v0.7.2")) &&
-      zhRows.some((text) => text.includes("GitHub 地址") && text.includes("github.com/Flanchan-Tech")),
+      zhRows.some((text) => text.includes("GitHub 地址") && text.includes("github.com/Flanchan-Tech/Starport")),
     zhRows.join(" | "),
   );
   const github = page.locator(".about-row-link");
   check(
     "GitHub entry links to the configured GitHub address",
-    (await github.getAttribute("href")) === "https://github.com/Flanchan-Tech" &&
+    (await github.getAttribute("href")) === "https://github.com/Flanchan-Tech/Starport" &&
       (await github.getAttribute("target")) === "_blank",
     await github.getAttribute("href"),
   );
@@ -90,7 +90,7 @@ try {
   check(
     "English settings show version and GitHub rows",
     enRows.some((text) => text.includes("Software version") && text.includes("v0.7.2")) &&
-      enRows.some((text) => text.includes("GitHub address") && text.includes("github.com/Flanchan-Tech")),
+      enRows.some((text) => text.includes("GitHub address") && text.includes("github.com/Flanchan-Tech/Starport")),
     enRows.join(" | "),
   );
   check(
@@ -177,7 +177,7 @@ try {
   check(
     "Japanese settings show version and GitHub rows",
     jaRows.some((text) => text.includes("ソフトウェアバージョン") && text.includes("v0.7.2")) &&
-      jaRows.some((text) => text.includes("GitHub アドレス") && text.includes("github.com/Flanchan-Tech")),
+      jaRows.some((text) => text.includes("GitHub アドレス") && text.includes("github.com/Flanchan-Tech/Starport")),
     jaRows.join(" | "),
   );
   check(
