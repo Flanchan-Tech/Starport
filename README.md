@@ -21,6 +21,7 @@
 | `docs/findings/mining.md` | 采矿装备数据、破岩模型与求解器核对 |
 | `docs/findings/chinese-localization.md` | 42Kit global.ini 中文映射、覆盖范围与限制 |
 | `docs/findings/home-feeds.md` | 首页路线图与众筹里程碑的数据来源、口径与限制 |
+| `docs/README.md` | 文档索引 |
 | `docs/APP_STATUS.md` | 当前版本功能、数据状态与待办盘点 |
 | `docs/AUTO_UPDATE_AUDIT.md` | 各数据源自动更新能力与本次源站审计结果 |
 | `docs/REPO_STRUCTURE.md` | 当前目录规划、平台边界与命令入口 |
