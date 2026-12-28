@@ -1,0 +1,110 @@
+{
+  "checks": [
+    {
+      "name": "standard codex shows the non-Wikelo ship count",
+      "pass": true,
+      "detail": "飞船百科 | 250 SHIPS | 全部舰船 250 / 维克洛 76"
+    },
+    {
+      "name": "normal mode lists standard ships",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Wikelo ships are absent from the normal ship search",
+      "pass": true,
+      "detail": "星港 02 / SHIP DATABASE 飞船百科 从起源跃动到圣盾动力，查规格、硬点、价格与购买地点；维克洛特别版已移入上方「维克洛」图鉴。 250 SHIPS 全部舰船 250 维克洛 76 全部 250 战斗 113 运输 37 探"
+    },
+    {
+      "name": "Wikelo tab switches title, count and URL",
+      "pass": true,
+      "detail": "维克洛图鉴 | 76 EXCHANGES | http://127.0.0.1:5173/ships?view=wikelo"
+    },
+    {
+      "name": "all 76 active exchanges are listed",
+      "pass": true,
+      "detail": "76"
+    },
+    {
+      "name": "47 vehicle exchanges expose detail links including 8 base fallbacks",
+      "pass": true,
+      "detail": "47 links, 8 base"
+    },
+    {
+      "name": "type filters show 47 vehicles, 24 equipment and 5 favors",
+      "pass": true,
+      "detail": "全部 76 | 载具 47 | 武器 11 | 护甲 10 | 装备 3 | 恩惠 / 货币 5"
+    },
+    {
+      "name": "source credit is visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "search finds a newer special without independent ship data",
+      "pass": true,
+      "detail": "飞船 声望 +20 未来 脉冲 维克洛特别版 脉冲升级版 需要：4x Wikelo Favor 基础载具详情 兑换详情"
+    },
+    {
+      "name": "base fallback link opens the base vehicle detail",
+      "pass": true,
+      "detail": "脉冲 | http://127.0.0.1:5173/ships/48415834-ac12-4c28-ad01-7c210f30c2da"
+    },
+    {
+      "name": "special-link opens the dedicated Wikelo ship record",
+      "pass": true,
+      "detail": "武藏 财运 维克洛特别版 | http://127.0.0.1:5173/ships/b8a2669a-76cb-497c-9090-6ff9a173b220"
+    },
+    {
+      "name": "search covers recipes/rewards (Kopion)",
+      "pass": true,
+      "detail": "2"
+    },
+    {
+      "name": "exchange detail sheet shows rewards, materials and reputation",
+      "pass": true,
+      "detail": "南船座 木筏 维克洛工作特别版 飞船 · 准备好要木筏了？ 飞船 声望 +30 载具详情 可兑换奖励 南船座 木筏 维克洛工作特别版 所需材料 8x Wikelo Favor 10x Irradiated Valakkar Fang (Adult) 20x Irradiated "
+    },
+    {
+      "name": "currency filter lists the five favor exchanges",
+      "pass": true,
+      "detail": "5 | 恩惠 / 货币 维克洛的人情 虫子部位换人情？ 需要：12x Irradiated Valakkar Pearl (Grade AA) 兑换详情"
+    },
+    {
+      "name": "vehicle filter lists all 47 vehicle exchanges",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "all filter returns to 76 exchanges",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "empty search state offers to clear filters",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "clearing filters restores all 76 exchanges",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "English Wikelo page has no untranslated UI text",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "English Wikelo page has no untranslated attributes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no JavaScript errors were logged",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "errors": []
+}

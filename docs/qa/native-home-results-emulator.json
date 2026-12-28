@@ -1,0 +1,282 @@
+{
+  "ranAt": "2026-12-25T11:34:16.231Z",
+  "apk": "0.7.2",
+  "device": "Android 16 emulator (540x1100, density 210)",
+  "checks": [
+    {
+      "name": "native platform is Android",
+      "pass": true,
+      "detail": "android"
+    },
+    {
+      "name": "native HTTP bridge reads official RSI status",
+      "pass": true,
+      "detail": "{\"status\":200,\"hasPU\":true,\"len\":1031}"
+    },
+    {
+      "name": "hero was fetched live on device",
+      "pass": true,
+      "detail": "RSI 官网头图 · Alpha 5.0: New Horizons | https://media.robertsspaceindustries.com/6tsdq9b4x38ee/mp4_1280.mp4"
+    },
+    {
+      "name": "hero cache exists after the native fetch",
+      "pass": true,
+      "detail": "https://robertsspaceindustries.com/alexandria/html/66ba3a79d3b2d7b9af54e278/6b2aa424a7ff9b3135c595cd/r-mjnBw65qBbA4QNYXibrXgcqLU-en-mxywypgj-3988865a"
+    },
+    {
+      "name": "section order: news → ship → events → status → roadmap → crowdfunding",
+      "pass": true,
+      "detail": "最新情报 / 今日舰船 / 活动日程 / 服务器状态 / 开发路线图 / 众筹里程碑"
+    },
+    {
+      "name": "native official roadmap renders live + next release from RSI API",
+      "pass": true,
+      "detail": "{\"live\":\"LIVE 5.0\",\"next\":\"5.1\",\"nextMeta\":\"Q1 2027 · 8 项计划特性\",\"later\":\"Star Citizen 1.0\",\"roundup\":\"Roadmap Roundup · 12/16/2026\",\"cache\":true}"
+    },
+    {
+      "name": "native crowdfunding renders total, milestone and supporters from Wiki API",
+      "pass": true,
+      "detail": "{\"total\":\"$1,099,141,069\",\"milestone\":\"$1.1B\",\"remaining\":\"还差 $858,93199.1%\",\"supporters\":\"6,803,201\",\"bars\":3,\"cache\":true}"
+    },
+    {
+      "name": "navigation terminal removed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "stats strip is back under the hero, bridging the news transition",
+      "pass": true,
+      "detail": "home-hero → home-stats glass → page-pad home-body; heroBottom=604.5238037109375, statsTop=558.5238037109375, newsTop=653.8333740234375"
+    },
+    {
+      "name": "stats strip shows four auto-refreshed counts",
+      "pass": true,
+      "detail": "{\"labels\":[\"收录舰船\",\"UEX 物品\",\"制造蓝图\",\"交易商品\"],\"values\":[\"291\",\"7,938\",\"1,634\",\"209\"],\"cache\":{\"uexItems\":7938,\"blueprints\":1634,\"commodities\":209,\"fetchedAt\":1798198431649}}"
+    },
+    {
+      "name": "today's ship has DPS / specs / shuffle actions",
+      "pass": true,
+      "detail": "DPS 配装 · 完整规格 · 换一艘"
+    },
+    {
+      "name": "shuffle changes today's ship",
+      "pass": true,
+      "detail": "魔像 → 魔像 OX"
+    },
+    {
+      "name": "favorite button saves a ship on device",
+      "pass": true,
+      "detail": "{\"pressed\":\"true\",\"saved\":1}"
+    },
+    {
+      "name": "four festival cards are rendered",
+      "pass": true,
+      "detail": "光灯节、Red、Invictus、Foundation"
+    },
+    {
+      "name": "festival cards include Luminalia / Red Festival / Invictus / Foundation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "festival icons loaded on device",
+      "pass": true,
+      "detail": "[true,true,true,true]"
+    },
+    {
+      "name": "ongoing festivals show remaining days; upcoming festivals show days from now",
+      "pass": true,
+      "detail": "[{\"active\":true,\"text\":\"进行中 光灯节 Luminalia 2956 还剩 18 天 2026.12.11 – 1.12\"},{\"active\":false,\"text\":\"火红节 Red Festival 2957 距今 43 天 2027.2.6 – 2.20\"},{\"active\":false,\"text\":\"舰队周 Invictus Launch Week 2957 距今 139 天 2027.5.13 – 5.26\"},{\"active\":false,\"text\":\"奠基节 Foundation Festival 2957 距今 188 天 2027.7.1 – 7.13\"}]"
+    },
+    {
+      "name": "active festival is marked",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "festival cards use a 2-column grid",
+      "pass": true,
+      "detail": "2"
+    },
+    {
+      "name": "server status shows three systems",
+      "pass": true,
+      "detail": "持续性宇宙 Persistent Universe 运行正常 | 官网 RSI Platform · 网站 / 启动器 运行正常 | 战斗竞技场 Arena Commander 运行正常"
+    },
+    {
+      "name": "server status labels PU / website / Arena Commander",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "server status has a live summary",
+      "pass": true,
+      "detail": "全部系统运行正常"
+    },
+    {
+      "name": "server status fetched live on device",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "图鉴 opens the real database page",
+      "pass": true,
+      "detail": "资料库: 蓝图 1,634 / 任务 717 / 物品 7,813"
+    },
+    {
+      "name": "database exposes the UEX item codex entry",
+      "pass": true,
+      "detail": "UEX ITEM CODEX 今日 UEX 物品图鉴 7,813 件物品 · 66 个分类 进入"
+    },
+    {
+      "name": "UEX entry opens the codex",
+      "pass": true,
+      "detail": "UEX 物品图鉴, 66"
+    },
+    {
+      "name": "图鉴 tab stays active on UEX",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no JavaScript exceptions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no network error logs",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "passed": 29,
+  "total": 29,
+  "details": {
+    "platform": "android",
+    "hero": {
+      "feed": "RSI 官网头图 · Alpha 5.0: New Horizons",
+      "video": "https://media.robertsspaceindustries.com/6tsdq9b4x38ee/mp4_1280.mp4",
+      "cache": {
+        "hero": {
+          "title": "Alpha 5.0: New Horizons",
+          "description": "The Future of Nyx",
+          "videoUrl": "https://media.robertsspaceindustries.com/6tsdq9b4x38ee/mp4_1280.mp4",
+          "posterUrl": "https://media.robertsspaceindustries.com/6dm8vd35qr5tz/source.jpg",
+          "link": "https://robertsspaceindustries.com/en/comm-link/transmission/21460-Alpha-50-New-Horizons",
+          "fetchedAt": 1798198430762
+        },
+        "contentUrl": "https://robertsspaceindustries.com/alexandria/html/66ba3a79d3b2d7b9af54e278/6b2aa424a7ff9b3135c595cd/r-mjnBw65qBbA4QNYXibrXgcqLU-en-mxywypgj-3988865a",
+        "checkedAt": 1798198430762
+      }
+    },
+    "sectionOrder": [
+      "最新情报",
+      "今日舰船",
+      "活动日程",
+      "服务器状态",
+      "开发路线图",
+      "众筹里程碑"
+    ],
+    "roadmap": {
+      "live": "LIVE 5.0",
+      "next": "5.1",
+      "nextMeta": "Q1 2027 · 8 项计划特性",
+      "later": "Star Citizen 1.0",
+      "roundup": "Roadmap Roundup · 12/16/2026",
+      "cache": true
+    },
+    "campaign": {
+      "total": "$1,099,141,069",
+      "milestone": "$1.1B",
+      "remaining": "还差 $858,93199.1%",
+      "supporters": "6,803,201",
+      "bars": 3,
+      "cache": true
+    },
+    "stats": {
+      "direct": [
+        "home-hero",
+        "home-stats glass",
+        "page-pad home-body"
+      ],
+      "labels": [
+        "收录舰船",
+        "UEX 物品",
+        "制造蓝图",
+        "交易商品"
+      ],
+      "values": [
+        "291",
+        "7,938",
+        "1,634",
+        "209"
+      ],
+      "cache": {
+        "uexItems": 7938,
+        "blueprints": 1634,
+        "commodities": 209,
+        "fetchedAt": 1798198431649
+      },
+      "heroBottom": 604.5238037109375,
+      "statsTop": 558.5238037109375,
+      "statsBottom": 627.8333282470703,
+      "newsTop": 653.8333740234375
+    },
+    "featuredBefore": "魔像",
+    "featuredActions": [
+      "DPS 配装",
+      "完整规格",
+      "换一艘"
+    ],
+    "featuredAfter": "魔像 OX",
+    "favorite": {
+      "pressed": "true",
+      "saved": 1
+    },
+    "events": [
+      {
+        "text": "进行中 光灯节 Luminalia 2956 还剩 18 天 2026.12.11 – 1.12",
+        "active": true,
+        "imageLoaded": true
+      },
+      {
+        "text": "火红节 Red Festival 2957 距今 43 天 2027.2.6 – 2.20",
+        "active": false,
+        "imageLoaded": true
+      },
+      {
+        "text": "舰队周 Invictus Launch Week 2957 距今 139 天 2027.5.13 – 5.26",
+        "active": false,
+        "imageLoaded": true
+      },
+      {
+        "text": "奠基节 Foundation Festival 2957 距今 188 天 2027.7.1 – 7.13",
+        "active": false,
+        "imageLoaded": true
+      }
+    ],
+    "statusRows": [
+      "持续性宇宙 Persistent Universe 运行正常",
+      "官网 RSI Platform · 网站 / 启动器 运行正常",
+      "战斗竞技场 Arena Commander 运行正常"
+    ],
+    "statusSummary": "全部系统运行正常",
+    "database": {
+      "title": "资料库",
+      "tabs": [
+        "蓝图 1,634",
+        "任务 717",
+        "物品 7,813"
+      ]
+    },
+    "uexEntry": "UEX ITEM CODEX 今日 UEX 物品图鉴 7,813 件物品 · 66 个分类 进入",
+    "uex": {
+      "title": "UEX 物品图鉴",
+      "categories": 66
+    },
+    "exceptions": [],
+    "networkLogErrors": []
+  },
+  "cdpExceptions": [],
+  "networkLogErrors": []
+}

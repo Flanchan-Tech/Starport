@@ -1,0 +1,141 @@
+{
+  "checks": [
+    {
+      "name": "two power plants derate to 0.6 each (Asgard 24 segments)",
+      "pass": true,
+      "detail": "电力分配 自动分配 · 参照 erkul 的 SCM 策略 自动分配 SCM 模式 NAV 模式 武器 / 护盾在线 动力源 2 台并联 ×0.6 · 合计 24 段 左动力装置 右动力装置 已用 24 / 24 段 剩余 0.0 段 武 武器 DPS 8,823 4 /4 盾 护盾 回盾 5,216/s 8 /8 左护盾发生器 右护盾发生器 左后部护盾发生器 右后部护盾发生器 冷 冷却器 制冷 45.4 5 /12 左冷却器 右冷却器 后部冷却器 雷 雷达 1,610 m 5 /5 引 引擎 / 飞控 SCM 2"
+    },
+    {
+      "name": "each installed power plant has a switch chip",
+      "pass": true,
+      "detail": [
+        "左动力装置",
+        "右动力装置"
+      ]
+    },
+    {
+      "name": "switching one plant off shows a single plant and 20 segments",
+      "pass": true,
+      "detail": "电力分配 自动分配 · 参照 erkul 的 SCM 策略 自动分配 SCM 模式 NAV 模式 武器 / 护盾在线 动力源 单台动力 · 合计 20 段 左动力装置 右动力装置 已用 20 / 20 段 剩余 0.0 段 武 武器 DPS 8,823 4 /4 盾 护盾 回盾 5,216/s 8 /8 左护盾发生器 右护盾发生器 左后部护盾发生器 右后部护盾发生器 冷 冷却器 制冷 32.2 4 /12 左冷却器 右冷却器 后部冷却器 雷 雷达 1,424 m 2 /5 引"
+    },
+    {
+      "name": "power plant switch restores the pair",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "turning every plant off reports no power and 0 segments",
+      "pass": true,
+      "detail": "电力分配 自动分配 · 参照 erkul 的 SCM 策略 自动分配 SCM 模式 NAV 模式 武器 / 护盾在线 动力源 全部关闭 · 0 段供电 左动力装置 右动力装置 已用 0 / 0 段 剩余 0.0 段 武 武器 武器离线 0 /4 盾 护盾 回盾 0/s 0 /8 左护盾发生器 右护盾发生器 左后部护盾发生器 右后部护盾发生器 冷 冷却器 制冷 0.0 0 /12 左冷却器 右冷却器 后部冷却器 雷 雷达 0 m 0 /5"
+    },
+    {
+      "name": "Avenger starts in SCM with stock DPS",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "weapon system switch off zeroes DPS and missiles",
+      "pass": true,
+      "detail": "配装总览 实时 0 爆发 DPS 0 持续 DPS 0 齐射 Alpha 0 导弹总伤 护盾 HP 5,250 回复 1,108 / 秒 雷达辅助瞄准 1,105 m 5/5 电 · 额定 1,105 m 电力分配 14 / 14 段 剩余 0.0 段 冷却生成 / 需求 27."
+    },
+    {
+      "name": "weapon system switch restores stock DPS",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "shield system switch off removes shield HP and labels it offline",
+      "pass": true,
+      "detail": "护盾 HP — 护盾离线 雷达辅助瞄准 1,105 m 5/5 电 · 额定 1,105 m 电力分配 14 / 14 段 剩余 0.0 段 冷却生成 / 需求 27.2 / 19.1 余量 +8.1"
+    },
+    {
+      "name": "two shield generators expose individual switches",
+      "pass": true,
+      "detail": [
+        "左护盾发生器",
+        "右护盾发生器"
+      ]
+    },
+    {
+      "name": "individual shield switch halves shield HP while master stays on",
+      "pass": true,
+      "detail": "护盾 HP 2,625 回复 554 / 秒 雷达辅助瞄准 1,053 m 4/5 电 · 额定 1,105 m 电力分配 14 / 14 段 剩余 0.0 段 冷却生成 / 需求"
+    },
+    {
+      "name": "master switch off shows both shield generators off",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "master switch on restores both shield generators",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cooler system switch off shows zero cooling",
+      "pass": true,
+      "detail": "冷却 0.0 / 14.1 需求 14.1 有效 0.0 满额 0.0 余量 -14.1"
+    },
+    {
+      "name": "life support switch off marks the system off",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "NAV mode makes weapons and shields unavailable but powers the quantum drive",
+      "pass": true,
+      "detail": "电力分配 自动分配 · 参照 erkul 的 NAV 策略 自动分配 SCM 模式 NAV 模式 量子引擎在线 · 武器 / 护盾离线 动力源 单台动力 · 合计 14 段 动力装置 已用 14 / 14 段 剩余 0.0 段 武 武器 仅 SCM 盾 护盾 仅 SCM 左护盾发生器 右护盾发生器 冷 冷却器 制冷 27.2 3 /6 左冷却器 右冷却器 雷 雷达 1,105 m 5 /5 引 引擎 / 飞控 SCM 262 m/s 3 /4 生 生命维持 在线 1 /1 量 量子引擎 在线 2 /2 冷却 27.2 / 18.0 需求 18.0 有效 27.2 满额 68.0 余量 +9.2 聆听 辅助瞄准距离 · 逐段对照 1,105 m 2 电 949 m 3 电 1,001 m 4 电 1,053 m 5 电 1,105 m 探测灵敏度 IR"
+    },
+    {
+      "name": "NAV mode does not show a weapon under-power warning",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "SCM mode restores weapons and shields",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "component sheet includes an empty option",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "emptying one shield slot leaves the other shield running",
+      "pass": true,
+      "detail": "盾 左护盾发生器 · S1 空置 槽位留空 —"
+    },
+    {
+      "name": "a replacement shield can be installed into an empty slot",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "saved loadout stores mode, item switches and empty slot",
+      "pass": true,
+      "detail": "{\"mode\":\"NAV\",\"disabled\":{\"97648869-5fa5-42da-b804-4d9314289539-comp-cooler-0\":true,\"97648869-5fa5-42da-b804-4d9314289539-comp-cooler-1\":true},\"hasEmpty\":true}"
+    },
+    {
+      "name": "share import restores NAV, switch states and the empty slot",
+      "pass": true,
+      "detail": "NAV 模式 | cooler=false | 盾 左护盾发生器 · S1 空置 槽位留空 —"
+    },
+    {
+      "name": "English power controls have no untranslated UI text",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "English power controls have no untranslated attributes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no JavaScript errors were logged",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,277 @@
+{
+  "ranAt": "2026-12-23T13:24:47.624Z",
+  "viewport": "390x844",
+  "script": "scripts/qa-calculator.mjs",
+  "results": [
+    {
+      "name": "stock shield hp",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "stock shield regen",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "stock quantum range",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "stock power",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "stock cooling",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "stock radar aim",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "stock flight",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "stock burst dps",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "stock sustained & alpha",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "stock missile damage",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "power panel renders budget and rows",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "radar ladder lists every pip step",
+      "pass": true,
+      "detail": "电力分配 自动分配 · 参照 erkul 的 SCM 策略 自动分配 SCM 模式 NAV 模式 武器 / 护盾在线 动力源 单台动力 · 合计 14 段 动力装置 已用 14 / 14 段 剩余 0.0 段 武 武器 DPS 4,593 4 /4 盾 护盾 回盾 1,108/s 2 /2 左护盾发生器 右护盾发生器 冷 冷却器 制冷 27.2 3 /6 左冷却器 右冷却器 雷 雷达 1,001 m 3 /5 引 引擎 / 飞控 SCM 262 m/s 1 /4 生 生命维持 在线 1 /1 量 量子引擎 仅 NA"
+    },
+    {
+      "name": "cooling margin is shown",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "signature panel shows EM/IR/CS",
+      "pass": true,
+      "detail": "uter 辅助瞄准距离 · 逐段对照 1,001 m 2 电 949 m 3 电 1,001 m 4 电 1,053 m 5 电 1,105 m 探测灵敏度 IR 80% EM 80% CS 80% 信号特征 当前供电下的近似值 EM 10,468 装甲 ×1.10 IR 6,389 装甲 ×1.10 CS 截面 6,515 × 2,231 × 8,925 装甲 ×1.10 SCM 模式武器 / 护盾在线、量子待机；NAV 模式量子在线、武器 / 护盾离线。关闭系统或拆除组件后会重新自动分配电力、冷却与信号； EM/IR 按 erkul 的供电信号贡献近似计算，CS 为车体截面 × 装甲倍率；冷却需求同样是电力与热负载模型的估算值。"
+    },
+    {
+      "name": "radar detection sensitivities are shown",
+      "pass": true,
+      "detail": "信号特征 当前供电下的近似值 EM 10,468 装甲 ×1.10 IR 6,389 装甲 ×1.10 CS 截面 6,515 × 2,231 × 8,925 装甲 ×1.10 SCM 模式武器 / 护盾在线、量子待机；NAV 模式量子在线、武器 / 护盾离线。关闭系统或拆除组件后会重新自动分配电力、冷却与信号； EM/IR 按 erkul 的供电信号贡献近似计算，CS 为车体截面 × 装甲倍率；冷却需求同样是电力与热负载模型的估算值。"
+    },
+    {
+      "name": "radar power affects effective aim",
+      "pass": true,
+      "detail": "护盾 HP 5,250 回复 1,108 / 秒 雷达辅助瞄准 949 m 2/5 电 · 额定 1,105 m 电力分配 13 / 14 段 剩余 1.0 段 冷却生成 / 需求 27.2 / 17.1 余量 +10.1 量子航程 61.2 Gm 速度 0.63 c SCM / 极速 262 / 1,425 m/s · 由飞控叶片决定"
+    },
+    {
+      "name": "radar power can be restored",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "auto power restores the stock radar allocation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "weapon under-power scales DPS and warns",
+      "pass": true,
+      "detail": "89 装甲 ×1.10 CS 截面 6,515 × 2,231 × 8,925 装甲 ×1.10 SCM 模式武器 / 护盾在线、量子待机；NAV 模式量子在线、武器 / 护盾离线。关闭系统或拆除组件后会重新自动分配电力、冷却与信号； EM/IR 按 erkul 的供电信号贡献近似计算，CS 为车体截面 × 装甲倍率；冷却需求同样是电力与热负载模型的估算值。"
+    },
+    {
+      "name": "auto power restores full DPS",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "shield pool rendered",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "shield swapped",
+      "pass": true,
+      "detail": "盾 左护盾发生器 · S1 FR-66 军用 · A 级 · Gorgon Defender Industries · 护盾 3,707 HP 2/3 电 513 有效回盾/s"
+    },
+    {
+      "name": "shield metric changed",
+      "pass": true,
+      "detail": "护盾 HP 6,332 回复 1,067 / 秒 雷达辅助瞄准 949 m 2/5 电 · 额定 1,105 m 电力分配 14 / 14 段 剩余 0.0 段 冷却生成 / 需求 27.2 / 18.8 余量 +8.4 量子航程 61.2 Gm 速度 0.63 c SCM / 极速 262 / 1,425 m/s · 由飞控叶片决定"
+    },
+    {
+      "name": "power swapped",
+      "pass": true,
+      "detail": "电 动力装置 · S1 Helios IP-10 工业 · A 级 · Roberts Space Industries 17 供电段"
+    },
+    {
+      "name": "cooler swapped",
+      "pass": true,
+      "detail": "冷 左冷却器 · S1 Glacier 军用 · A 级 · Aegis Dynamics · 额定 38 2/3 电 21.5 有效制冷"
+    },
+    {
+      "name": "quantum swapped",
+      "pass": true,
+      "detail": "跃 量子引擎 · S1 Atlas 民用 · A 级 · Roberts Space Industries 0.86 c 跃迁速度"
+    },
+    {
+      "name": "radar swapped",
+      "pass": true,
+      "detail": "雷 雷达 · S1 V801-11 军用 · A 级 · GNP · 额定 845–1,326 m 4/5 电 1,230 m 辅助瞄准"
+    },
+    {
+      "name": "flight has 3 modes plus an empty slot",
+      "pass": true,
+      "detail": "空置,SPD · 高速飞行叶片,STD · 标准飞行叶片,HND · 高机动飞行叶片"
+    },
+    {
+      "name": "flight swapped",
+      "pass": true,
+      "detail": "控 飞控 · S1 HND · 高机动飞行叶片 飞控 · A 级 · Broad & Rabiee 1/4 电 254 SCM m/s"
+    },
+    {
+      "name": "quantum metric changed",
+      "pass": true,
+      "detail": "护盾 HP 6,332 回复 1,460 / 秒 雷达辅助瞄准 1,230 m 4/5 电 · 额定 1,326 m 电力分配 17 / 17 段 剩余 0.0 段 冷却生成 / 需求 29.5 / 25.1 余量 +4.4 量子航程 79.5 Gm 速度 0.86 c SCM / 极速 254 / 1,400 m/s · 由飞控叶片决定"
+    },
+    {
+      "name": "loadout saved with new shape",
+      "pass": true,
+      "detail": "[\"id\",\"name\",\"shipId\",\"shipName\",\"guns\",\"racks\",\"components\",\"power\",\"powerAuto\",\"shipMode\",\"disabled\",\"createdAt\",\"dps\",\"sustained\"]"
+    },
+    {
+      "name": "loadout saved with power state",
+      "pass": true,
+      "detail": "{\"weapon\":4,\"shield\":4,\"cooler\":3,\"radar\":4,\"engine\":1,\"lifeSupport\":1,\"quantum\":0}"
+    },
+    {
+      "name": "saved loadout restored",
+      "pass": true,
+      "detail": "护盾 HP 6,332 回复 1,460 / 秒 雷达辅助瞄准 1,230 m 4/5 电 · 额定 1,326 m 电力分配 17 / 17 段 剩余 0.0 段 冷却生成 / 需求 29.5 / 25.1 余量 +4.4 量子航程 79.5 Gm 速度 0.86 c SCM / 极速 254 / 1,400 m/s · 由飞控叶片决定"
+    },
+    {
+      "name": "saved shield restored",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "saved flight restored",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reset restores stock",
+      "pass": true,
+      "detail": "护盾 HP 5,250 回复 1,108 / 秒 雷达辅助瞄准 1,001 m 3/5 电 · 额定 1,105 m 电力分配 14 / 14 段 剩余 0.0 段 冷却生成 / 需求 27.2 / 19.1 余量 +8.1 量子航程 61.2 Gm 速度 0.63 c SCM / 极速 262 / 1,425 m/s · 由飞控叶片决定"
+    },
+    {
+      "name": "reset button disabled",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "herald page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "herald weapon sheet shows size range",
+      "pass": true,
+      "detail": "挂点 S1–S2 · 原厂枪座 VariPuck S2 Gimbal Mount · 47 款兼容武器"
+    },
+    {
+      "name": "herald S1 gun available",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "herald configured S1 gun",
+      "pass": true,
+      "detail": "S2 左翼挂点 · S1–S2 · VariPuck S2 Gimbal Mount Dominance-1 Scattergun 激光霰射炮 · Hurston Dynamics 1,029 DPS"
+    },
+    {
+      "name": "hornet rack sheet shows S3-S4",
+      "pass": true,
+      "detail": "挂点 S3–S4 · 11 款兼容挂架"
+    },
+    {
+      "name": "hornet S4 rack available",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "hornet rack swapped to S4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "S4 missile picker has options",
+      "pass": true,
+      "detail": "Assailant IV Missile | 15,925 | Raptor IV Missile | 14,088"
+    },
+    {
+      "name": "Hull B renders without crash",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Idris-M renders without crash",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Hull B respects the shield power cap",
+      "pass": true,
+      "detail": "星港 04 / LOADOUT LAB DPS 配装台 换装枪炮、导弹、护盾、电源、冷却、量子引擎、雷达与飞控，命名保存、分享方案、生成购物清单，并逐段分配 SCM 电力，实时模拟供电、制冷、回盾与雷达辅助瞄准。 230 CONFIGURABLE 武藏工业与星际航行 · S4 · 中型货运 MISC Hull B 2 枪炮 · 8 导弹位 · 10 部件 更"
+    },
+    {
+      "name": "Hull B stock allocation is not overloaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "stale ship falls back with an explanation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "settings shows current data version and update action",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "manual erkul data check reports up to date",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "consoleErrors": [],
+  "screenshots": [
+    "docs/screenshots/calculator.png",
+    "docs/screenshots/calculator-power.png",
+    "docs/screenshots/calculator-signatures.png",
+    "docs/screenshots/calculator-parts.png",
+    "docs/screenshots/calculator-gun-sizes.png",
+    "docs/screenshots/calculator-rack-sizes.png",
+    "docs/screenshots/settings-data-update.png"
+  ]
+}

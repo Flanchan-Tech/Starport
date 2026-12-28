@@ -1,0 +1,13 @@
+{
+  "source": "42Kit global.ini (both) + global-en.ini (original)",
+  "urls": {
+    "both": "https://ini.42kit.com/both/global.ini",
+    "original": "https://ini.42kit.com/orginal/global.ini"
+  },
+  "bothSha256": "de005d559bb4814adc60c8572be2162475f0ad71aaa19d9ae8540ed535c4095a",
+  "originalSha256": "2f95fad1bad4e2607015d470a1aebd1a8f724d815cab890e3a93be056d914424",
+  "bothEtag": "\"00391147a4c3bc15d79c9bd92e68a6a6\"",
+  "originalEtag": "\"3831fdeee12b7e9e38d3868d2f408e3d\"",
+  "mapCount": 8653,
+  "updatedAt": "2026-12-28"
+}

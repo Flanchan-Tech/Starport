@@ -1,0 +1,87 @@
+{
+  "ranAt": "2026-12-25T11:39:46.691Z",
+  "apk": "0.7.2",
+  "device": "Android 16 emulator (540x1100, density 210)",
+  "checks": [
+    {
+      "name": "native trade page finds routes",
+      "pass": true,
+      "detail": "24"
+    },
+    {
+      "name": "native trade default summary",
+      "pass": true,
+      "detail": "全宇宙任意起点 货舱 696 SCU 预算 不限 最多 3 站 回环 仅安全区 24 条候选"
+    },
+    {
+      "name": "native default trade route",
+      "pass": true,
+      "detail": "拉亚利-坎特韦尔研究站 → 舒宾采矿设施 SMCa-8 → 泰拉星门 → 拉亚利-坎特韦尔研究站"
+    },
+    {
+      "name": "native safe-zone toggle allows a Pyro route",
+      "pass": true,
+      "detail": "杰克森交易站 → 先觉者峡谷 → 泰拉星门 → 杰克森交易站"
+    },
+    {
+      "name": "native max 2 stops returns 2-leg routes",
+      "pass": true,
+      "detail": "2,2,2"
+    },
+    {
+      "name": "native mining default verdict",
+      "pass": true,
+      "detail": "BREAKABILITY 可破岩 有效功率 / 破岩阈值 3,497 / 3,000 W 功率余量 +17%"
+    },
+    {
+      "name": "native mining reference cost and window",
+      "pass": true,
+      "detail": "最大可破质量 17,483 kg 当前配装 修正后抗性 24.5% 原始 35% 修正后不稳定性 30.0 原始 30 绿区窗口倍率 ×0.83 模块 / 装置修正 总造价参考 152,100 aUEC 3 件装备 有效功率 / 阈值 3,497 W 阈值 3,000 W"
+    },
+    {
+      "name": "native 28k target starts unbreakable",
+      "pass": true,
+      "detail": "无法破岩"
+    },
+    {
+      "name": "native 28k solver recommends Impact II + Sabir",
+      "pass": true,
+      "detail": "#1 冲击II 采矿激光器 沃克斯-C3 模组 + 沃克斯-C3 模组 + 沃克斯-C3 模组 + 萨比尔 28,745 kg 可破岩 · 127,988 aUEC"
+    },
+    {
+      "name": "native applying 28k recommendation is breakable",
+      "pass": true,
+      "detail": "可破岩 / laser=113"
+    },
+    {
+      "name": "native active-module toggle recommends Surge",
+      "pass": true,
+      "detail": "#1 霍夫斯泰德-S2 采矿激光器 电涌 模组 + 电涌 模组 + 波移 34,260 kg 可破岩 · 42,582 aUEC"
+    },
+    {
+      "name": "native 50m target reports out-of-range",
+      "pass": true,
+      "detail": "超出最大射程"
+    }
+  ],
+  "details": {
+    "tradeSummary": "全宇宙任意起点 货舱 696 SCU 预算 不限 最多 3 站 回环 仅安全区 24 条候选",
+    "tradeFirst": "拉亚利-坎特韦尔研究站 → 舒宾采矿设施 SMCa-8 → 泰拉星门 → 拉亚利-坎特韦尔研究站",
+    "tradeCount": 24,
+    "safeOff": "杰克森交易站 → 先觉者峡谷 → 泰拉星门 → 杰克森交易站",
+    "max2": "2,2,2",
+    "miningVerdict": "BREAKABILITY 可破岩 有效功率 / 破岩阈值 3,497 / 3,000 W 功率余量 +17%",
+    "miningMetrics": "最大可破质量 17,483 kg 当前配装 修正后抗性 24.5% 原始 35% 修正后不稳定性 30.0 原始 30 绿区窗口倍率 ×0.83 模块 / 装置修正 总造价参考 152,100 aUEC 3 件装备 有效功率 / 阈值 3,497 W 阈值 3,000 W",
+    "verdict28": "无法破岩",
+    "solution28": "#1 冲击II 采矿激光器 沃克斯-C3 模组 + 沃克斯-C3 模组 + 沃克斯-C3 模组 + 萨比尔 28,745 kg 可破岩 · 127,988 aUEC",
+    "appliedVerdict": "可破岩",
+    "appliedLaser": "113",
+    "activeTop": "#1 霍夫斯泰德-S2 采矿激光器 电涌 模组 + 电涌 模组 + 波移 34,260 kg 可破岩 · 42,582 aUEC",
+    "distanceVerdict": "超出最大射程",
+    "pageErrors": "[]",
+    "cdpExceptions": [],
+    "networkLogErrors": []
+  },
+  "cdpExceptions": [],
+  "networkLogErrors": []
+}

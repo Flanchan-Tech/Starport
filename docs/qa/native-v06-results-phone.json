@@ -1,0 +1,104 @@
+{
+  "apk": "0.7.2",
+  "device": "Xiaomi 13 (M2102K1G, Android 13, 1080x2400, density 396)",
+  "platform": "android",
+  "checks": [
+    {
+      "name": "native loadout toolbar is present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native shield swap changes the loadout",
+      "pass": true,
+      "detail": "盾 左护盾发生器 · S1 全面停滞 军用 · C 级 · 戈贡防御工业 · 护盾 3,707 HP 3/3 电 783 有效回盾/s"
+    },
+    {
+      "name": "native shopping list shows the changed part",
+      "pass": true,
+      "detail": "购物清单 1 件与原厂不同的装备 部件 全面停滞 护盾发生器 · 左护盾发生器 ×1 复制清单 清单是与原厂配置的差集，逐项列出需要更换的装备，不包含价格和采购地点。"
+    },
+    {
+      "name": "native loadout name is saved",
+      "pass": true,
+      "detail": "原生方案测试"
+    },
+    {
+      "name": "native share code starts with SP1",
+      "pass": true,
+      "detail": "SP1:eyJ2IjoxLCJzIjoiY2U5Mz (254)"
+    },
+    {
+      "name": "native importing the code restores name and shield",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native my-loadouts sheet lists the saved scheme",
+      "pass": true,
+      "detail": "我的方案 1 套保存在本机的方案 原生方案测试 300i · 4,105 DPS · 12/25/2026 方案只保存在这台设备上。载入方案会替换当前配装；如果方案属于其他舰船，会自动切换舰船。"
+    },
+    {
+      "name": "native fabricator defaults to Q500 and 162.0 DPS",
+      "pass": true,
+      "detail": "Q500 | 衍生 DPS0.0%162.0 DPS162.0 DPS区间 -18.6% ~ +20.4%"
+    },
+    {
+      "name": "native Q1000 produces 195.0 DPS and 64% recoil",
+      "pass": true,
+      "detail": "Q1000 | 衍生 DPS+20.4%162.0 DPS195.0 DPS区间 -18.6% ~ +20.4% | 后坐力平滑度-36.0%100.0%64.0%区间 +44.0% ~ -36.0%"
+    },
+    {
+      "name": "native single-slot quality yields weighted Q625",
+      "pass": true,
+      "detail": "Q625"
+    },
+    {
+      "name": "native blueprint picker opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native standard ship codex shows 250 ships and 76 Wikelo offers",
+      "pass": true,
+      "detail": "全部舰船250 | 维克洛76"
+    },
+    {
+      "name": "native normal ship search hides Wikelo specials",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native Wikelo tab lists 76 exchanges",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native Wikelo tab exposes 47 vehicle links",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native Wikelo search finds the base fallback",
+      "pass": true,
+      "detail": "飞船 声望 +20 未来 脉冲 维克洛特别版 脉冲升级版 需要：4x Wikelo Favor 基础载具详情 兑换详情"
+    },
+    {
+      "name": "native Wikelo detail sheet lists rewards and materials",
+      "pass": true,
+      "detail": "未来 脉冲 维克洛特别版 飞船 · 脉冲升级版 飞船 声望 +20 载具详情 该维克洛特别版暂无独立舰船资料，载具详情会打开基础型号：脉冲 可兑换奖励 未来 脉冲 维克洛特别版 所需材料 4x Wik"
+    },
+    {
+      "name": "native base Wikelo link opens the base vehicle",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no JavaScript exceptions",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "exceptions": [],
+  "networkLogErrors": []
+}

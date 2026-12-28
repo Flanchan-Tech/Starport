@@ -1,0 +1,16 @@
+{
+  "name": "星港 · 星际公民辅助终端",
+  "short_name": "星港",
+  "description": "舰船百科、DPS 配装、UEX 图鉴、蓝图任务与贸易行情。",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#06131f",
+  "theme_color": "#0b2338",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

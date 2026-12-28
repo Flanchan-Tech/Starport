@@ -1,0 +1,150 @@
+{
+  "logs": [
+    {
+      "step": "home",
+      "title": "星港 · 星际公民辅助终端",
+      "h1": "以起源之名 驶向群星。",
+      "height": 3123,
+      "videoReady": 1,
+      "cards": 0
+    },
+    {
+      "step": "search",
+      "count": "找到 21 条与「Gladius」相关的内容",
+      "groups": [
+        "舰船",
+        "UEX 物品"
+      ]
+    },
+    {
+      "step": "ships",
+      "totalBefore": 18,
+      "filteredCards": 4,
+      "favAfter": "[\"b6b59889-7226-458e-a6b0-1c9392128a3c\"]"
+    },
+    {
+      "step": "ship-detail",
+      "name": "短剑",
+      "keyStats": 4,
+      "title": "轻型战斗机\nS2\n战斗\n可飞行"
+    },
+    {
+      "step": "calculator-initial",
+      "url": "http://127.0.0.1:5173/calculator?ship=b6b59889-7226-458e-a6b0-1c9392128a3c",
+      "ship": "短剑",
+      "dpsBefore": "4,035",
+      "gunRowsBefore": 3,
+      "componentRowsBefore": 8
+    },
+    {
+      "step": "calculator-change-gun",
+      "gunOptions": 26,
+      "optionName": "捕食者 实弹霰弹炮",
+      "dpsAfter": "4,755",
+      "selectedText": "捕食者 实弹霰弹炮",
+      "compare": "对比原厂 4,035\n+17.8%"
+    },
+    {
+      "step": "calculator-save",
+      "toast": "配装方案已保存到「我的机库」",
+      "savedCount": 1,
+      "savedDps": 4755.4
+    },
+    {
+      "step": "me",
+      "meCards": 1,
+      "meLoadouts": 1,
+      "loadedSelectedGun": "捕食者 实弹霰弹炮",
+      "loadedDps": "4,755"
+    },
+    {
+      "step": "ship-picker",
+      "pickerOptions": 4,
+      "newShip": "黑弯刀",
+      "gunRows": 4,
+      "componentRows": 6,
+      "dps": "5,130"
+    },
+    {
+      "step": "codex",
+      "categoryCount": 66,
+      "searchResults": 40,
+      "first": "A23 飞行头盔 林地版"
+    },
+    {
+      "step": "codex-item",
+      "title": "A23 飞行头盔 林地版",
+      "priceRows": 13,
+      "summary": "最低买入价 ¤1,097 13 个终端在售 最高卖出价 — 0 个终端收购",
+      "error": null
+    },
+    {
+      "step": "missions",
+      "missions": 24,
+      "firstMission": "Gather Kopion Horns",
+      "sheetTitle": "Gather Kopion Horns"
+    },
+    {
+      "step": "blueprints",
+      "bpCount": 24,
+      "sheetTitle": "10系 大剑 实弹加农炮",
+      "ingredients": 3
+    },
+    {
+      "step": "market",
+      "marketRows": 26,
+      "marketTop": "奥索安皮革 OSOH",
+      "sheetTitle": "奥索安皮革",
+      "terminalRows": 2,
+      "error": null
+    },
+    {
+      "step": "settings",
+      "themeNow": {
+        "accent": "#8d7cf8",
+        "blur": "30px",
+        "mode": "dark",
+        "stored": {
+          "accent": "#8d7cf8",
+          "glass": 30,
+          "mode": "dark",
+          "wallpaper": "cosmos",
+          "customWallpaper": null,
+          "heroVideo": true,
+          "reduceMotion": false
+        }
+      },
+      "themeAfterReload": {
+        "accent": "#8d7cf8",
+        "blur": "30px",
+        "mode": "dark"
+      }
+    },
+    {
+      "step": "settings-reset",
+      "mode": "light",
+      "accent": "#3db8f5",
+      "blur": "22px"
+    },
+    {
+      "step": "settings-custom",
+      "hexApplied": "#22cdb9",
+      "bgState": {
+        "wallpaper": "custom",
+        "hasCustom": true,
+        "len": 213771,
+        "toast": "自定义背景已应用"
+      }
+    },
+    {
+      "step": "not-found",
+      "body": "页面未找到\n这片星域还没有航图\n\n你要找的页面不存在，可能链接写错了，或功能仍在建造中。\n\n回到首页\n首页\n舰船\n配装\n图鉴\n我的"
+    },
+    {
+      "step": "errors",
+      "count": 0,
+      "errors": []
+    }
+  ],
+  "errors": []
+}

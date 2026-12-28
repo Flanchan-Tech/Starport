@@ -1,0 +1,61 @@
+{
+  "generatedAt": "2026-12-28T10:39:09.314Z",
+  "checks": [
+    {
+      "name": "home has six sections and no desktop promo",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "roadmap renders live version, next release, features and later release",
+      "pass": true,
+      "detail": "05 ROADMAP 开发路线图 官方 Release View RSI RELEASE VIEW LIVE 5.0 下一版本 5.1 Q1 2027 · 4 项计划特性 暂定 尼克斯 II ASD Shotgun Science Guild Mission Pack 还有 1 项计划特性 Star Citizen 1.0 1 项计划特性 暂定 路线图更新于 2026/12/18 Roadmap Roundup · 12/16/2026 官方 Release View 与实际开发节奏可能调整；下一版本和计划特性会随 RSI 更新变化。"
+    },
+    {
+      "name": "roadmap roundup link uses the URL parsed from the official board description",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "campaign renders total, next $100M milestone, progress, supporters and deltas",
+      "pass": true,
+      "detail": "06 CROWDFUNDING 众筹里程碑 官方众筹页 STAR CITIZEN FUNDING $1,099,141,069 累计众筹 · 统计于 2026/12/25 下一里程碑 $1.1B 还差 $858,931 99.1% 6,803,201 支持者 +$567K 较上次金额 +1,102 较上次人数 数据来自 Star Citizen Wiki API 上次统计 2026/12/24 众筹与支持者数据由 Star Citizen Wiki API 汇总，来自 RSI 官方众筹统计；里程碑按下一整数亿美元计算。"
+    },
+    {
+      "name": "feed caches are persisted for offline use",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Me still owns the desktop preview section",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "English home translates roadmap chrome and keeps feature names",
+      "pass": true,
+      "detail": "05 ROADMAP Development Roadmap Official Release View RSI RELEASE VIEW LIVE 5.0 NEXT RELEASE 5.1 Q1 2027 · 4 planned features Tentative Nyx II ASD Shotgun Science Guild Mission Pack 1 more planned features Star Citizen 1.0 1 planned features Tentative Roadmap updated 2026/12/18 Roadmap Roundup · 12/16/2026 The official Release View and development t"
+    },
+    {
+      "name": "English home translates crowdfunding chrome",
+      "pass": true,
+      "detail": "06 CROWDFUNDING Crowdfunding Milestones Official funding page STAR CITIZEN FUNDING $1,099,141,069 Total raised · as of 2026/12/25 Next milestone $1.1B Remaining $858,931 99.1% 6,803,201 Backers +$567K Change in funds +1,102 Change in backers Data from the Star Citizen Wiki API Previous snapshot 2026/12/24 Crowdfunding and backer data comes from the"
+    },
+    {
+      "name": "Japanese home translates roadmap and crowdfunding chrome",
+      "pass": true,
+      "detail": "05 ROADMAP 開発ロードマップ 公式 Release View RSI RELEASE VIEW LIVE 5.0 次のバージョン 5.1 Q1 2027 · 4 件の予定機能 暫定 Nyx II ASD Shotgun Science Guild M | 06 CROWDFUNDING クラウドファンディングのマイルストーン 公式クラウドファンディングページ STAR CITIZEN FUNDING $1,099,141,069 累計調達額 · 集計日 2026/12/25 次のマイルストーン $1.1B 残り"
+    },
+    {
+      "name": "failed feeds show retry-friendly placeholders without blanking home",
+      "pass": true,
+      "detail": "05 ROADMAP 开发路线图 官方 Release View 官方路线图暂时无法读取 Proxy HTTP 500 重试 官方 Release View 与实际开发节奏可能调整；下一版本和计划特性会随 RSI 更新变化。 | 06 CROWDFUNDING 众筹里程碑 官方众筹页 众筹统计暂时无法读取 Star Citizen Wiki HTTP 500 重试 众筹与支持者数据由 Star Citizen Wiki API 汇总，来自 RSI 官方众筹统计；里程碑按下一整数亿美元计算。"
+    },
+    {
+      "name": "no JavaScript errors were logged",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "errors": []
+}

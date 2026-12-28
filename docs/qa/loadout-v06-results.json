@@ -1,0 +1,90 @@
+{
+  "checks": [
+    {
+      "name": "loadout toolbar has name, save and all actions",
+      "pass": true,
+      "detail": "方案名称 保存方案 我的方案 0 分享 / 导入 购物清单 0 还原原厂 舰船百科"
+    },
+    {
+      "name": "loadout name field is present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "selecting a different shield changes the loadout",
+      "pass": true,
+      "detail": "盾 左护盾发生器 · S1 防御之墙 军用 · B 级 · 戈贡防御工业 · 护盾 3,707 HP 2/3 电 467 有效回盾/s"
+    },
+    {
+      "name": "shopping list badge counts the new part",
+      "pass": true,
+      "detail": "购物清单 1"
+    },
+    {
+      "name": "shopping list shows a diff against stock",
+      "pass": true,
+      "detail": "购物清单 1 件与原厂不同的装备 部件 防御之墙 护盾发生器 · 左护盾发生器 ×1 复制清单 清单是与原厂配置的差集，逐项列出需要更换的装备，不包含价格和采购地点。"
+    },
+    {
+      "name": "custom loadout name is saved",
+      "pass": true,
+      "detail": "[\"满配 PVP 测试\"]"
+    },
+    {
+      "name": "my loadouts lists the saved scheme with ship and DPS",
+      "pass": true,
+      "detail": "我的方案 1 套保存在本机的方案 满配 PVP 测试 复仇者 泰坦 · 4,593 DPS · 12/24/2026 方案只保存在这台设备上。载入方案会替换当前配装；如果方案属于其他舰船，会自动切换舰船。"
+    },
+    {
+      "name": "loading a scheme restores its name and metrics",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "restore stock clears the edit and disabled the restore button",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "loading after reset re-applies the saved shield",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "share code is generated with the SP1 prefix",
+      "pass": true,
+      "detail": "SP1:eyJ2IjoxLCJzIjoiMDA3OWM1 (252 chars)"
+    },
+    {
+      "name": "share code field has an accessible label",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "invalid share code reports an error without closing the sheet",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "importing a share code switches ship and applies the loadout",
+      "pass": true,
+      "detail": "圣盾动力 · S2 · 轻型货运 复仇者 泰坦 3 枪炮 · 4 导弹位 · 9 部件 更换"
+    },
+    {
+      "name": "deleting a saved scheme removes it from storage",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "English share textarea labels and placeholders are translated",
+      "pass": true,
+      "detail": "[{\"label\":\"Share code for the current loadout\",\"placeholder\":null},{\"label\":\"Import share code\",\"placeholder\":\"Paste share code\"}]"
+    },
+    {
+      "name": "no JavaScript errors were logged",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "errors": []
+}

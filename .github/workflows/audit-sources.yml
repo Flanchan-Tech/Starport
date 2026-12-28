@@ -1,0 +1,28 @@
+name: Source audit
+
+on:
+  schedule:
+    # Weekly, Monday 03:23 UTC
+    - cron: "23 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Check upstream data sources
+        run: node tools/audit_sources.mjs
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-sources-audit
+          path: docs/audits/data-sources.json
+          if-no-files-found: warn

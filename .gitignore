@@ -1,0 +1,45 @@
+# Dependencies and build output
+node_modules/
+dist/
+_qa/
+
+# Development caches / raw data snapshots (reproducible with tools/)
+_research/
+**/__pycache__/
+*.pyc
+*.log
+
+# Local environment / secrets
+.env
+.env.*
+!.env.example
+platforms/android/keystore.properties
+platforms/android/**/*.keystore
+platforms/android/**/*.jks
+platforms/android/local.properties
+
+# Android / Gradle generated files
+platforms/android/.gradle/
+platforms/android/build/
+platforms/android/app/build/
+platforms/android/capacitor-cordova-android-plugins/build/
+platforms/android/app/src/main/assets/public/
+platforms/android/app/src/main/assets/capacitor.config.json
+platforms/android/app/src/main/assets/capacitor.plugins.json
+platforms/android/app/src/main/res/xml/config.xml
+
+# Release binaries belong in GitHub Releases, not git history
+release/*.apk
+release/*.aab
+release/*.sha256
+release/archive/
+release/**/*.apk
+release/**/*.aab
+release/**/*.sha256
+!release/README.md
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+*.iml

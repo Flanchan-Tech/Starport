@@ -1,0 +1,100 @@
+{
+  "apk": "0.7.2",
+  "device": "Android 16 emulator (540x1100, density 210)",
+  "platform": "android",
+  "checks": [
+    {
+      "name": "native platform is Android",
+      "pass": true,
+      "detail": "android"
+    },
+    {
+      "name": "simplified Chinese starts selected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "four native-language choices are rendered",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "version and GitHub rows are visible",
+      "pass": true,
+      "detail": "软件版本 v0.7.2 | GitHub 地址 github.com/Flanchan-Tech"
+    },
+    {
+      "name": "GitHub row links to the configured address",
+      "pass": true,
+      "detail": "https://github.com/Flanchan-Tech"
+    },
+    {
+      "name": "English changes the bottom navigation",
+      "pass": true,
+      "detail": "Home / Ships / Loadout / Codex / Me"
+    },
+    {
+      "name": "English changes settings and the about rows",
+      "pass": true,
+      "detail": "Software version v0.7.2 | GitHub address github.com/Flanchan-Tech"
+    },
+    {
+      "name": "English persists in localStorage",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "English survives a native reload",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "English default profile name follows the language",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "profile editor opens and is localized",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "name and preset avatar save to localStorage",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "captain name and avatar survive a native reload",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Japanese changes the bottom navigation and settings",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Traditional Chinese changes the bottom navigation and settings",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Traditional Chinese about rows are converted",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "switch back restores Simplified Chinese and preserves the profile name",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no JavaScript exceptions",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "exceptions": [],
+  "passed": 18,
+  "total": 18
+}

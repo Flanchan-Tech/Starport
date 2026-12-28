@@ -1,0 +1,47 @@
+{
+  "name": "starport-companion",
+  "private": true,
+  "version": "0.7.2",
+  "description": "星港 · 星际公民辅助终端（Android / Web；Windows 端准备中）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "typecheck": "tsc --noEmit",
+    "cap:sync": "npm run build && cap sync android",
+    "cap:open": "cap open android",
+    "data:build": "python tools/build-data.py",
+    "data:localization": "python tools/update_game_localization.py",
+    "data:localization:check": "python tools/update_game_localization.py --check",
+    "audit:sources": "node tools/audit_sources.mjs",
+    "test:smoke": "node tests/smoke.mjs",
+    "test:home": "node tests/qa-home-v04.mjs",
+    "test:localization": "node tests/qa-game-zh-v071.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2",
+    "lucide-react": "^1.94.0",
+    "opencc-js": "^1.0.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

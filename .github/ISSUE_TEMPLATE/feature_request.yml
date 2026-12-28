@@ -1,0 +1,22 @@
+name: 功能建议
+description: 提议新功能、数据源或体验改进
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 想解决什么问题
+      placeholder: "现在哪里不方便？"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议方案
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 可用数据 / 参考来源
+      description: 若是社区 API 或官网数据，请附 URL 与许可/使用限制说明。

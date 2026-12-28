@@ -1,0 +1,172 @@
+{
+  "passed": 33,
+  "total": 33,
+  "checks": [
+    {
+      "name": "settings has four language options",
+      "pass": true,
+      "detail": "简体中文 Simplified Chinese | 繁體中文 Traditional Chinese | English English | 日本語 Japanese"
+    },
+    {
+      "name": "simplified Chinese is the default language",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "settings shows software version and GitHub entries",
+      "pass": true,
+      "detail": "软件版本 v0.7.2 | GitHub 地址 github.com/Flanchan-Tech"
+    },
+    {
+      "name": "GitHub entry links to the configured GitHub address",
+      "pass": true,
+      "detail": "https://github.com/Flanchan-Tech"
+    },
+    {
+      "name": "English switch updates the bottom navigation",
+      "pass": true,
+      "detail": "Home / Ships / Loadout / Codex / Me"
+    },
+    {
+      "name": "English settings show version and GitHub rows",
+      "pass": true,
+      "detail": "Software version v0.7.2 | GitHub address github.com/Flanchan-Tech"
+    },
+    {
+      "name": "English language options keep their native names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "English document title and language attribute follow the selection",
+      "pass": true,
+      "detail": "Starport · Star Citizen Companion"
+    },
+    {
+      "name": "English switch is persisted",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "English settings attributes have no untranslated Chinese",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "English survives a reload",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "English page has no untranslated Chinese: /ships",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "English attributes have no untranslated Chinese: /ships",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "English page has no untranslated Chinese: /calculator?ship=6135a874-4cb1-4f49-9f29-5781e5991f2b",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "English attributes have no untranslated Chinese: /calculator?ship=6135a874-4cb1-4f49-9f29-5781e5991f2b",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "English page has no untranslated Chinese: /me",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "English attributes have no untranslated Chinese: /me",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Traditional Chinese switch uses the zh-TW language attribute",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Traditional Chinese changes navigation and settings labels",
+      "pass": true,
+      "detail": "首頁 / 艦船 / 配裝 / 圖鑑 / 我的 / 外觀與設定"
+    },
+    {
+      "name": "Japanese switch updates the bottom navigation",
+      "pass": true,
+      "detail": "ホーム / 艦船 / ロードアウト / 図鑑 / マイ"
+    },
+    {
+      "name": "Japanese settings show version and GitHub rows",
+      "pass": true,
+      "detail": "ソフトウェアバージョン v0.7.2 | GitHub アドレス github.com/Flanchan-Tech"
+    },
+    {
+      "name": "Japanese document title and language attribute follow the selection",
+      "pass": true,
+      "detail": "Starport · Star Citizen コンパニオン"
+    },
+    {
+      "name": "switching back restores Simplified Chinese",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "default local captain profile is shown",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "profile editor opens with name and avatar controls",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "captain name and preset avatar are saved locally",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "captain name and avatar survive a reload",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "avatar upload previews the cropped image",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "uploaded avatar is stored as a compressed square image",
+      "pass": true,
+      "detail": "avatar bytes: 17871"
+    },
+    {
+      "name": "uploaded avatar survives a reload",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "custom captain names are not machine-translated when switching language",
+      "pass": true,
+      "detail": "星港测试舰长"
+    },
+    {
+      "name": "English profile editor translates its controls",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no JavaScript errors were logged",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,135 @@
+@font-face {
+  font-family: "Chakra Petch";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/chakra-petch-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Chakra Petch";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/chakra-petch-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Chakra Petch";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/chakra-petch-700.woff2") format("woff2");
+}
+
+:root {
+  --font-display: "Chakra Petch", "Bahnschrift", "DIN Alternate", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-ui: "HarmonyOS Sans SC", "MiSans", "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+
+  --accent: #3db8f5;
+  --accent-rgb: 61 184 245;
+  --accent-strong: #1a5b7f;
+  --accent-soft: #d8effc;
+  --on-accent: #051c2d;
+
+  --glass-blur: 22px;
+  --glass-alpha: 0.62;
+  --glass-alpha-strong: 0.78;
+  --glass-alpha-soft: 0.52;
+
+  --radius-xs: 10px;
+  --radius-sm: 14px;
+  --radius-md: 18px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* Web previews get a status-bar inset so notches never cover the hero brand. Native shells override this. */
+  --safe-top: max(env(safe-area-inset-top, 0px), 54px);
+  --safe-bottom: max(env(safe-area-inset-bottom, 0px), 16px);
+
+  --dur-fast: 120ms;
+  --dur: 220ms;
+  --dur-sheet: 320ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-sheet: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --type-physical: #e8863a;
+  --type-distortion: #9b7bf7;
+}
+
+:root.native {
+  --safe-top: max(env(safe-area-inset-top, 0px), 30px);
+  --safe-bottom: max(env(safe-area-inset-bottom, 0px), 16px);
+}
+
+:root[data-theme="light"] {
+  --ink: #061f32;
+  --ink-2: #18394f;
+  --muted: #48657c;
+  --faint: #5f7a8e;
+  --line: rgb(6 31 50 / 0.1);
+  --line-strong: rgb(6 31 50 / 0.18);
+  --track: rgb(6 31 50 / 0.13);
+
+  --glass-bg: rgb(255 255 255 / var(--glass-alpha));
+  --glass-bg-strong: rgb(255 255 255 / var(--glass-alpha-strong));
+  --glass-bg-soft: rgb(255 255 255 / var(--glass-alpha-soft));
+  --glass-border: rgb(255 255 255 / 0.7);
+  --glass-inset: inset 0 1px 0 rgb(255 255 255 / 0.72);
+  --sheet-bg: rgb(246 252 255 / 0.95);
+
+  --shadow-sm: 0 1px 2px rgb(3 28 48 / 0.05), 0 8px 20px -12px rgb(3 28 48 / 0.22);
+  --shadow-md: 0 2px 5px rgb(3 28 48 / 0.05), 0 18px 44px -22px rgb(3 28 48 / 0.36);
+  --shadow-lg: 0 4px 8px rgb(3 28 48 / 0.06), 0 30px 64px -26px rgb(3 28 48 / 0.45);
+
+  --good: #0f7a55;
+  --good-soft: rgb(20 150 105 / 0.13);
+  --warn: #9a5a08;
+  --warn-soft: rgb(230 150 40 / 0.16);
+  --bad: #b62d3f;
+  --bad-soft: rgb(210 60 80 / 0.12);
+
+  --type-physical: #d9782c;
+  --type-distortion: #8064e8;
+
+  --scrim-a: rgb(229 245 255 / 0.6);
+  --scrim-b: rgb(224 243 255 / 0.46);
+  --scrim-c: rgb(234 248 255 / 0.66);
+  --hero-fallback: #071826;
+}
+
+:root[data-theme="dark"] {
+  --ink: #eef8ff;
+  --ink-2: #c9deef;
+  --muted: #9db8ce;
+  --faint: #819db5;
+  --line: rgb(255 255 255 / 0.11);
+  --line-strong: rgb(255 255 255 / 0.2);
+  --track: rgb(255 255 255 / 0.16);
+
+  --glass-bg: rgb(8 25 43 / var(--glass-alpha));
+  --glass-bg-strong: rgb(8 25 43 / var(--glass-alpha-strong));
+  --glass-bg-soft: rgb(8 25 43 / var(--glass-alpha-soft));
+  --glass-border: rgb(255 255 255 / 0.15);
+  --glass-inset: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  --sheet-bg: rgb(7 22 39 / 0.96);
+
+  --shadow-sm: 0 1px 2px rgb(0 5 12 / 0.3), 0 8px 22px -12px rgb(0 5 12 / 0.6);
+  --shadow-md: 0 2px 6px rgb(0 5 12 / 0.3), 0 20px 46px -22px rgb(0 5 12 / 0.7);
+  --shadow-lg: 0 4px 10px rgb(0 5 12 / 0.35), 0 32px 64px -26px rgb(0 5 12 / 0.8);
+
+  --good: #66dfa9;
+  --good-soft: rgb(70 210 150 / 0.15);
+  --warn: #ffc46c;
+  --warn-soft: rgb(240 170 70 / 0.16);
+  --bad: #ff8b96;
+  --bad-soft: rgb(240 90 110 / 0.16);
+
+  --type-physical: #ffb168;
+  --type-distortion: #b6a0ff;
+
+  --scrim-a: rgb(2 12 22 / 0.56);
+  --scrim-b: rgb(2 12 22 / 0.7);
+  --scrim-c: rgb(2 12 22 / 0.8);
+  --hero-fallback: #04101c;
+}

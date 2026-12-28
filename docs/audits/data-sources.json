@@ -1,0 +1,180 @@
+{
+  "checkedAt": "2026-12-28T10:36:27.018Z",
+  "app": {
+    "version": "0.7.2",
+    "name": "starport-companion"
+  },
+  "bundled": {
+    "dataVersion": "5.0.0-LIVE.13468618",
+    "wikiVersion": "4.10.3-LIVE.13165946",
+    "gameVersionLive": "5.0.0",
+    "counts": {
+      "ships": 291,
+      "ships5": 230,
+      "guns": 140,
+      "missiles": 61,
+      "racks": 123,
+      "components": 444,
+      "blueprints": 1634,
+      "missions": 717,
+      "uexItems": 7813,
+      "uexCategories": 66,
+      "commodities": 209
+    },
+    "generatedAt": "2026-12-21",
+    "localization": {
+      "source": "42Kit global.ini (both) + global-en.ini (original)",
+      "urls": {
+        "both": "https://ini.42kit.com/both/global.ini",
+        "original": "https://ini.42kit.com/orginal/global.ini"
+      },
+      "bothSha256": "de005d559bb4814adc60c8572be2162475f0ad71aaa19d9ae8540ed535c4095a",
+      "originalSha256": "2f95fad1bad4e2607015d470a1aebd1a8f724d815cab890e3a93be056d914424",
+      "bothEtag": "\"00391147a4c3bc15d79c9bd92e68a6a6\"",
+      "originalEtag": "\"3831fdeee12b7e9e38d3868d2f408e3d\"",
+      "mapCount": 8653,
+      "updatedAt": "2026-12-28"
+    }
+  },
+  "checks": [
+    {
+      "name": "erkul catalog",
+      "source": "https://cdn.erkul.games/LIVE/catalog.bin",
+      "ok": true,
+      "durationMs": 987,
+      "remote": "5.0.0-LIVE.13486822",
+      "local": "5.0.0-LIVE.13468618",
+      "match": false,
+      "remoteSummary": "remote=5.0.0-LIVE.13486822 local=5.0.0-LIVE.13468618"
+    },
+    {
+      "name": "UEX game versions",
+      "source": "https://uexcorp.space/api/2.0/game_versions",
+      "ok": true,
+      "durationMs": 900,
+      "remote": {
+        "live": "5.0.0",
+        "ptu": null
+      },
+      "local": "5.0.0",
+      "match": true,
+      "remoteSummary": "live=5.0.0 ptu=?"
+    },
+    {
+      "name": "UEX commodity count",
+      "source": "https://uexcorp.space/api/2.0/commodities",
+      "ok": true,
+      "durationMs": 5499,
+      "remote": 209,
+      "local": 209,
+      "match": true,
+      "remoteSummary": "remote=209 local=209"
+    },
+    {
+      "name": "UEX item total",
+      "source": "https://uexcorp.space/items/home",
+      "ok": true,
+      "durationMs": 1676,
+      "remote": 7938,
+      "local": 7813,
+      "match": false,
+      "remoteSummary": "remote=7938 local=7813 (local is bundled snapshot)"
+    },
+    {
+      "name": "Wiki blueprint total",
+      "source": "https://api.star-citizen.wiki/api/blueprints?limit=1",
+      "ok": true,
+      "durationMs": 838,
+      "remote": 1721,
+      "local": 1634,
+      "match": false,
+      "remoteSummary": "remote=1721 local=1634"
+    },
+    {
+      "name": "Wiki mission total",
+      "source": "https://api.star-citizen.wiki/api/missions?limit=1",
+      "ok": true,
+      "durationMs": 3199,
+      "remote": 2129,
+      "local": 717,
+      "match": false,
+      "remoteSummary": "remote=2129 local=717 (local excludes placeholders)"
+    },
+    {
+      "name": "Wiki crowdfunding stats",
+      "source": "https://api.star-citizen.wiki/api/stats?limit=2",
+      "ok": true,
+      "durationMs": 675,
+      "remote": {
+        "funds": "1100450340.74",
+        "fans": 6806591,
+        "timestamp": "2026-12-27T20:00:06.000000Z"
+      },
+      "remoteSummary": "latest=2026-12-27T20:00:06.000000Z funds=1100450340.74"
+    },
+    {
+      "name": "RSI Release View roadmap",
+      "source": "https://robertsspaceindustries.com/api/roadmap/v1/boards/1",
+      "ok": true,
+      "durationMs": 2888,
+      "remote": {
+        "live": "5.0",
+        "lastUpdated": 1797609428,
+        "releases": 40
+      },
+      "remoteSummary": "live=5.0 lastUpdated=1797609428 releases=40"
+    },
+    {
+      "name": "RSI status",
+      "source": "https://status.robertsspaceindustries.com/index.json",
+      "ok": true,
+      "durationMs": 692,
+      "remote": {
+        "summaryStatus": "operational",
+        "systems": 3
+      },
+      "remoteSummary": "summary=operational systems=3"
+    },
+    {
+      "name": "42Kit bilingual localization source",
+      "source": "https://ini.42kit.com/both/global.ini",
+      "ok": true,
+      "durationMs": 2727,
+      "remote": {
+        "bytes": 11167371,
+        "sha256": "de005d559bb4814adc60c8572be2162475f0ad71aaa19d9ae8540ed535c4095a",
+        "lastModified": "Wed, 23 Dec 2026 13:51:37 GMT",
+        "etag": "\"00391147a4c3bc15d79c9bd92e68a6a6\""
+      },
+      "local": "de005d559bb4814adc60c8572be2162475f0ad71aaa19d9ae8540ed535c4095a",
+      "match": true,
+      "remoteSummary": "bytes=11167371 sha=de005d559bb4 localMatch=true"
+    },
+    {
+      "name": "42Kit original English source",
+      "source": "https://ini.42kit.com/orginal/global.ini",
+      "ok": true,
+      "durationMs": 3010,
+      "remote": {
+        "bytes": 11304293,
+        "sha256": "2f95fad1bad4e2607015d470a1aebd1a8f724d815cab890e3a93be056d914424",
+        "lastModified": "Wed, 23 Dec 2026 13:50:32 GMT",
+        "etag": "\"3831fdeee12b7e9e38d3868d2f408e3d\""
+      },
+      "local": "2f95fad1bad4e2607015d470a1aebd1a8f724d815cab890e3a93be056d914424",
+      "match": true,
+      "remoteSummary": "bytes=11304293 sha=2f95fad1bad4 localMatch=true"
+    }
+  ],
+  "summary": {
+    "passed": 11,
+    "total": 11,
+    "failed": [],
+    "mismatches": [
+      "erkul catalog",
+      "UEX item total",
+      "Wiki blueprint total",
+      "Wiki mission total"
+    ]
+  }
+}
