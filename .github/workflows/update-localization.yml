@@ -31,7 +31,7 @@ jobs:
         run: python tools/update_game_localization.py
 
       - name: Open a reviewable pull request
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           commit-message: "chore(i18n): update 42Kit game localization"
           title: "chore(i18n): update 42Kit game localization"
