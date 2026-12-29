@@ -1,5 +1,6 @@
 import { Capacitor, CapacitorHttp } from "@capacitor/core";
 import type { RsiStatus } from "../types";
+import { appFetch, isTauriDesktop } from "./platform";
 
 /**
  * RSI's public pages and status endpoint do not send CORS headers, so the web
@@ -141,6 +142,19 @@ async function readViaProxy(url: string, timeoutMs: number): Promise<string> {
 }
 
 export async function fetchRsiText(url: string, timeoutMs = 25000): Promise<string> {
+  if (isTauriDesktop()) {
+    return withTimeout(
+      appFetch(url, {
+        cache: "no-store",
+        headers: { Accept: "text/html, application/json;q=0.9, */*;q=0.8" },
+      }).then((res) => {
+        if (!res.ok) throw new Error(`RSI HTTP ${res.status}`);
+        return res.text();
+      }),
+      timeoutMs,
+      "RSI 官网请求超时",
+    );
+  }
   const attempts: Array<() => Promise<string>> = [];
 
   if (Capacitor.isNativePlatform()) {

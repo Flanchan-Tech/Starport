@@ -290,4 +290,39 @@
 - **采矿求解（v0.7.0）**：单激光头、最多 3 个模块槽、最多 1 个装置；破岩为社区线性模型（非 CIG 官方）；没有 RS 信号表、矿点分布、精炼厂、多激光头/多船员、充能与热过程；参考造价缺失时显示 `≥`。详见 `docs/findings/mining.md`。
 - **首页路线图与众筹数据（v0.7.2）**：路线图首次无缓存需下载约 866 KB 官方看板，之后 6 小时本地缓存；多数 feature 名称保持英文，状态标签翻译；命中 42Kit 译名的条目会跟随中文。众筹统计来自 Star Citizen Wiki API 日级快照，非 RSI 实时到账；下一里程碑按下一整数 1 亿美元计算，是展示口径而非官方 stretch goal。无缓存且网络失败时显示可重试占位，不编造数据。
 - **蓝图制造台**：品质快照 `4.10.3-LIVE.13165946`；3 张 Aztalan 护腿含组合槽（ASPECTS）不支持模拟；电源段数（additive pips）因 API 没有增减量只显示说明；护甲减伤、量子燃料消耗与部分属性暂无基础值映射，仅显示倍率；武器后坐力基础值以 100% 归一化。Q500 归一、跨槽位因子相乘、混装加权平均与“成品综合品质”为社区拆解/规划估算（见 `docs/DATA_SOURCES.md` 第 7 节），最终以游戏内制造机为准；制造台数据不参与 erkul 自动更新。
-- 旧版 `tests/webview-cdp-test.mjs`（首页/舰船/详情/配装/资料库/UEX 基线巡检）已同步改为点击「图鉴」进入资料库，再点击 UEX 入口进入分类卡；v0.7.2 的功能验收以 `tests/qa-game-zh-v071.mjs`、`tests/webview-cdp-game-zh-v071.mjs`、`tests/qa-craft-v06.mjs`、`tests/qa-loadout-v06.mjs`、`tests/qa-wikelo-v061.mjs`、`tests/qa-loadout-v062.mjs`、`tests/qa-trade-mining-v070.mjs`、`tests/webview-cdp-v06.mjs`、`tests/webview-cdp-loadout-v062.mjs`、`tests/webview-cdp-trade-mining-v070.mjs`、`tests/qa-profile-i18n.mjs`、`tests/webview-cdp-profile.mjs`、`tests/qa-home-v04.mjs`、`tests/qa-home-feeds-v072.mjs`、`tests/webview-cdp-home.mjs`、`tests/qa-calculator.mjs`、`tests/webview-cdp-calculator.mjs` 和 `tests/smoke.mjs` 为准。
+- 旧版 `tests/webview-cdp-test.mjs`（首页/舰船/详情/配装/资料库/UEX 基线巡检）已同步改为点击「图鉴」进入资料库，再点击 UEX 入口进入分类卡；v0.7.2 的功能验收以 `tests/qa-game-zh-v071.mjs`、`tests/webview-cdp-game-zh-v071.mjs`、`tests/qa-craft-v06.mjs`、`tests/qa-loadout-v06.mjs`、`tests/qa-wikelo-v061.mjs`、`tests/qa-loadout-v062.mjs`、`tests/qa-trade-mining-v070.mjs`、`tests/webview-cdp-v06.mjs`、`tests/webview-cdp-loadout-v062.mjs`、`tests/webview-cdp-trade-mining-v070.mjs`、`tests/qa-profile-i18n.mjs`、`tests/webview-cdp-profile.mjs`、`tests/qa-home-v04.mjs`、`tests/qa-home-feeds-v072.mjs`、`tests/webview-cdp-home.mjs`、`tests/qa-calculator.mjs`、`tests/webview-cdp-calculator.mjs`、`tests/qa-desktop-layout.mjs` 和 `tests/smoke.mjs` 为准。
+
+## 5. Windows 桌面版验证（Tauri 2 + WebView2，2026-12-29）
+
+### 5.1 构建
+
+- 工具链：Rust `1.101.0`（stable-x86_64-pc-windows-msvc）、Tauri CLI `2.13.1`、WebView2 Runtime `159.0.4402.78`、Node 24；Rust 依赖通过 sparse 镜像下载（`rsproxy.cn`），只影响本机构建环境，不写入仓库。
+- `cargo check` 通过；`platforms/windows` 下 `npm run build`（即 `tauri build`）成功，Rust release 编译约 6 分钟（首次），NSIS 打包成功。
+- 产物：
+  - `platforms/windows/src-tauri/target/release/starport.exe`（35,188,224 字节）
+  - `platforms/windows/src-tauri/target/release/bundle/nsis/Starport_0.7.2_x64-setup.exe`（26,663,904 字节，约 25.4 MiB）
+- 本地发布副本（不提交）：
+  - `release/starport-0.7.2-windows-x64-setup.exe`，SHA-256 `411ea976b7a966c210c590f275b2e6b0d8702a541e53aae82a48b93857698a4f`
+  - `release/starport-0.7.2-windows-x64-portable.zip`（27,434,850 字节），SHA-256 `807591a76937b48297bf50422d44702e337a190b3d1add69c731106e3b951345`
+
+### 5.2 Web 端桌面布局回归（`tests/qa-desktop-layout.mjs`）
+
+结果文件：`docs/qa/desktop-layout-results.json`，**20/20 通过，0 JS 错误**。
+
+| 视口 | 检查 |
+| --- | --- |
+| 1440×900 | 固定侧边栏出现、底部标签栏隐藏、主导航/工具/设置入口齐全；首页 12 列重排为 `ship → news+campaign → events+roadmap → status`；舰船 3 列卡片网格；筛选底部弹层变为 820px 居中对话框；配装台 `360px` 侧栏 + 主栏；设置/机库双栏；无横向溢出 |
+| 1100×720（最小窗口） | `/`、`/ships`、`/calculator`、`/codex`、`/uex`、`/market`、`/craft`、`/trade`、`/mining`、`/me`、`/settings`、`/search`、`/ships?view=wikelo` 全部无横向溢出；侧边栏无需内部滚动即可完整显示 |
+| 390×844（移动端回归） | 侧边栏不渲染、`tabbar` 仍为 5 项、移动布局无横向溢出 |
+
+### 5.3 实际 WebView2 运行时（CDP 验证）
+
+验证使用 **debug QA 构建**：通过 `tauri build --debug --no-bundle --config <QA 配置>` 临时在窗口配置中加入 `additionalBrowserArgs: "--remote-debugging-port=9222"`，然后以 Playwright `connectOverCDP` 连接。该调试端口**不写入**正式 `tauri.conf.json` / 发布包。
+
+- 应用实际窗口标题为「星港 · 星际公民辅助终端」，WebView2 视口为 1284×781（测试机屏幕 1280×800，窗口被系统约束）；侧边栏可见、底部标签栏不存在，侧边栏底部显示「Windows 桌面版」。
+- 首页实时数据：RSI 官网头图（Alpha 5.0: New Horizons）加载；服务器状态「全部系统运行正常」（3 系统）；Release View 下一版本 5.1；众筹 `$1,100,786,506`；首页计数更新为 UEX 物品 7,963 / 蓝图 1,721 / 商品 209（经 Rust 桥接，非内置 7,813 / 1,634）。
+- 平台桥实测：`http_request` 返回 RSI 首页（200，24,024 字节 base64）、RSI Status（200，3 系统 JSON）、Wiki stats（200）、UEX `items_prices`（200）、UEX `commodities`（200）等；UEX/Cloudflare 偶发连接中断或 `decoding response body`，`appFetch` 会重试一次（350ms 后）。
+- 端到端：`/#/ships` 经侧边栏点击进入，显示 18 张舰船卡片；`Ctrl+K` 打开 `/#/search`（搜索星港）；`/#/settings` 显示「星际公民辅助终端 · Windows」与「星港 Windows 桌面版…」文案；`/#/me` 显示「Windows 桌面版 · 完整功能已就绪」。
+- erkul 自动更新：设置页显示「当前已是最新数据（erkul 5.0.0-LIVE.13486822）」，本地数据已从内置 `13468618` 升级到 `13486822`；说明二进制响应、base64 解码与 raw-deflate 解压在 WebView2 中工作正常。
+- 行情端到端：`/#/market?q=Saldynium` 点击商品，居中弹层加载 1 条终端报价（弧光集团采矿站 045，34,000,000 aUEC/SCU）；无 JS 错误。
+- **已知限制**：UEX 由 Cloudflare 保护，短时间快速连续请求会出现限流/断流；失败时保留缓存并显示可重试错误。测试机由 1280×800 桌面约束，无法显示 1360×860 完整默认窗口尺寸；布局在 1440×900、1100×720 浏览器视口中均验证通过。Windows 构建未做代码签名；Tauri 原生游戏能力尚未实现。

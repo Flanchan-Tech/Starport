@@ -12,6 +12,21 @@
 - Project license set to **CC BY-NC 4.0** (`LICENSE`); the public v0.7.2 APK now
   uses Android debug signing and is distributed via GitHub Releases (2026-12-29).
 
+## Windows desktop — 2026-12-29
+
+- First Windows desktop release (**Tauri 2 + WebView2**) with full Android feature
+  parity: home, ships, Wikelo, loadout lab, crafting, database, UEX codex, market,
+  trade routes, mining solver, hangar, settings and global search.
+- Desktop layout: persistent left sidebar, wide card grids, 12-column home,
+  two-column settings/hangar, sticky calculator side rail and centered dialogs;
+  default window 1360×860, minimum 1100×720. Android/Web mobile layout unchanged
+  below the 1024px breakpoint.
+- Native Rust bridge (`http_request` via reqwest/rustls) for CORS-free upstream
+  sources, `open_external` for system-browser links, HashRouter on desktop,
+  `Ctrl+K` / `Ctrl+,` shortcuts.
+- NSIS installer `Starport_0.7.2_x64-setup.exe` and portable zip built and
+  published as v0.7.2 release assets; Windows builds are currently **unsigned**.
+
 ## v0.7.1 — 2026-12-24
 
 - 42Kit `global.ini` Chinese game-data map for missions, blueprints, ores, locations,

@@ -26,6 +26,20 @@ No bug bounty is offered.
 - The repository should not contain API tokens, personal local paths, or game
   installation files. `_research/`, `_qa/`, `release/*.apk` and build outputs are ignored.
 
+## Windows desktop
+
+- Windows builds (`platforms/windows`, Tauri 2 + WebView2) are currently
+  **unsigned**: verify the SHA-256 published in GitHub Releases before running
+  an installer or the portable exe. SmartScreen may show an unknown-publisher
+  warning.
+- The desktop shell's `http_request` command only performs HTTPS GET requests
+  and returns response bytes to the app; it does not write local files or
+  accept arbitrary schemes. External links are opened with the system browser
+  via `open_external` and are limited to http(s) URLs.
+- Future Windows native features (game directory detection, 42Kit injection,
+  `user.cfg` editing, `game.log` parsing) must be explicit, local, backed up
+  and reversible. They must never modify game memory or bypass anti-cheat.
+
 ## Game-installation safety
 
 Starport Android/Web is read-only with respect to the game installation. The

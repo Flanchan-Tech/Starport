@@ -11,13 +11,13 @@
 
 <p align="center">
   <a href="https://github.com/Flanchan-Tech/Starport/releases/tag/v0.7.2"><img src="https://img.shields.io/badge/version-v0.7.2-38bdf8?style=for-the-badge" alt="Version v0.7.2" /></a>
-  <img src="https://img.shields.io/badge/platform-Android%208.0%2B%20%7C%20Web-0f172a?style=for-the-badge" alt="Android 8.0+ / Web" />
+  <img src="https://img.shields.io/badge/platform-Android%208.0%2B%20%7C%20Windows%20%7C%20Web-0f172a?style=for-the-badge" alt="Android 8.0+ / Windows / Web" />
   <img src="https://img.shields.io/badge/UI%20languages-4-0ea5e9?style=for-the-badge" alt="4 UI languages" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-CC%20BY--NC%204.0-16a34a?style=for-the-badge" alt="License: CC BY-NC 4.0" /></a>
   <a href="https://github.com/Flanchan-Tech/Starport/actions/workflows/ci.yml"><img src="https://github.com/Flanchan-Tech/Starport/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
 </p>
 
-> **Starport** is an unofficial, offline-first companion for *Star Citizen* — ship encyclopedia, DPS loadout lab, blueprint crafting simulator, Wikelo catalogue, UEX market, multi-stop trade planner, mining solver and a live RSI home feed, in one frosted-glass app. Chinese-first, with English, 日本語 and 繁體中文.
+> **Starport** is an unofficial, offline-first companion for *Star Citizen* — ship encyclopedia, DPS loadout lab, blueprint crafting simulator, Wikelo catalogue, UEX market, multi-stop trade planner, mining solver and a live RSI home feed, in one frosted-glass app for **Android, Windows desktop and the web**. Chinese-first, with English, 日本語 and 繁體中文.
 
 <p align="center">
   <img src="docs/screenshots/android-home-v04-top-phone.png" width="330" alt="星港首页：以起源之名，驶向群星" />
@@ -25,7 +25,7 @@
 
 <p align="center"><sub>首页 · 官网头图自动跟随、实时数据概览、最新情报与活动入口</sub></p>
 
-星港是一个面向《星际公民》玩家的**非官方 Android / Web 辅助终端**。它把散落在 erkul、UEX、Star Citizen Wiki、RSI 官网与 42Kit 汉化里的信息整合进一个 App：既能**查**——舰船、装备、物价、蓝图、任务；也能**算**——DPS 配装、制造品质、贸易利润、采矿破石；还能**看**——官网头图、服务器状态、开发路线图与众筹里程碑。界面以「起源浅蓝 + 毛玻璃」为视觉主线，默认简体中文，支持 4 种界面语言；不登录、无账号、无云同步，资料与配装只保存在本机。
+星港是一个面向《星际公民》玩家的**非官方 Android / Windows / Web 辅助终端**。它把散落在 erkul、UEX、Star Citizen Wiki、RSI 官网与 42Kit 汉化里的信息整合进一个 App：既能**查**——舰船、装备、物价、蓝图、任务；也能**算**——DPS 配装、制造品质、贸易利润、采矿破石；还能**看**——官网头图、服务器状态、开发路线图与众筹里程碑。界面以「起源浅蓝 + 毛玻璃」为视觉主线，默认简体中文，支持 4 种界面语言；不登录、无账号、无云同步，资料与配装只保存在本机。
 
 ---
 
@@ -34,6 +34,7 @@
 | 亮点 | 说明 |
 | --- | --- |
 | 🔭 **一站到位** | 首页、舰船、配装、图鉴、我的五个入口：新闻、活动、路线图、众筹、百科、市场、工具都在同一块舷窗里。 |
+| 🖥️ **Windows 桌面版** | Tauri 2 + WebView2 桌面壳，完整功能、左侧导航、宽屏网格、居中弹层与 `Ctrl+K` 搜索；默认 1360×860 窗口。 |
 | 🧮 **能算，不只是查** | 逐件开关的电力配装、Q1000 蓝图制造品质模拟、多站贸易利润搜索、采矿激光求解，全部在设备本地计算。 |
 | 🌏 **为中文玩家打磨** | 42Kit 社区汉化映射 8,653 条游戏词条，中文搜索别名、繁体查询转简体；另有 English / 日本語 / 繁體中文界面。 |
 | 📡 **数据会自己长大** | 首页自动刷新官方头图、情报与服务器状态；erkul 舰船与装备、首页计数支持应用内自动更新。 |
@@ -54,7 +55,7 @@
 
 ---
 
-## 画面一览
+## 画面一览（移动端）
 
 <table>
   <tr>
@@ -80,6 +81,24 @@
 </table>
 
 <sub>部分截图为早期版本界面，功能细节以当前 v0.7.2 为准；更多截图见 [docs/screenshots](docs/screenshots)。</sub>
+
+### Windows 桌面版
+
+<p align="center">
+  <img src="docs/screenshots/windows-home-v072.png" width="860" alt="Windows 桌面版首页：侧边导航与宽屏主视觉" /><br />
+  <sub>Windows 桌面版 · Tauri 2 + WebView2（实际应用窗口）</sub>
+</p>
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/windows-ships-v072.png" width="520" alt="Windows 舰船百科" /><br /><sub>宽屏舰船网格</sub></td>
+    <td align="center"><img src="docs/screenshots/windows-calculator-v072.png" width="520" alt="Windows 配装台" /><br /><sub>左侧粘性配装控制栏</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/windows-trade-v072.png" width="520" alt="Windows 贸易航线" /><br /><sub>五列航线条件与双列结果</sub></td>
+    <td align="center"><img src="docs/screenshots/windows-craft-v072.png" width="520" alt="Windows 蓝图制造台" /><br /><sub>蓝图制造台 · 桌面宽屏</sub></td>
+  </tr>
+</table>
 
 ---
 
@@ -130,7 +149,7 @@
 
 ## 下载与安装
 
-### Android（推荐）
+### Android（APK）
 
 - 版本 **v0.7.2**（`versionCode 13`），要求 **Android 8.0+**（minSdk 26，targetSdk 37）；APK 约 **26.9 MB**。
 - 在 [GitHub Releases](https://github.com/Flanchan-Tech/Starport/releases/tag/v0.7.2) 下载 `starport-0.7.2-android.apk` 与对应 `.sha256`；APK 不进入 Git 历史，由 Releases 分发。构建说明见 [release/README.md](release/README.md)。
@@ -142,6 +161,20 @@
 
 - **debug 签名**：v0.7.2 的公开 APK 使用 Android 标准 debug 证书签名（`C=US, O=Android, CN=Android Debug`，证书 SHA-256 `2d094f9518592578faddfb4d9fd3113190bfe5baa31ffe18b7fdfe7a008e9b61`）。debug 密钥是公开的通用测试密钥，适合直接安装体验；后续升级包需使用同一签名密钥才能覆盖安装。若将来切换私有 release 密钥，需要另行发布安装包；详见 [docs/GITHUB_READINESS.md](docs/GITHUB_READINESS.md)。
 
+### Windows 桌面版（v0.7.2）
+
+- 要求 **Windows 10 / 11**，需要系统自带或已安装的 **WebView2 Runtime**（Windows 11 通常自带）；默认窗口 1360×860，最小 1100×720。
+- 推荐安装包：[starport-0.7.2-windows-x64-setup.exe](https://github.com/Flanchan-Tech/Starport/releases/download/v0.7.2/starport-0.7.2-windows-x64-setup.exe)（约 **25.4 MiB**，NSIS 安装程序）。
+- 便携版：[starport-0.7.2-windows-x64-portable.zip](https://github.com/Flanchan-Tech/Starport/releases/download/v0.7.2/starport-0.7.2-windows-x64-portable.zip)（解压后直接运行 `starport.exe`）。
+- 下载后可用 SHA-256 校验：
+
+```text
+411ea976b7a966c210c590f275b2e6b0d8702a541e53aae82a48b93857698a4f  starport-0.7.2-windows-x64-setup.exe
+807591a76937b48297bf50422d44702e337a190b3d1add69c731106e3b951345  starport-0.7.2-windows-x64-portable.zip
+```
+
+- **未签名提示**：当前 Windows 安装包与 exe **没有代码签名**，Windows SmartScreen 可能提示「未知发布者」；请从本仓库 GitHub Releases 下载并核对上方 SHA-256。Windows 端已实现 Android 的全部功能与适合宽屏的桌面布局；原生游戏目录 / 42Kit 注入 / `game.log` 等能力仍在路线图中，详见 [docs/WINDOWS_PLAN.md](docs/WINDOWS_PLAN.md)。
+
 ### Web 开发运行
 
 ```powershell
@@ -152,7 +185,7 @@ npm run build      # 类型检查 + 生产构建到 dist/
 npm run typecheck
 ```
 
-同一套代码也是 Android 端与未来 Windows 桌面端的共享核心。
+同一套代码同时驱动 Android、Windows 桌面版与 Web。
 
 ### 从源码构建 Android APK
 
@@ -171,9 +204,20 @@ cd platforms/android
 
 release 构建默认使用 Android debug keystore（`signingConfigs.debug`），因此无需本地签名文件即可复现发布包。若改用私有 release 密钥，需在 `platforms/android/app/build.gradle` 中增加 release signingConfig；模板见 [`platforms/android/keystore.properties.example`](platforms/android/keystore.properties.example)，`keystore.properties` 与 keystore 文件已被 git 忽略，**切勿提交**。
 
-### Windows
+### 从源码构建 Windows 桌面版
 
-当前**不包含**可安装的 Windows 客户端。`platforms/windows/` 已放置 Tauri 2 脚手架（尚未编译），后续计划提供游戏目录检测、42Kit 汉化注入与备份还原、`game.log` 轨迹、游戏设置编辑等能力，详见 [docs/WINDOWS_PLAN.md](docs/WINDOWS_PLAN.md)。
+需要 Rust stable MSVC 工具链、Visual Studio C++ Build Tools（含 Windows SDK）与 WebView2 Runtime；详见 [`platforms/windows/README.md`](platforms/windows/README.md)。
+
+```powershell
+npm install
+npm run desktop:build
+# 或：cd platforms/windows; npm install; npm run build
+# 产物：platforms/windows/src-tauri/target/release/starport.exe
+#       platforms/windows/src-tauri/target/release/bundle/nsis/Starport_0.7.2_x64-setup.exe
+npm run desktop:dev   # 开发模式（Tauri + Vite）
+```
+
+桌面壳使用 **Tauri 2 + WebView2**；应用内网络请求经 Rust 命令走 HTTPS，与 Android 的 CapacitorHttp 对等，外链使用系统默认浏览器打开。
 
 ---
 
@@ -207,25 +251,27 @@ node tools/audit_sources.mjs
 ## 验证与质量
 
 - ✅ **构建**：`npm run typecheck`、`npm run build` 通过；CI 使用 Node 24。
-- ✅ **浏览器 QA**：首页 35/35、首页路线图 / 众筹 11/11、中文游戏映射 29/29 通过，0 个 JavaScript 错误。
+- ✅ **浏览器 QA**：首页 35/35、首页路线图 / 众筹 11/11、中文游戏映射 29/29、档案与四语 33/33、配装 26/26、制造 21/21、维克洛 21/21、贸易与采矿 35/35、桌面布局 **20/20** 通过，0 个 JavaScript 错误。
 - ✅ **源站审计**：11/11 端点可达；42Kit 两份源文件哈希与本地记录一致。
 - ✅ **Android**：`assembleRelease` 构建成功，APK Signature Scheme v2 校验通过；已在 Android 16 模拟器与 Xiaomi 13 真机上验证核心页面与原生 WebView 流程。
-- 🧪 **自动化脚本**：`tests/` 下 19 个浏览器 / WebView QA 与冒烟脚本；对应结果记录在 [docs/QA.md](docs/QA.md) 与 [docs/qa/](docs/qa)。
+- ✅ **Windows**：Rust `cargo check`、Tauri release 与 NSIS 安装包构建成功；在 WebView2 实际窗口中验证了首页实时数据、侧边导航、`Ctrl+K` 搜索、erkul 自动更新与 UEX 行情弹窗；详见 [docs/QA.md](docs/QA.md#windows-桌面版验证)。
+- 🧪 **自动化脚本**：`tests/` 下 20 个浏览器 / WebView QA 与冒烟脚本；对应结果记录在 [docs/QA.md](docs/QA.md) 与 [docs/qa/](docs/qa)。
 
 ```powershell
 npm run test:home          # 首页专项
 npm run test:localization  # 中文映射专项
+npm run test:desktop       # Windows / 宽屏桌面布局回归
 npm run test:smoke         # 冒烟
 # 更多脚本见 tests/
 ```
 
-> 原生 WebView 测试需要在已安装 APK 的设备/模拟器上运行，并开启 WebView DevTools；浏览器测试需先启动 `npm run dev`。
+> 原生 WebView 测试需要在已安装 APK 的设备/模拟器上运行，并开启 WebView DevTools；浏览器 / 桌面布局测试需先启动 `npm run dev`。
 
 ---
 
 ## 技术栈与仓库结构
 
-**React 19 + TypeScript + Vite 8 + Capacitor 9** 构成 Android 与 Web 共享核心；数据工具使用 Node.js / Python；Windows 端规划为 **Tauri 2**。
+**React 19 + TypeScript + Vite 8 + Capacitor 9** 构成 Android 与 Web 共享核心；Windows 桌面版使用 **Tauri 2 + WebView2 + Rust**；数据工具使用 Node.js / Python。
 
 ```text
 Starport/
@@ -233,11 +279,11 @@ Starport/
 ├─ public/                  图标、字体、舰船图、壁纸、manifest
 ├─ platforms/
 │  ├─ android/              Capacitor Android 原生工程（已发布 v0.7.2）
-│  └─ windows/              Tauri 2 桌面端脚手架（未编译）
+│  └─ windows/              Tauri 2 + WebView2 桌面端（v0.7.2，已构建）
 ├─ tools/                   数据抓取 / 构建、42Kit 更新、源站审计、素材生成
 ├─ tests/                   浏览器 QA、原生 WebView QA、冒烟脚本
 ├─ docs/                    状态、数据说明、审计、QA、路线图、截图
-├─ release/                 发布说明（APK 二进制不提交）
+├─ release/                 发布说明（APK / EXE / ZIP 等二进制不提交）
 ├─ .github/                 CI、数据审计、42Kit 周更 PR、issue/PR 模板
 ├─ capacitor.config.ts      Android 工程路径配置
 └─ package.json
@@ -257,7 +303,7 @@ Starport/
 | [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) | 全部数据来源、字段口径、刷新方式 |
 | [docs/QA.md](docs/QA.md) | 浏览器 / 原生 QA 记录与限制 |
 | [docs/REPO_STRUCTURE.md](docs/REPO_STRUCTURE.md) | 仓库目录、平台边界、命令 |
-| [docs/WINDOWS_PLAN.md](docs/WINDOWS_PLAN.md) | Windows / Tauri 准备与规划 |
+| [docs/WINDOWS_PLAN.md](docs/WINDOWS_PLAN.md) | Windows 端现状、Tauri 2 桌面壳架构与后续原生能力路线 |
 | [docs/GITHUB_READINESS.md](docs/GITHUB_READINESS.md) | GitHub 发布清单、debug 签名与 Actions 说明 |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Android / Windows 后续功能 |
 | [docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md) | 第三方依赖、数据与许可说明 |
@@ -267,7 +313,8 @@ Starport/
 
 ## 路线图
 
-- **Windows 桌面端**：在 `platforms/windows/` 的 Tauri 2 脚手架上实现可启动的桌面壳，再逐步加入游戏目录检测、42Kit 汉化注入（带备份 / 还原）、只读 `game.log` 轨迹、受支持的 `user.cfg` 编辑与置顶小窗。详见 [docs/WINDOWS_PLAN.md](docs/WINDOWS_PLAN.md)。
+- **Windows 原生能力**：在已交付的 Tauri 2 桌面版上逐步加入游戏目录检测、42Kit 汉化注入（带备份 / 还原）、只读 `game.log` 轨迹、受支持的 `user.cfg` 编辑与置顶小窗。详见 [docs/WINDOWS_PLAN.md](docs/WINDOWS_PLAN.md)。
+- **Windows 发布流程**：补齐代码签名与自动更新（Tauri updater）；当前安装包未签名，需核对 SHA-256。
 - **数据更新**：为蓝图、任务、UEX 明细与贸易 / 采矿 / 维克洛快照增加构建期自动刷新与定时 PR；探索把大体积明细放到 Release 数据包并按需下载。
 - **汉化热更新**：把紧凑的 `game-zh.json` 作为可校验数据包发布，支持运行期更新与回滚。
 - **更多自动化**：扩展真机 / 模拟器回归，完善发布与签名流程。
@@ -282,7 +329,7 @@ Starport/
 - **项目许可证**：本项目原创代码、文档与其他原创内容采用 [Creative Commons Attribution-NonCommercial 4.0 International（CC BY-NC 4.0）](LICENSE) 许可。你可以在**署名、注明是否修改、且不用于商业目的**的前提下分享与改编；完整法律文本见 [`LICENSE`](LICENSE)，摘要见 <https://creativecommons.org/licenses/by-nc/4.0/>。如需商业使用，请先联系维护者获得单独授权。
 - **第三方数据与社区汉化**：erkul.games、Star Citizen Wiki API、UEX Corp、RSI 官网、SeekND/Wikelo、42Kit、字体与 opencc-js 等版权归各自权利人，**不适用本项目的 CC BY-NC 4.0 许可**，也不因本项目许可而重新授权；详见 [docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md) 与 [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md)。
 - **数据仅供参考**：游戏数据、行情、路线利润、制造品质、采矿与配装计算均为社区资料或近似模型，可能滞后于游戏版本或与实际结果有差异，最终以游戏内为准。
-- **安全承诺**：Android / Web 版本对游戏安装目录只读，不修改游戏内存，也不绕过任何反作弊或在线检查。请勿在 Issue 中粘贴 keystore、密码、令牌或个人敏感信息。
+- **安全承诺**：Android / Windows / Web 版本当前对游戏安装目录只读，不修改游戏内存，也不绕过任何反作弊或在线检查；Windows 的原生写操作尚未实现。请勿在 Issue 中粘贴 keystore、密码、令牌或个人敏感信息。
 
 ---
 

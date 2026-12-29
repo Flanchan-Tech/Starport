@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "星港",
+  "productName": "Starport",
   "version": "0.7.2",
   "identifier": "com.starport.companion",
   "build": {
@@ -20,11 +20,14 @@
       {
         "label": "main",
         "title": "星港 · 星际公民辅助终端",
-        "width": 1280,
-        "height": 800,
-        "minWidth": 960,
-        "minHeight": 640,
-        "resizable": true
+        "width": 1360,
+        "height": 860,
+        "minWidth": 1100,
+        "minHeight": 720,
+        "resizable": true,
+        "center": true,
+        "maximized": false,
+        "fullscreen": false
       }
     ],
     "security": {
@@ -33,12 +36,16 @@
   },
   "bundle": {
     "active": true,
-    "targets": "all",
+    "targets": [
+      "nsis"
+    ],
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
       "icons/128x128@2x.png",
       "icons/icon.ico"
-    ]
+    ],
+    "shortDescription": "星港 · 星际公民辅助终端（Windows 桌面版）",
+    "longDescription": "星港 Starport 是《星际公民》的非官方辅助终端：舰船百科、DPS 配装、蓝图制造、维克洛图鉴、UEX 市场、贸易航线、采矿求解与实时首页。"
   }
 }

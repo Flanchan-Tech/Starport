@@ -1,0 +1,113 @@
+{
+  "generatedAt": "2026-12-29T11:15:30.520Z",
+  "viewports": [
+    "1440x900",
+    "1100x720",
+    "390x844"
+  ],
+  "passed": 20,
+  "total": 20,
+  "checks": [
+    {
+      "name": "Wide home shows the persistent desktop sidebar",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Bottom tab bar is removed on desktop",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Sidebar exposes primary navigation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Sidebar exposes tool shortcuts",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Sidebar labels the current platform",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Wide home reflows into balanced desktop rows",
+      "pass": true,
+      "detail": "home-ship,home-news,home-campaign,home-events,home-roadmap,home-status"
+    },
+    {
+      "name": "Wide home has no horizontal overflow",
+      "pass": true,
+      "detail": "{\"sw\":1440,\"cw\":1440}"
+    },
+    {
+      "name": "Sidebar navigation routes to /ships",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Sidebar marks the active section",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Ship list becomes a multi-column card grid",
+      "pass": true,
+      "detail": "{\"display\":\"grid\",\"columns\":3,\"rows\":1}"
+    },
+    {
+      "name": "Filter sheet becomes a centered desktop dialog",
+      "pass": true,
+      "detail": "{\"x\":310,\"y\":65.46823120117188,\"width\":820,\"height\":774.0000305175781}"
+    },
+    {
+      "name": "Calculator splits into sticky side rail + main column",
+      "pass": true,
+      "detail": "{\"display\":\"grid\",\"sideWidth\":360,\"sideRight\":652,\"mainLeft\":680}"
+    },
+    {
+      "name": "Settings uses two desktop columns",
+      "pass": true,
+      "detail": "{\"display\":\"grid\",\"sameRow\":true}"
+    },
+    {
+      "name": "Hangar favorites and loadouts sit side by side",
+      "pass": true,
+      "detail": "{\"display\":\"grid\",\"sameRow\":true}"
+    },
+    {
+      "name": "Minimum desktop window has no horizontal overflow on any route",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Sidebar fits the minimum 1100×720 window without internal scrolling",
+      "pass": true,
+      "detail": "{\"scrollHeight\":720,\"clientHeight\":720}"
+    },
+    {
+      "name": "Mobile layout hides the desktop sidebar",
+      "pass": true,
+      "detail": "{\"sidebar\":0,\"tabs\":5,\"tabbarVisible\":true,\"sw\":390,\"cw\":390}"
+    },
+    {
+      "name": "Mobile layout keeps the 5-tab bottom bar",
+      "pass": true,
+      "detail": "{\"sidebar\":0,\"tabs\":5,\"tabbarVisible\":true,\"sw\":390,\"cw\":390}"
+    },
+    {
+      "name": "Mobile home has no horizontal overflow after desktop work",
+      "pass": true,
+      "detail": "{\"sidebar\":0,\"tabs\":5,\"tabbarVisible\":true,\"sw\":390,\"cw\":390}"
+    },
+    {
+      "name": "No JavaScript errors were logged",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "errors": []
+}

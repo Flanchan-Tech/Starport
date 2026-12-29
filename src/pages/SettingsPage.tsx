@@ -36,8 +36,10 @@ import {
 } from "../lib/theme";
 import { classNames, fmtInt } from "../lib/format";
 import { APP_GITHUB_LABEL, APP_GITHUB_URL, APP_VERSION } from "../lib/about";
+import { isTauriDesktop } from "../lib/platform";
 
 export function SettingsPage() {
+  const desktopShell = isTauriDesktop();
   const { theme, updateTheme, resetTheme } = useTheme();
   const { language, setLanguage, languages } = useLanguage();
   const { toast } = useToast();
@@ -480,7 +482,7 @@ export function SettingsPage() {
               <span className="about-mark"><BrandMark size={38} /></span>
               <div>
                 <b>星港 STARPORT</b>
-                <small>星际公民辅助终端 · Android</small>
+                <small>星际公民辅助终端 · {desktopShell ? "Windows" : "Android"}</small>
               </div>
             </div>
             <div className="about-rows">
@@ -539,9 +541,13 @@ export function SettingsPage() {
           </div>
         </section>
 
-        <p className="settings-foot">
-          想了解 Windows 桌面版的进度？<Link to="/me" className="inline-link">回到「我的机库」查看桌面端预告 <ExternalLink size={11} aria-hidden="true" /></Link>
-        </p>
+        {desktopShell ? (
+          <p className="settings-foot">星港 Windows 桌面版 · 设置与本地数据仅保存在这台设备上</p>
+        ) : (
+          <p className="settings-foot">
+            想了解 Windows 桌面版的进度？<Link to="/me" className="inline-link">回到「我的机库」查看桌面端预告 <ExternalLink size={11} aria-hidden="true" /></Link>
+          </p>
+        )}
       </div>
     </div>
   );

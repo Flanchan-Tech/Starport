@@ -3,6 +3,8 @@
  * Wiki API. Unlike RSI's roadmap endpoint this API allows browser CORS, so it
  * can be fetched directly in dev, static web and Android WebView.
  */
+import { appFetch } from "./platform";
+
 export const RSI_FUNDING_URL = "https://robertsspaceindustries.com/funding-goals";
 const STATS_API_URL = "https://api.star-citizen.wiki/api/stats?limit=2";
 const CACHE_KEY = "starport.campaign.v1";
@@ -108,7 +110,7 @@ export async function loadCampaign(force = false): Promise<CampaignLoadResult> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 15000);
   try {
-    const res = await fetch(STATS_API_URL, {
+    const res = await appFetch(STATS_API_URL, {
       signal: controller.signal,
       cache: "no-store",
       headers: { Accept: "application/json" },

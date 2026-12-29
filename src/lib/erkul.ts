@@ -15,6 +15,7 @@ import type {
   ShipRack,
   ShipWeaponry,
 } from "../types";
+import { appFetch } from "./platform";
 
 /**
  * Live data updater for ships and equipment.
@@ -1235,7 +1236,7 @@ async function fetchWithTimeout(url: string, timeoutMs = 45000): Promise<Respons
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const res = await fetch(url, { signal: controller.signal, cache: "no-store" });
+    const res = await appFetch(url, { signal: controller.signal, cache: "no-store" });
     if (!res.ok) throw new Error(`HTTP ${res.status} (${url})`);
     return res;
   } finally {

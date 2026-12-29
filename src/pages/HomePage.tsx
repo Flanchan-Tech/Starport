@@ -29,6 +29,7 @@ import { RSI_ROADMAP_URL } from "../lib/roadmap";
 import { RSI_FUNDING_URL } from "../lib/campaign";
 import { useLiveCounts } from "../lib/liveCounts";
 import { APP_VERSION } from "../lib/about";
+import { useMediaQuery } from "../lib/useMediaQuery";
 
 const FALLBACK_POSTER = "/wallpapers/m60.jpg";
 
@@ -49,6 +50,7 @@ function hashText(text: string): number {
 }
 
 export function HomePage() {
+  const desktopLayout = useMediaQuery("(min-width: 1024px)");
   const data = useData();
   const { theme } = useTheme();
   const { language } = useLanguage();
@@ -270,7 +272,7 @@ export function HomePage() {
 
       <div className="page-pad home-body">
         <section id="home-news" aria-label="最新情报">
-          <SectionHead index="01" label="TRANSMISSION" title="最新情报" />
+          <SectionHead index={desktopLayout ? "02" : "01"} label="TRANSMISSION" title="最新情报" />
           <div className="news-list glass">
             {data.news.slice(0, 4).map((item) => (
               <a key={item.id} href={item.url} target="_blank" rel="noreferrer noopener" className="news-row">
@@ -285,7 +287,7 @@ export function HomePage() {
         </section>
 
         <section id="home-ship" aria-labelledby="featured-title">
-          <SectionHead index="02" label="SPOTLIGHT" title="今日舰船" to="/ships" toLabel="全部舰船" />
+          <SectionHead index={desktopLayout ? "01" : "02"} label="SPOTLIGHT" title="今日舰船" to="/ships" toLabel="全部舰船" />
           <article className="featured-ship glass" aria-labelledby="featured-title">
             <Link to={`/ships/${featured.id}`} className="featured-media-link" aria-label={`查看 ${featured.name} 详情`}>
               <div className="featured-media">
@@ -360,7 +362,7 @@ export function HomePage() {
 
         <section id="home-events" aria-label="活动日程">
           <SectionHead
-            index="03"
+            index={desktopLayout ? "04" : "03"}
             label="EVENTS"
             title="活动日程"
             href={SC_EVENTS_URL}
@@ -374,7 +376,7 @@ export function HomePage() {
 
         <section id="home-status" aria-label="服务器状态">
           <SectionHead
-            index="04"
+            index={desktopLayout ? "06" : "04"}
             label="SERVER STATUS"
             title="服务器状态"
             href={RSI_STATUS_URL}
@@ -399,7 +401,7 @@ export function HomePage() {
 
         <section id="home-campaign" aria-label="众筹里程碑">
           <SectionHead
-            index="06"
+            index={desktopLayout ? "03" : "06"}
             label="CROWDFUNDING"
             title="众筹里程碑"
             href={RSI_FUNDING_URL}

@@ -1,4 +1,5 @@
 import type { CommodityPriceRow, UexPriceRow } from "../types";
+import { appFetch } from "./platform";
 
 const UEX_BASE = "https://uexcorp.space/api/2.0";
 
@@ -6,7 +7,7 @@ async function fetchJson<T>(url: string, timeoutMs = 16000): Promise<T> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const res = await fetch(url, { signal: controller.signal, headers: { Accept: "application/json" } });
+    const res = await appFetch(url, { signal: controller.signal, headers: { Accept: "application/json" } });
     if (!res.ok) throw new Error(`请求失败（HTTP ${res.status}）`);
     return (await res.json()) as T;
   } catch (error) {

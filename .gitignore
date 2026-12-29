@@ -32,9 +32,14 @@ platforms/android/app/src/main/res/xml/config.xml
 release/*.apk
 release/*.aab
 release/*.sha256
+release/*.exe
+release/*.msi
+release/*.zip
 release/archive/
 release/**/*.apk
 release/**/*.aab
+release/**/*.exe
+release/**/*.msi
 release/**/*.sha256
 !release/README.md
 

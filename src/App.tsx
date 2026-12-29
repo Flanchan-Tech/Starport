@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { BrowserRouter, Link, Route, Routes, useLocation, useNavigate } from "react-router-dom";
+import { BrowserRouter, HashRouter, Link, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { Capacitor } from "@capacitor/core";
 import { App as CapacitorApp } from "@capacitor/app";
 import { SplashScreen } from "@capacitor/splash-screen";
@@ -26,6 +26,7 @@ import { MiningPage } from "./pages/MiningPage";
 import { MePage } from "./pages/MePage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { SearchPage } from "./pages/SearchPage";
+import { isTauriDesktop, openExternal } from "./lib/platform";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -103,6 +104,45 @@ function NativeBridge() {
   return null;
 }
 
+/**
+ * Desktop-only (Tauri / WebView2) conveniences: open external links in the
+ * system browser and provide familiar Windows keyboard shortcuts.
+ */
+function DesktopBridge() {
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (!isTauriDesktop()) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      const modifier = event.ctrlKey || event.metaKey;
+      if (!modifier || event.altKey) return;
+      const key = event.key.toLowerCase();
+      if (key === "k") {
+        event.preventDefault();
+        navigate("/search");
+      } else if (key === ",") {
+        event.preventDefault();
+        navigate("/settings");
+      }
+    };
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const target = event.target instanceof Element ? event.target.closest("a") : null;
+      if (!target || target.getAttribute("target") !== "_blank") return;
+      const href = target.getAttribute("href") ?? "";
+      if (!/^https?:\/\//i.test(href)) return;
+      event.preventDefault();
+      void openExternal(href).catch(() => undefined);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    document.addEventListener("click", onClick, true);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("click", onClick, true);
+    };
+  }, [navigate]);
+  return null;
+}
+
 function NotFoundPage() {
   return (
     <div className="page">
@@ -120,14 +160,16 @@ function NotFoundPage() {
 }
 
 export default function App() {
+  const Router = isTauriDesktop() ? HashRouter : BrowserRouter;
   return (
     <LanguageProvider>
       <ThemeProvider>
         <ToastProvider>
-          <BrowserRouter>
+          <Router>
             <DataProvider>
               <ScrollToTop />
               <NativeBridge />
+              <DesktopBridge />
               <Routes>
                 <Route element={<AppShell />}>
                   <Route path="/" element={<HomePage />} />
@@ -149,7 +191,7 @@ export default function App() {
                 </Route>
               </Routes>
             </DataProvider>
-          </BrowserRouter>
+          </Router>
         </ToastProvider>
       </ThemeProvider>
     </LanguageProvider>

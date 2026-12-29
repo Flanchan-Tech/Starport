@@ -4,7 +4,7 @@
 
 ```text
 starport/
-├─ src/                      # 共享 React/TypeScript 应用（Android 与未来 Windows 共用）
+├─ src/                      # 共享 React/TypeScript 应用（Android、Windows 与 Web 共用）
 ├─ public/                   # Web 公共资源（舰船图、壁纸、图标、manifest 等）
 ├─ index.html
 ├─ vite.config.ts            # 共享 Vite 配置与开发代理
@@ -18,8 +18,8 @@ starport/
 │  │  ├─ gradle/
 │  │  ├─ keystore.properties.example
 │  │  └─ README.md
-│  └─ windows/               # Windows 桌面端（Tauri 2 脚手架，尚未编译）
-│     ├─ src-tauri/          # Cargo / tauri.conf.json / capabilities / icons
+│  └─ windows/               # Windows 桌面端（Tauri 2 + WebView2，v0.7.2 已实现）
+│     ├─ src-tauri/          # Cargo / tauri.conf.json / capabilities / icons / main.rs
 │     └─ README.md
 ├─ tools/                    # 数据抓取/构建、42Kit 自动更新、素材生成、源站审计
 ├─ tests/                    # 浏览器 QA、原生 WebView QA、smoke
@@ -34,7 +34,7 @@ starport/
 │  ├─ findings/              # 领域核对记录
 │  ├─ qa/                    # QA 结果
 │  └─ screenshots/
-├─ release/                  # 本地发布产物；APK 等二进制不提交
+├─ release/                  # 本地发布产物；APK / EXE / MSI 等二进制不提交
 ├─ _research/                # 原始缓存/中间数据（git 忽略）
 ├─ .github/                  # CI、自动更新、源站审计、issue/PR 模板
 ├─ .gitignore / .gitattributes / .editorconfig
@@ -47,7 +47,7 @@ starport/
 - **Android 原生工程**已移到 `platforms/android/`。Capacitor CLI 通过 `capacitor.config.ts` 的 `android.path` 找到它；`npx cap sync android` 会生成正确的 `../../node_modules` 相对 Gradle 路径。
 - **数据与构建脚本**已从 `_research/` / `scripts/` 分到 `tools/`；`_research/` 只保留下载缓存、API 原始响应和中间 JSON，可随时重新生成。
 - **测试脚本**全部在 `tests/`，从仓库根目录运行（`node tests/qa-*.mjs`）。原生测试需要 APK、adb forward 与 CDP 端口，详见 `docs/QA.md`。
-- **Windows 原生工程**在 `platforms/windows/`；当前只是 Tauri 2 脚手架和规划，未编译。
+- **Windows 原生工程**在 `platforms/windows/`：Tauri 2 + WebView2，已与 Android 对齐全部功能；平台差异通过 `src/lib/platform.ts`（网络桥、外链）和 `src/styles/desktop.css`（≥1024px 桌面布局）隔离，未写死页面的平台判断。
 - **发布产物**在 `release/`，二进制被 git 忽略；GitHub 上请用 Releases 分发。
 
 ## 常用命令
@@ -62,6 +62,10 @@ npm run cap:sync              # 构建 Web 并 cap sync android
 cd platforms/android
 .\gradlew.bat assembleRelease --no-daemon
 
+npm run desktop:dev           # Tauri 开发模式（自动启动根目录 Vite）
+npm run desktop:build         # Tauri release + NSIS 安装包
+npm run test:desktop          # 桌面布局/断点/居中弹层 QA（需 dev server）
+
 node tools/audit_sources.mjs  # 源站健康审计
 python tools/update_game_localization.py
 python tools/update_game_localization.py --check
@@ -71,7 +75,7 @@ node tests/qa-game-zh-v071.mjs
 node tests/smoke.mjs
 ```
 
-`platforms/windows` 暂无构建验证；先读 [`WINDOWS_PLAN.md`](WINDOWS_PLAN.md)。
+Windows 端已完成 Rust `cargo check`、release 构建与 NSIS 安装包；运行时验证记录见 [`QA.md`](QA.md)，构建命令见 [`../platforms/windows/README.md`](../platforms/windows/README.md)。
 
 ## 为什么不把共享 UI 放进 `apps/android`
 

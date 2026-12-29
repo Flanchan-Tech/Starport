@@ -41,6 +41,21 @@ SOFTWARE.
 
 Source: <https://github.com/nk2028/opencc-js>
 
+## Windows desktop dependencies
+
+The Windows desktop shell under `platforms/windows` uses:
+
+- **Tauri 2** (MIT OR Apache-2.0) and `@tauri-apps/api` / `@tauri-apps/cli`
+  (MIT OR Apache-2.0) — <https://github.com/tauri-apps/tauri>
+- **reqwest** (MIT OR Apache-2.0), **base64** (MIT OR Apache-2.0) and
+  **open** (MIT) Rust crates for the native HTTP bridge and external-link
+  opening.
+- **Microsoft Edge WebView2 Runtime** (system component; redistributed under
+  Microsoft's terms, not bundled with the source tree).
+
+Their license texts remain with the respective packages and are not changed
+by Starport's CC BY-NC 4.0 license.
+
 ## Translation drafts
 
 English and Japanese UI translation drafts were produced with the public

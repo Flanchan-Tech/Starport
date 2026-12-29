@@ -1008,6 +1008,8 @@ export function CalculatorPage() {
           </div>
         )}
 
+        <div className="calc-layout">
+          <div className="calc-side">
         <button
           type="button"
           className="ship-select glass"
@@ -1212,6 +1214,8 @@ export function CalculatorPage() {
           </div>
         )}
 
+          </div>
+          <div className="calc-main">
         <section className="detail-section calc-section" id="calc-state" aria-label="船况模拟">
           <div className="section-head compact">
             <div className="section-head-text">
@@ -1810,6 +1814,8 @@ export function CalculatorPage() {
             Star Citizen Wiki（{data.meta.wikiVersion}），行情来自 UEX。电力与冷却是对游戏模型的近似：手动分配不会超出供电预算，武器供电不足时
             DPS 按比例缩放；支持 SCM / NAV 模式、系统开关与空置组件；未计入炮塔 / 队友武器、距离衰减、目标抗性、完整热容与接线 / 损伤。配装结果仅供规划参考。
           </p>
+        </div>
+          </div>
         </div>
       </div>
 

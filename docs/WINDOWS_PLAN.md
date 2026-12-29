@@ -1,59 +1,81 @@
-# Windows 端准备与规划（2026-12-28）
+# Windows 端现状与路线（2026-12-29）
 
 ## 现状
 
-- 共享 Web 应用留在仓库根目录；`platforms/windows/` 已放入 **Tauri 2 脚手架**：
-  - `src-tauri/Cargo.toml`、`build.rs`、`src/main.rs`
-  - `tauri.conf.json`（窗口 1280×800，开发 URL `http://127.0.0.1:5173`，产物 `../../../dist`，图标已生成）
-  - `capabilities/default.json`
-- **尚未编译**：当前开发机没有 Rust/Cargo，也没有 Windows 构建所需的 Rust MSVC 工具链。第一次在 Windows 开发机使用前，请在 `platforms/windows` 执行 `npm install` 并按 `README.md` 安装依赖；如果 Tauri 2 配置路径或版本有差异，以 `cargo tauri build` 的提示为准修正。
-- 当前共享代码中只有两处直接使用 Capacitor：
-  - `src/lib/rsi.ts`（官网/Status/路线图请求）
-  - `src/lib/liveCounts.ts`（UEX 页面与计数）
-  
-  Windows 壳需要把这两处接到平台适配层，或者使用 Tauri 的 HTTP 权限；不能直接依赖 Android 的 CapacitorHttp。
+- **Windows 桌面版已实现并可构建、可运行**：`platforms/windows/` 是 Tauri 2 + 系统 WebView2 桌面壳，复用仓库根目录的共享 React + TypeScript + Vite 核心。
+- **功能与 Android / Web 对齐**：首页（官网头图、情报、今日舰船、活动、服务器状态、开发路线图、众筹里程碑）、舰船百科、维克洛图鉴、DPS 配装台、蓝图制造台、资料库、UEX 物品图鉴、贸易行情、贸易航线、采矿激光求解、我的机库、设置、全库搜索。
+- **桌面显示**：≥1024px 使用固定左侧导航、顶部工具条、宽屏网格（舰船/资料库/贸易行情等 2–3 列）、首页 12 列排布、设置/机库双栏、配装台粘性侧栏和居中对话框；Android 端仍保留原有底部标签栏与 640px 单列布局（断点以下完全沿用）。
+- **Windows 窗口**：默认 `1360×860`，最小 `1100×720`，可缩放/最大化，系统原生标题栏；当前未使用无边框自绘标题栏。
+- **平台桥**：Rust 命令 `http_request`（仅 HTTPS GET、超时、桌面 UA、base64 响应体）绕过上游 CORS，对应 Android 的 CapacitorHttp；`open_external` 用系统默认浏览器打开外链；桌面使用 HashRouter。
+- **键盘**：`Ctrl+K` 搜索、`Ctrl+,` 设置、`Esc` 关闭弹层。
+- **交付物**：`platforms/windows/src-tauri/target/release/starport.exe` 与 NSIS 安装包 `bundle/nsis/Starport_0.7.2_x64-setup.exe`；本地副本放在 `release/`，二进制不进入 Git。
+- **尚未实现**：游戏安装目录检测、42Kit 注入/备份/还原、`game.log` 轨迹、`user.cfg`/启动参数编辑、置顶小窗；以及代码签名和自动更新。这些是下一阶段 Native 功能，不影响本版本使用全部 Android 已有功能。
+- **未签名提示**：当前 Windows 构建未做代码签名，SmartScreen 可能提示未知发布者；请核对 SHA-256。
 
-## 推荐架构
+## 架构
 
 ```text
-根目录共享 UI / 计算 / 数据
+仓库根目录共享 UI / 计算 / 数据集 / 本地化
         │
-        ├─ Android: Capacitor WebView + CapacitorHttp + Android 原生能力
-        └─ Windows: Tauri 2 + WebView2
-                     ├─ tauri-plugin-http / reqwest（需要 CORS 绕过的 HTTP）
-                     ├─ Rust commands：游戏目录检测、文件读写、日志追踪
-                     └─ 前端平台适配层 src/lib/platform/
+        ├─ Android: Capacitor 9 WebView + CapacitorHttp（RSI/UEX 等无 CORS 源）
+        ├─ Windows: Tauri 2 + WebView2
+        │            ├─ 根目录 dist/ 作为 frontendDist
+        │            ├─ Rust command http_request（reqwest + rustls）绕开 CORS，返回 base64 字节
+        │            ├─ Rust command open_external（默认浏览器）
+        │            └─ 原生能力预留：游戏目录 / 文件 / 日志 / 设置
+        └─ Web: fetch + Vite 代理 / 公共 CORS 中转
 ```
 
-建议准备的小适配器（尚未实现）：
+关键代码：
 
-- `src/lib/platform/http.ts`：`requestText/requestJson`，Android 走 CapacitorHttp，Windows 走 Tauri HTTP 或 invoke，浏览器走 Vite 代理/公开 CORS 中转。
-- `src/lib/platform/storage.ts`：已有 `localStorage`/IndexedDB 在 WebView2 上通常可用，不需要为了 Windows 重写；大文件（壁纸、日志）走原生文件系统。
-- `src/lib/platform/game.ts`（Windows only）：检测 `Data.p4k`/`Bin64`/`user.cfg`/`game.log`；仅在用户明确触发时读写受支持文件。
+- `src/lib/platform.ts`：`isTauriDesktop()`、`appFetch()`、`openExternal()`；桌面走 Tauri `invoke`，浏览器/Android 回退到原 `fetch` / CapacitorHttp。
+- `src/lib/rsi.ts`、`liveCounts.ts`、`api.ts`、`campaign.ts`、`erkul.ts`：网络请求接入平台桥；erkul 的 raw-deflate 解压逻辑与 Android 共用。
+- `src/App.tsx`：Tauri 中使用 HashRouter，并处理外链交给系统浏览器与桌面快捷键；`AppShell.tsx` 按视口切换侧边栏/底部栏。
+- `src/components/DesktopSidebar.tsx`：桌面左侧导航（主导航、工具、设置、版本）。
+- `src/styles/desktop.css`：所有 ≥1024px 的桌面覆盖样式，不改动移动端基础样式。
+- `src/pages/CalculatorPage.tsx`、`DatabasePage.tsx`、`HomePage.tsx`、`MePage.tsx`、`SettingsPage.tsx`：为宽屏布局/桌面文案提供的轻量结构适配（移动端顺序不变）。
+- `platforms/windows/src-tauri/src/main.rs`：Tauri 入口与两个原生命令；`tauri.conf.json` 配置窗口与 NSIS 打包。
 
-## Windows 专属功能路线
+## 后续 Windows 原生能力路线
 
 | 优先级 | 功能 | 说明 |
 | --- | --- | --- |
-| P0 | 壳可启动、共享页面可用 | 先验证 WebView2 加载根目录 `dist`、路由、主题、本地存储；修复所有 `@capacitor/core` 直接依赖。 |
-| P0 | 平台 HTTP 适配 | 官网/Status/路线图/计数在 Windows 下不走 AllOrigins 兜底也能稳定读取。 |
-| P1 | 42Kit 汉化安装/还原 | 检测 LIVE/PTU；下载/校验 42Kit 包；写入前备份，展示 diff，一键还原。**不要在未确认时自动写游戏目录**。 |
-| P1 | `game.log` 只读追踪 | 解析坐标/移动/量子跃迁/会话，生成轨迹和摘要；默认只读，不上传。 |
-| P1 | 游戏外设置 | 只支持白名单用户级设置；检测游戏进程；写入前备份。 |
-| P2 | 置顶小窗 / 托盘 | 当前舰船、DPS、贸易路线、倒计时。 |
-| P2 | 自动更新 | Tauri updater 与数据包分离；APK/Windows 安装包走 GitHub Releases。 |
+| P0 | 游戏安装目录检测（只读） | 识别 LIVE / PTU、`Data.p4k`、`Bin64`、`user.cfg`、`game.log`；仅按用户选择路径读取，不上传。 |
+| P0 | 只读 `game.log` 浏览 | 在页面内查看路径与基础会话信息，先不做写操作。 |
+| P1 | 42Kit 汉化包管理 | 下载/校验/备份/注入/还原；写前备份，一键还原；显示目标路径与变更文件。 |
+| P1 | `user.cfg` / 启动参数编辑 | 仅支持已核对字段；展示 diff、写前备份、恢复入口、失败回滚。 |
+| P2 | 轨迹回放 | 基于 `game.log` 的只读解析；数据只保留本机。 |
+| P2 | 置顶小窗 | 当前舰船、DPS、常用贸易路线、活动倒计时。 |
+| P2 | 自动更新与正式签名 | 代码签名证书、更新签名、版本发布流程；当前仅手动安装 NSIS 包。 |
 
-## Tauri 权限与安全边界
+原则：任何写游戏文件的操作都只做本地、可还原、用户明确触发的合规修改；不修改游戏内存、不绕过反作弊，不上传日志/存档；不自动下载可执行代码或无授权素材。详见 [`../SECURITY.md`](../SECURITY.md)。
 
-- 初始 capability 只启用 `core:default`；新增文件读写/HTTP/shell 能力时逐项增加 scope，不要直接开全局 fs。
-- 任何游戏目录写入都要有：路径校验、版本识别、备份、用户确认、恢复入口、失败回滚。
-- `game.log`、设置、截图只保存在本机；无账号、无上传。
-- Windows 端不修改游戏内存、不绕过反作弊、不做联机优势改动。
+## 构建前置条件
 
-## 开发顺序建议
+1. Windows 10/11 + WebView2 Runtime。
+2. Node.js 22.12+（CI 使用 Node 24）。
+3. Rust stable MSVC 工具链（`rustup default stable-x86_64-pc-windows-msvc`）。
+4. Visual Studio Build Tools 的 C++ 构建工具工作负载（含 Windows SDK）。
+5. `platforms/windows` 下执行 `npm install` 安装 `@tauri-apps/cli`。
 
-1. 在 Windows 开发机安装 Rust MSVC + WebView2；让 `platforms/windows` 的 `tauri dev` 跑起来。
-2. 抽出 HTTP/平台适配层，并让 Android/浏览器回归继续通过（不要破坏现有 Capacitor 行为）。
-3. 做只读的 `game.log` 浏览/目录检测，验证权限模型。
-4. 再做 42Kit 备份/注入/还原与设置编辑；每一步加显式备份/恢复。
-5. 接入 Windows 安装包构建和 GitHub Release 流程；在公开前完成签名与许可核查。
+```powershell
+# 根目录
+npm install
+npm run desktop:dev      # tauri dev（自动起 Vite 开发服务器）
+npm run desktop:build    # tauri build（release + NSIS 安装包）
+```
+
+共享前端验证：
+
+```powershell
+npm run typecheck
+npm run build
+npm run test:desktop     # 桌面布局/居中弹层/响应式断点（浏览器 20 项）
+```
+
+## 推荐下一步
+
+1. 先做**只读**的目录检测与 `game.log` 信息面板，验证 Tauri command / scope / 权限模型。
+2. 做 42Kit 管理时先实现“备份 + 还原”骨架，再加注入；每一步写操作都要求显式触发并展示 diff。
+3. 发布流程补齐代码签名与 Release SHA-256；评估自动更新（Tauri updater）的签名方案。
+4. 如需减少安装包依赖 WebView2 的顾虑，可在 NSIS 中切换固定版本 WebView2 引导/内嵌策略（当前使用系统 WebView2）。

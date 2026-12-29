@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Capacitor, CapacitorHttp } from "@capacitor/core";
+import { appFetch, isTauriDesktop } from "./platform";
 
 /**
  * Lightweight "catalog totals" for the home stat strip. These are intentionally
@@ -76,6 +77,16 @@ function isNativeApp(): boolean {
 
 /** UEX's HTML page only allows its own origin, so use native HTTP / Vite proxy / public relay. */
 async function fetchUexItemsPage(): Promise<string> {
+  if (isTauriDesktop()) {
+    return withTimeout(
+      appFetch(UEX_ITEMS_PAGE_URL, { cache: "no-store", headers: { Accept: "text/html, */*;q=0.8" } }).then((response) => {
+        if (!response.ok) throw new Error(`UEX HTTP ${response.status}`);
+        return response.text();
+      }),
+      22000,
+      "UEX 网站请求超时",
+    );
+  }
   if (isNativeApp()) {
     return withTimeout(
       CapacitorHttp.get({
@@ -117,7 +128,7 @@ async function fetchJson<T>(url: string, timeoutMs = 15000): Promise<T> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const response = await fetch(url, {
+    const response = await appFetch(url, {
       signal: controller.signal,
       cache: "no-store",
       headers: { Accept: "application/json" },

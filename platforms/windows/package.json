@@ -2,12 +2,13 @@
   "name": "@starport/windows",
   "private": true,
   "version": "0.7.2",
-  "description": "Starport Windows desktop shell (Tauri 2) — scaffold, not yet built",
+  "description": "Starport Windows desktop app (Tauri 2 + WebView2)",
   "license": "CC-BY-NC-4.0",
   "scripts": {
     "tauri": "tauri",
     "dev": "tauri dev",
-    "build": "tauri build"
+    "build": "tauri build",
+    "build:exe": "tauri build --no-bundle"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.0.0"

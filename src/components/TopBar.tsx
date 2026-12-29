@@ -34,7 +34,11 @@ export function TopBar({ title, back = false, overlay = false, right, onBack }: 
           <BrandMark size={24} />
         </Link>
       )}
-      {title ? <div className="topbar-title">{title}</div> : <div className="topbar-title" />}
+      {title ? (
+        <div className={classNames("topbar-title", title === "星港" && "topbar-title-home")}>{title}</div>
+      ) : (
+        <div className="topbar-title" />
+      )}
       <div className="topbar-right">{right}</div>
     </header>
   );

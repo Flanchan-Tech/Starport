@@ -4,7 +4,7 @@
 
 ## 已完成
 
-- 目录归类：共享 Web 核心在根目录；Android 原生工程在 `platforms/android/`；Windows Tauri 脚手架在 `platforms/windows/`；数据/构建工具在 `tools/`；QA 在 `tests/`。
+- 目录归类：共享 Web 核心在根目录；Android 原生工程在 `platforms/android/`；Windows Tauri 2 + WebView2 桌面端在 `platforms/windows/`；数据/构建工具在 `tools/`；QA 在 `tests/`。
 - `.gitignore`：忽略 `node_modules/`、`dist/`、`_qa/`、`_research/`、`__pycache__/`、`*.log`、APK/Release 二进制、Gradle 构建输出、**keystore / `keystore.properties` / `local.properties`**、`.env` 等。
 - `.gitattributes`、`.editorconfig`。
 - CI：`.github/workflows/ci.yml`（Node 24：`npm ci` + `typecheck` + `build`）；主分支 CI 已通过。
@@ -15,6 +15,7 @@
 - **许可证**：项目原创代码、文档与其他原创内容采用 **CC BY-NC 4.0**，完整文本见 [`LICENSE`](../LICENSE)；根 README、`package.json`、`docs/PROJECT_REFERENCE.md` 与 `docs/THIRD_PARTY_NOTICES.md` 已同步。第三方数据、社区汉化与游戏素材不在此许可范围内。
 - **签名**：`platforms/android/app/build.gradle` 的 release buildType 使用 `signingConfigs.debug`；`assembleRelease` 产出的 `app-release.apk` 由本机 Android debug keystore 签名（证书 DN `C=US, O=Android, CN=Android Debug`，证书 SHA-256 `2d094f9518592578faddfb4d9fd3113190bfe5baa31ffe18b7fdfe7a008e9b61`）。早期演示 keystore 不再被构建引用。
 - **APK 发布**：Release `v0.7.2` 的资产包含 `starport-0.7.2-android.apk`（26,968,986 字节，SHA-256 `79e7b6a17a89eb89b6401b07ddf47dc62ba631de2dc944bec950ce6228d5d30e`）与对应的 `.sha256`。
+- **Windows 发布**：Release `v0.7.2` 增加 `starport-0.7.2-windows-x64-setup.exe`（26,663,904 字节，SHA-256 `411ea976b7a966c210c590f275b2e6b0d8702a541e53aae82a48b93857698a4f`）、`starport-0.7.2-windows-x64-portable.zip`（27,434,850 字节，SHA-256 `807591a76937b48297bf50422d44702e337a190b3d1add69c731106e3b951345`）及对应 `.sha256`。Windows 安装包/exe **未做代码签名**。
 - 已添加远程 `origin` 并推送 `main`；仓库简介与 topics 已更新。
 
 ## 仍需处理 / 注意事项
@@ -24,8 +25,8 @@
    - 提升 `versionCode` 并发布新的安装包——同一包名不能用新密钥覆盖安装已发布的 debug 包，用户需要先卸载旧包。
 2. **确认 42Kit 再分发条款**：当前只提交派生的紧凑映射 `game-zh.json` 和来源哈希，不提交约 11 MB 的原始 `global.ini`；请核对 42Kit / 社区汉化组的使用条款。`_research/` 已被忽略，不会上传。
 3. **决定 Actions 权限**：自动本地化 PR 需要 `contents: write` 与 `pull-requests: write`；若组织策略禁止，可先只保留 `--check` 或手动运行。
-4. **分支保护与密钥**：建议在 `main` 上启用分支保护：要求 PR 与 CI 通过；禁止直接 push 二进制/密钥。不要提交 `release/*.apk`、`release/archive/`、keystore、`keystore.properties`、`local.properties`、`.env`、`_research/`、`_qa/`、`dist/`、`node_modules/`。
-5. **Windows 状态说明**：`platforms/windows/` 只是未编译的 Tauri 脚手架；README 已明确 Windows 当前不含可安装客户端。
+4. **分支保护与密钥**：建议在 `main` 上启用分支保护：要求 PR 与 CI 通过；禁止直接 push 二进制/密钥。不要提交 `release/*.apk`、`release/*.exe`、`release/*.zip`、`release/archive/`、keystore、`keystore.properties`、`local.properties`、`.env`、`_research/`、`_qa/`、`dist/`、`node_modules/`、`platforms/windows/src-tauri/target/`。
+5. **Windows 签名与更新**：当前 Windows 构建未签名（SmartScreen 会提示未知发布者），且未接入自动更新。正式发布前应配置代码签名证书并设计 Tauri updater 的签名/公钥；原生游戏目录、42Kit 注入等能力仍在路线图中，当前版本对游戏安装目录只读。
 6. **许可证范围**：CC BY-NC 4.0 是非商业许可，不能因为项目采用该许可而重新授权第三方数据/素材；商业使用需另行联系维护者。GitHub 的许可证识别可能显示 `Other` 或 `CC-BY-NC-4.0`，以仓库内 [`LICENSE`](../LICENSE) 文本为准。
 
 ## 推送命令
@@ -42,6 +43,6 @@ git push -u origin main
 ## 当前仓库状态
 
 - 分支 `main`，远程 `origin` 指向 <https://github.com/Flanchan-Tech/Starport>。
-- 最新发布：<https://github.com/Flanchan-Tech/Starport/releases/tag/v0.7.2>（Android v0.7.2，debug 签名 APK）。
+- 最新发布：<https://github.com/Flanchan-Tech/Starport/releases/tag/v0.7.2>（Android v0.7.2 debug 签名 APK；Windows v0.7.2 未签名 NSIS 安装包与便携版）。
 - 提交历史与工作区状态用 `git log --oneline`、`git status --short` 查看。
 - 详细结构与命令：[`REPO_STRUCTURE.md`](REPO_STRUCTURE.md)。

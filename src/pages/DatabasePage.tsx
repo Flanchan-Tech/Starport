@@ -146,6 +146,7 @@ export function DatabasePage() {
           description="制造蓝图、任务报酬、全量物品，以及贸易航线与采矿求解工具。"
         />
 
+        <div className="database-tools">
         <Link to="/craft" className="database-craft-entry glass">
           <span className="icon-tile"><Hammer size={21} aria-hidden="true" /></span>
           <span className="database-uex-entry-text">
@@ -199,6 +200,7 @@ export function DatabasePage() {
             <ChevronRight size={16} aria-hidden="true" />
           </span>
         </Link>
+        </div>
 
         <div className="segmented glass" role="tablist" aria-label="资料库分类">
           {TABS.map((t) => {

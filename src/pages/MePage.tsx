@@ -31,6 +31,7 @@ import { ShipImage } from "../components/ShipImage";
 import { BrandMark } from "../components/BrandMark";
 import { classNames, fmtInt } from "../lib/format";
 import { APP_VERSION } from "../lib/about";
+import { isTauriDesktop } from "../lib/platform";
 
 const AVATAR_PRESETS = [
   { id: "preset:star", label: "星芒", icon: Star },
@@ -54,6 +55,7 @@ function PilotAvatar({ avatar, size }: { avatar: string | null; size: number }) 
 }
 
 export function MePage() {
+  const desktopShell = isTauriDesktop();
   const data = useData();
   const { shipById } = useDataIndex();
   const { ids, has, toggle } = useFavorites();
@@ -387,32 +389,58 @@ export function MePage() {
           </div>
         </section>
 
-        <section aria-label="桌面端预告">
-          <SectionHead index="04" label="WINDOWS DESKTOP" title="桌面端预告" />
+        <section aria-label={desktopShell ? "Windows 桌面端" : "桌面端预告"}>
+          <SectionHead index="04" label="WINDOWS DESKTOP" title={desktopShell ? "Windows 桌面端" : "桌面端预告"} />
           <div className="desktop-card glass">
             <div className="desktop-head">
               <span className="icon-tile"><Gamepad2 size={20} aria-hidden="true" /></span>
               <div>
-                <h3>Windows 版将解锁的三项能力</h3>
-                <p>安卓端只读云端资料；桌面端可直接和本机游戏打交道。</p>
+                <h3>{desktopShell ? "Windows 桌面版 · 完整功能已就绪" : "Windows 版将解锁的三项能力"}</h3>
+                <p>
+                  {desktopShell
+                    ? "与 Android 相同的舰船、配装、资料库与工具，已适配宽屏布局、键盘快捷键与系统浏览器打开链接。"
+                    : "安卓端只读云端资料；桌面端可直接和本机游戏打交道。"}
+                </p>
               </div>
             </div>
             <ul className="desktop-list">
-              <li>
-                <span className="desktop-ico"><Languages size={16} aria-hidden="true" /></span>
-                <span><b>社区汉化下载与注入</b><small>检测安装目录，校验后放到正确位置</small></span>
-                <em>Windows</em>
-              </li>
-              <li>
-                <span className="desktop-ico"><Gamepad2 size={16} aria-hidden="true" /></span>
-                <span><b>游戏外修改部分设置</b><small>画质、按键与界面选项</small></span>
-                <em>Windows</em>
-              </li>
-              <li>
-                <span className="desktop-ico"><Route size={16} aria-hidden="true" /></span>
-                <span><b>game.log 轨迹分析</b><small>解析坐标与移动并回放路线</small></span>
-                <em>Windows</em>
-              </li>
+              {desktopShell ? (
+                <>
+                  <li>
+                    <span className="desktop-ico"><BookOpen size={16} aria-hidden="true" /></span>
+                    <span><b>完整功能</b><small>舰船百科、配装台、资料库、贸易行情与采矿工具</small></span>
+                    <em>Windows</em>
+                  </li>
+                  <li>
+                    <span className="desktop-ico"><Gamepad2 size={16} aria-hidden="true" /></span>
+                    <span><b>桌面体验</b><small>左侧导航、宽屏网格、居中弹层与 Ctrl+K 搜索</small></span>
+                    <em>Windows</em>
+                  </li>
+                  <li>
+                    <span className="desktop-ico"><Shield size={16} aria-hidden="true" /></span>
+                    <span><b>本地数据</b><small>收藏、配装方案与设置保存在本机，无需账号</small></span>
+                    <em>Windows</em>
+                  </li>
+                </>
+              ) : (
+                <>
+                  <li>
+                    <span className="desktop-ico"><Languages size={16} aria-hidden="true" /></span>
+                    <span><b>社区汉化下载与注入</b><small>检测安装目录，校验后放到正确位置</small></span>
+                    <em>Windows</em>
+                  </li>
+                  <li>
+                    <span className="desktop-ico"><Gamepad2 size={16} aria-hidden="true" /></span>
+                    <span><b>游戏外修改部分设置</b><small>画质、按键与界面选项</small></span>
+                    <em>Windows</em>
+                  </li>
+                  <li>
+                    <span className="desktop-ico"><Route size={16} aria-hidden="true" /></span>
+                    <span><b>game.log 轨迹分析</b><small>解析坐标与移动并回放路线</small></span>
+                    <em>Windows</em>
+                  </li>
+                </>
+              )}
             </ul>
           </div>
         </section>

@@ -5,7 +5,7 @@ Starport keeps its shared React/Vite core at the repository root (`src/`, `publi
 | Directory | Status | Role |
 | --- | --- | --- |
 | `platforms/android/` | Released (v0.7.2) | Capacitor Android native project. `capacitor.config.ts` sets `android.path = "platforms/android"`. |
-| `platforms/windows/` | Scaffold only | Tauri 2 desktop shell planned; reuses root `dist/` and adds Windows-local file/game.log/settings features later. |
+| `platforms/windows/` | Desktop app (v0.7.2, 2026-12-29) | Tauri 2 + WebView2 shell; reuses root `dist/` and shares all Android/Web features with a desktop layout. Native game-file features are planned. |
 
 - Android native build outputs, local SDK paths, signing keystores and `keystore.properties` are ignored by git.
 - Windows native build outputs live under `platforms/windows/src-tauri/target/` and are ignored.
