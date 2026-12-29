@@ -181,6 +181,7 @@ export function MarketPage() {
           </button>
         )}
 
+        <div className="market-controls">
         <div className="search-box" role="search">
           <Search size={18} aria-hidden="true" />
           <input
@@ -210,6 +211,7 @@ export function MarketPage() {
               {s.label}
             </button>
           ))}
+        </div>
         </div>
 
         <div className="list-toolbar">

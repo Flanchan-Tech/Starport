@@ -300,18 +300,18 @@
 - `cargo check` 通过；`platforms/windows` 下 `npm run build`（即 `tauri build`）成功，Rust release 编译约 6 分钟（首次），NSIS 打包成功。
 - 产物：
   - `platforms/windows/src-tauri/target/release/starport.exe`（35,188,224 字节）
-  - `platforms/windows/src-tauri/target/release/bundle/nsis/Starport_0.7.2_x64-setup.exe`（26,663,904 字节，约 25.4 MiB）
+  - `platforms/windows/src-tauri/target/release/bundle/nsis/Starport_0.7.2_x64-setup.exe`（26,667,058 字节，约 25.4 MiB）
 - 本地发布副本（不提交）：
-  - `release/starport-0.7.2-windows-x64-setup.exe`，SHA-256 `411ea976b7a966c210c590f275b2e6b0d8702a541e53aae82a48b93857698a4f`
-  - `release/starport-0.7.2-windows-x64-portable.zip`（27,434,850 字节），SHA-256 `807591a76937b48297bf50422d44702e337a190b3d1add69c731106e3b951345`
+  - `release/starport-0.7.2-windows-x64-setup.exe`，SHA-256 `2f5b5e2577604b54a71a438a55dc3606d90e41bff71af3fdd2946bfb0249febc`
+  - `release/starport-0.7.2-windows-x64-portable.zip`（27,435,226 字节），SHA-256 `4315b099eb62e2a8cb91371af75036ac435c9f9b0aecabb342af1d25b9bff1d4`
 
 ### 5.2 Web 端桌面布局回归（`tests/qa-desktop-layout.mjs`）
 
-结果文件：`docs/qa/desktop-layout-results.json`，**20/20 通过，0 JS 错误**。
+结果文件：`docs/qa/desktop-layout-results.json`，**25/25 通过，0 JS 错误**。
 
 | 视口 | 检查 |
 | --- | --- |
-| 1440×900 | 固定侧边栏出现、底部标签栏隐藏、主导航/工具/设置入口齐全；首页 12 列重排为 `ship → news+campaign → events+roadmap → status`；舰船 3 列卡片网格；筛选底部弹层变为 820px 居中对话框；配装台 `360px` 侧栏 + 主栏；设置/机库双栏；无横向溢出 |
+| 1440×900 | 固定侧边栏（240px）出现、底部标签栏隐藏、主导航/工具/设置入口齐全；顶部级页面移除手机样式工具条；首页 12 列重排为 `ship → news+campaign → events+roadmap → status`；舰船 3 列**纵向图片卡片**（媒体宽度占卡片 99%）；舰船模式切换 + 搜索同一行且边缘对齐内容区；行情搜索 + 排序 chips 同一行；资料库 tabs + 搜索同一行；行情/资料库 2 列等宽卡片；筛选底部弹层变为 820px 居中对话框；配装台 `360px` 侧栏 + 主栏；设置/机库双栏；无横向溢出 |
 | 1100×720（最小窗口） | `/`、`/ships`、`/calculator`、`/codex`、`/uex`、`/market`、`/craft`、`/trade`、`/mining`、`/me`、`/settings`、`/search`、`/ships?view=wikelo` 全部无横向溢出；侧边栏无需内部滚动即可完整显示 |
 | 390×844（移动端回归） | 侧边栏不渲染、`tabbar` 仍为 5 项、移动布局无横向溢出 |
 

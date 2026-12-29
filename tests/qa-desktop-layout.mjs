@@ -99,6 +99,52 @@ try {
   });
   check("Ship list becomes a multi-column card grid", cardLayout?.display === "grid" && cardLayout.columns >= 3 && cardLayout.rows === 1, JSON.stringify(cardLayout));
 
+  const topbarDisplay = await page.evaluate(() => {
+    const bar = document.querySelector(".topbar");
+    return bar ? getComputedStyle(bar).display : "none";
+  });
+  check("Top-level pages drop the mobile utility bar on desktop", topbarDisplay === "none", topbarDisplay);
+
+  const shipsControls = await page.evaluate(() => {
+    const rect = (selector) => {
+      const node = document.querySelector(selector);
+      if (!node) return null;
+      const box = node.getBoundingClientRect();
+      return { x: Math.round(box.x), y: Math.round(box.y), width: Math.round(box.width), height: Math.round(box.height), right: Math.round(box.right) };
+    };
+    return {
+      mode: rect(".ships-page .ship-mode-switch"),
+      search: rect(".ships-page .page-pad > .search-box"),
+      cardList: rect(".ships-page .card-list"),
+    };
+  });
+  check(
+    "Ship filters share one aligned desktop toolbar",
+    shipsControls?.mode &&
+      shipsControls.search &&
+      shipsControls.cardList &&
+      Math.abs(shipsControls.mode.y - shipsControls.search.y) <= 4 &&
+      Math.abs(shipsControls.mode.height - shipsControls.search.height) <= 4 &&
+      Math.abs(shipsControls.mode.x - shipsControls.cardList.x) <= 2 &&
+      Math.abs(shipsControls.search.right - shipsControls.cardList.right) <= 2 &&
+      shipsControls.search.x > shipsControls.mode.x + shipsControls.mode.width,
+    JSON.stringify(shipsControls),
+  );
+
+  const shipCardShape = await page.evaluate(() => {
+    const card = document.querySelector(".ships-page .ship-card");
+    const media = card?.querySelector(".ship-card-media");
+    if (!card || !media) return null;
+    const c = card.getBoundingClientRect();
+    const m = media.getBoundingClientRect();
+    return { cardWidth: Math.round(c.width), mediaWidth: Math.round(m.width), mediaHeight: Math.round(m.height), ratio: Number((m.width / c.width).toFixed(2)) };
+  });
+  check(
+    "Ship cards become vertical desktop posters with a full-width image",
+    shipCardShape && shipCardShape.ratio >= 0.9 && shipCardShape.mediaHeight >= 120,
+    JSON.stringify(shipCardShape),
+  );
+
   // BottomSheet → centered modal.
   await page.locator(".toolbar-actions .tool-btn", { hasText: "厂商" }).click();
   await page.waitForSelector(".sheet", { timeout: 10000 });
@@ -107,6 +153,57 @@ try {
   check("Filter sheet becomes a centered desktop dialog", sheetCentered, JSON.stringify(sheet));
   await page.keyboard.press("Escape");
   await page.waitForTimeout(250);
+
+  // Market: search and sort chips share one desktop toolbar row.
+  await page.goto(BASE + "/market", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.waitForSelector(".market-row", { timeout: 20000 });
+  await page.waitForTimeout(400);
+  const marketToolbar = await page.evaluate(() => {
+    const rect = (selector) => {
+      const node = document.querySelector(selector);
+      if (!node) return null;
+      const box = node.getBoundingClientRect();
+      return { x: Math.round(box.x), y: Math.round(box.y), width: Math.round(box.width), height: Math.round(box.height), right: Math.round(box.right) };
+    };
+    return { search: rect(".market-controls > .search-box"), chips: rect(".market-controls > .chip-scroll"), list: rect(".market-list") };
+  });
+  check(
+    "Market search and sort chips share one aligned desktop toolbar",
+    marketToolbar?.search &&
+      marketToolbar.chips &&
+      marketToolbar.list &&
+      Math.abs(marketToolbar.search.y - marketToolbar.chips.y) <= 6 &&
+      Math.abs(marketToolbar.search.x - marketToolbar.list.x) <= 2 &&
+      Math.abs(marketToolbar.chips.right - marketToolbar.list.right) <= 2 &&
+      marketToolbar.chips.x > marketToolbar.search.right,
+    JSON.stringify(marketToolbar),
+  );
+
+  // Database: tabs and search share one desktop toolbar row.
+  await page.goto(BASE + "/codex", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.waitForSelector(".db-row", { timeout: 20000 });
+  await page.waitForTimeout(400);
+  const databaseToolbar = await page.evaluate(() => {
+    const rect = (selector) => {
+      const node = document.querySelector(selector);
+      if (!node) return null;
+      const box = node.getBoundingClientRect();
+      return { x: Math.round(box.x), y: Math.round(box.y), width: Math.round(box.width), height: Math.round(box.height), right: Math.round(box.right) };
+    };
+    return { tabs: rect(".database-controls > .segmented"), search: rect(".database-controls > .search-box"), list: rect(".db-list") };
+  });
+  check(
+    "Database tabs and search share one aligned desktop toolbar",
+    databaseToolbar?.tabs &&
+      databaseToolbar.search &&
+      databaseToolbar.list &&
+      Math.abs(databaseToolbar.tabs.y - databaseToolbar.search.y) <= 4 &&
+      Math.abs(databaseToolbar.tabs.height - databaseToolbar.search.height) <= 4 &&
+      Math.abs(databaseToolbar.tabs.x - databaseToolbar.list.x) <= 2 &&
+      Math.abs(databaseToolbar.search.right - databaseToolbar.list.right) <= 2 &&
+      databaseToolbar.search.x > databaseToolbar.tabs.x + databaseToolbar.tabs.width,
+    JSON.stringify(databaseToolbar),
+  );
 
   // Calculator uses its desktop side rail at 1440.
   await page.goto(BASE + "/calculator", { waitUntil: "domcontentloaded", timeout: 60000 });

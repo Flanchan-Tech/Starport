@@ -83,7 +83,7 @@ npm run build:exe      # tauri build --no-bundle
 
 ## 验证
 
-- 共享前端测试：`npm run typecheck`、`npm run build`、`npm run test:desktop`（浏览器桌面布局回归，20 项）。
+- 共享前端测试：`npm run typecheck`、`npm run build`、`npm run test:desktop`（浏览器桌面布局回归，25 项）。
 - Tauri 编译：`cargo check`（Rust 端）与 `npm run build`（release + NSIS）。
 - 运行时：Windows 构建产物在本机 WebView2 中启动并验证页面与数据桥；详见 [`docs/QA.md`](../../docs/QA.md) 的 Windows 章节与 [`docs/APP_STATUS.md`](../../docs/APP_STATUS.md)。
 

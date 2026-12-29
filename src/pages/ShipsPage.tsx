@@ -144,7 +144,7 @@ export function ShipsPage() {
   const hasActiveFilter = query.trim() !== "" || career !== "all" || manufacturer !== "all" || onlyFavorites || sort !== "name";
 
   return (
-    <div className="page">
+    <div className="page ships-page">
       <TopBar
         title="星港"
         right={

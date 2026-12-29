@@ -39,7 +39,7 @@
 - 浏览器 `qa-calculator` 的最后一步外部 erkul 数据更新检查仍在 51/51 后超时（依赖第三方下载速度；与本次整理无关；原生 calculator 18/18 通过）。
 - Android 原生（Xiaomi 13 真机与 Android 16 模拟器）：首页 29/29、配装 18/18、语言/档案 18/18、v0.6 专项 19/19、配装电力 12/12、贸易/采矿 12/12、中文数据 7/7，均 0 JS 异常、0 条网络错误日志。
 - 2026-12-28 移动 Android 工程后已重新执行 `npm run build`、`npx cap sync android` 和 `platforms/android/gradlew assembleRelease`，构建成功。2026-12-29 仅为公开包切换为 Android debug 签名并重新构建，应用代码与 Web 资源未变；上述浏览器/原生回归结果仍代表同一应用代码。
-- 2026-12-29 Windows 桌面版：Rust `cargo check` 通过；`tauri build` release + NSIS 安装包构建成功（`Starport_0.7.2_x64-setup.exe`）；桌面布局回归 `tests/qa-desktop-layout.mjs` **20/20** 通过（1440×900、1100×720、390×844；无横向溢出、侧栏/底部栏切换、配装双栏、居中弹层）；在 WebView2 实际窗口中验证了首页实时数据（RSI Status / Release View / 众筹、UEX 与 Wiki 计数）、侧边导航、`Ctrl+K` 搜索、erkul 自动更新至 `5.0.0-LIVE.13486822`、UEX 市场终端行情弹窗、关于页 Windows 标识与系统浏览器外链处理。
+- 2026-12-29 Windows 桌面版：Rust `cargo check` 通过；`tauri build` release + NSIS 安装包构建成功（`Starport_0.7.2_x64-setup.exe`）；桌面布局回归 `tests/qa-desktop-layout.mjs` **25/25** 通过（1440×900、1100×720、390×844；无横向溢出、侧栏/底部栏切换、配装双栏、居中弹层、搜索/筛选工具栏对齐、纵向舰船卡片）；在 WebView2 实际窗口中验证了首页实时数据（RSI Status / Release View / 众筹、UEX 与 Wiki 计数）、侧边导航、`Ctrl+K` 搜索、erkul 自动更新至 `5.0.0-LIVE.13486822`、UEX 市场终端行情弹窗、关于页 Windows 标识与系统浏览器外链处理。
 
 ## 5. 风险与待办
 

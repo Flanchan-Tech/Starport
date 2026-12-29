@@ -70,7 +70,7 @@ npm run desktop:build    # tauri build（release + NSIS 安装包）
 ```powershell
 npm run typecheck
 npm run build
-npm run test:desktop     # 桌面布局/居中弹层/响应式断点（浏览器 20 项）
+npm run test:desktop     # 桌面布局/居中弹层/响应式断点（浏览器 25 项）
 ```
 
 ## 推荐下一步

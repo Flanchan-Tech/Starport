@@ -98,6 +98,10 @@
     <td align="center"><img src="docs/screenshots/windows-trade-v072.png" width="520" alt="Windows 贸易航线" /><br /><sub>五列航线条件与双列结果</sub></td>
     <td align="center"><img src="docs/screenshots/windows-craft-v072.png" width="520" alt="Windows 蓝图制造台" /><br /><sub>蓝图制造台 · 桌面宽屏</sub></td>
   </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/windows-market-v072.png" width="520" alt="Windows 贸易行情" /><br /><sub>搜索与排序合一的行情工具栏</sub></td>
+    <td align="center"><img src="docs/screenshots/windows-settings-v072.png" width="520" alt="Windows 外观与设置" /><br /><sub>双栏设置页与返回式标题栏</sub></td>
+  </tr>
 </table>
 
 ---
@@ -169,8 +173,8 @@
 - 下载后可用 SHA-256 校验：
 
 ```text
-411ea976b7a966c210c590f275b2e6b0d8702a541e53aae82a48b93857698a4f  starport-0.7.2-windows-x64-setup.exe
-807591a76937b48297bf50422d44702e337a190b3d1add69c731106e3b951345  starport-0.7.2-windows-x64-portable.zip
+2f5b5e2577604b54a71a438a55dc3606d90e41bff71af3fdd2946bfb0249febc  starport-0.7.2-windows-x64-setup.exe
+4315b099eb62e2a8cb91371af75036ac435c9f9b0aecabb342af1d25b9bff1d4  starport-0.7.2-windows-x64-portable.zip
 ```
 
 - **未签名提示**：当前 Windows 安装包与 exe **没有代码签名**，Windows SmartScreen 可能提示「未知发布者」；请从本仓库 GitHub Releases 下载并核对上方 SHA-256。Windows 端已实现 Android 的全部功能与适合宽屏的桌面布局；原生游戏目录 / 42Kit 注入 / `game.log` 等能力仍在路线图中，详见 [docs/WINDOWS_PLAN.md](docs/WINDOWS_PLAN.md)。
@@ -251,10 +255,10 @@ node tools/audit_sources.mjs
 ## 验证与质量
 
 - ✅ **构建**：`npm run typecheck`、`npm run build` 通过；CI 使用 Node 24。
-- ✅ **浏览器 QA**：首页 35/35、首页路线图 / 众筹 11/11、中文游戏映射 29/29、档案与四语 33/33、配装 26/26、制造 21/21、维克洛 21/21、贸易与采矿 35/35、桌面布局 **20/20** 通过，0 个 JavaScript 错误。
+- ✅ **浏览器 QA**：首页 35/35、首页路线图 / 众筹 11/11、中文游戏映射 29/29、档案与四语 33/33、配装 26/26、制造 21/21、维克洛 21/21、贸易与采矿 35/35、桌面布局 **25/25** 通过，0 个 JavaScript 错误。
 - ✅ **源站审计**：11/11 端点可达；42Kit 两份源文件哈希与本地记录一致。
 - ✅ **Android**：`assembleRelease` 构建成功，APK Signature Scheme v2 校验通过；已在 Android 16 模拟器与 Xiaomi 13 真机上验证核心页面与原生 WebView 流程。
-- ✅ **Windows**：Rust `cargo check`、Tauri release 与 NSIS 安装包构建成功；在 WebView2 实际窗口中验证了首页实时数据、侧边导航、`Ctrl+K` 搜索、erkul 自动更新与 UEX 行情弹窗；详见 [docs/QA.md](docs/QA.md#windows-桌面版验证)。
+- ✅ **Windows**：Rust `cargo check`、Tauri release 与 NSIS 安装包构建成功；在 WebView2 实际窗口中验证了首页实时数据、侧边导航、`Ctrl+K` 搜索、erkul 自动更新与 UEX 行情弹窗；桌面端完成第二轮美观度调整（240px 侧边栏、主页面移除手机样式顶部栏、搜索/筛选工具栏对齐、三列纵向舰船卡片、2 列行情/数据库卡片）；详见 [docs/QA.md](docs/QA.md#windows-桌面版验证)。
 - 🧪 **自动化脚本**：`tests/` 下 20 个浏览器 / WebView QA 与冒烟脚本；对应结果记录在 [docs/QA.md](docs/QA.md) 与 [docs/qa/](docs/qa)。
 
 ```powershell

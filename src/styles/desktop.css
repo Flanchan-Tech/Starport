@@ -5,7 +5,7 @@
    ========================================================================== */
 
 :root {
-  --desktop-sidebar-width: 256px;
+  --desktop-sidebar-width: 240px;
   --desktop-gutter: 36px;
   --desktop-max: 1480px;
 }
@@ -331,12 +331,23 @@
   /* ---------- Top utility bar + page typography ---------- */
 
   .topbar {
-    min-height: 58px;
-    padding: 12px max(var(--desktop-gutter), calc((100% - var(--desktop-max)) / 2 + var(--desktop-gutter))) 8px;
+    min-height: 54px;
+    padding: 10px max(var(--desktop-gutter), calc((100% - var(--desktop-max)) / 2 + var(--desktop-gutter))) 6px;
     background: var(--glass-bg-strong);
     border-bottom: 1px solid var(--line);
     -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 8px)) saturate(170%);
     backdrop-filter: blur(calc(var(--glass-blur) + 8px)) saturate(170%);
+  }
+
+  /* Top-level pages own their heading and navigation via the sidebar; the
+     mobile utility bar (brand + settings) is redundant on Windows. Keep the
+     sticky bar only for detail pages that need Back + title. */
+  .topbar:has(.brand-btn) {
+    display: none;
+  }
+
+  .topbar:has(.brand-btn) + .page-pad {
+    padding-top: 28px;
   }
 
   .topbar .brand-btn {
@@ -350,12 +361,7 @@
   }
 
   .topbar-title-home {
-    font-family: var(--font-display);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--muted);
+    display: none;
   }
 
   .topbar-right {
@@ -403,7 +409,7 @@
 
   .page-pad > .search-box,
   .page-pad > .search-box-lg {
-    max-width: 680px;
+    max-width: none;
   }
 
   .page-pad > .segmented {
@@ -426,9 +432,9 @@
 
   .card-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
     gap: 14px;
-    align-items: start;
+    align-items: stretch;
   }
 
   .card-list.tight {
@@ -443,9 +449,9 @@
 
   .wikelo-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     gap: 12px;
-    align-items: start;
+    align-items: stretch;
   }
 
   .wikelo-card {
@@ -453,12 +459,13 @@
   }
 
   .wikelo-catalog > .search-box {
-    max-width: 680px;
+    max-width: none;
+    margin: 0 0 8px;
   }
 
   .market-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
     align-items: stretch;
   }
@@ -469,13 +476,221 @@
 
   .db-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
     align-items: stretch;
   }
 
   .db-row {
     height: 100%;
+  }
+
+  /* ---------- Desktop filter toolbars ---------- */
+
+  .ships-page .page-pad {
+    display: grid;
+    grid-template-columns: 352px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: center;
+  }
+
+  .ships-page .page-pad > .page-intro {
+    grid-column: 1 / -1;
+  }
+
+  .ships-page .page-pad > .ship-mode-switch {
+    grid-column: 1;
+    max-width: none;
+    margin: 14px 0 0;
+  }
+
+  .ships-page .page-pad > .search-box {
+    grid-column: 2;
+    max-width: none;
+    min-height: 52px;
+    margin: 14px 0 0;
+  }
+
+  .ships-page .page-pad > .search-box input {
+    height: 50px;
+  }
+
+  .ships-page .page-pad > .chip-scroll,
+  .ships-page .page-pad > .list-toolbar,
+  .ships-page .page-pad > .card-list,
+  .ships-page .page-pad > .load-more-wrap,
+  .ships-page .page-pad > .list-end,
+  .ships-page .page-pad > .empty-state,
+  .ships-page .page-pad > .wikelo-catalog {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .ships-page .page-pad > .wikelo-catalog > .search-box {
+    margin-top: 0;
+  }
+
+  .ships-page .card-list {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+  }
+
+  .market-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 14px 0 8px;
+  }
+
+  .market-controls > .search-box {
+    flex: 1;
+    min-width: 0;
+    max-width: none;
+    min-height: 46px;
+    margin: 0;
+  }
+
+  .market-controls > .search-box input {
+    height: 44px;
+  }
+
+  .market-controls > .chip-scroll {
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .database-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 14px 0 0;
+  }
+
+  .database-controls > .segmented {
+    flex: 0 0 380px;
+    width: 380px;
+    max-width: none;
+    margin: 0;
+  }
+
+  .database-controls > .search-box {
+    flex: 1;
+    min-width: 0;
+    max-width: none;
+    min-height: 52px;
+    margin: 0;
+  }
+
+  .database-controls > .search-box input {
+    height: 50px;
+  }
+
+  .codex-page .page-pad > .search-box {
+    max-width: none;
+    margin: 14px 0 10px;
+  }
+
+  /* ---------- Vertical ship cards on wide screens ---------- */
+
+  .card-list .ship-card {
+    height: 100%;
+    border-radius: 18px;
+    transition: transform var(--dur-fast) var(--ease), border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  }
+
+  .card-list .ship-card:hover {
+    transform: translateY(-2px);
+    border-color: rgb(var(--accent-rgb) / 0.45);
+    box-shadow: var(--shadow-md), var(--glass-inset);
+  }
+
+  .card-list .ship-card-main {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+  }
+
+  .card-list .ship-card-media {
+    width: 100%;
+    height: 150px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .card-list .ship-card-body {
+    padding: 12px 14px 14px;
+  }
+
+  .card-list .ship-card-top {
+    margin-bottom: 5px;
+  }
+
+  .card-list .ship-card-name {
+    margin-bottom: 6px;
+    font-size: 17px;
+  }
+
+  .card-list .ship-fav {
+    top: 10px;
+    right: 10px;
+    width: 38px;
+    height: 38px;
+    color: #eaf8ff;
+    background: rgb(4 18 33 / 0.48);
+    border: 1px solid rgb(255 255 255 / 0.2);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .card-list .ship-fav:hover {
+    color: #ffffff;
+    background: rgb(4 18 33 / 0.72);
+  }
+
+  .card-list .ship-fav.active,
+  .card-list .ship-fav.active:hover {
+    color: #ffd36e;
+  }
+
+  /* ---------- Desktop hover / alignment polish ---------- */
+
+  .category-card,
+  .wikelo-card,
+  .market-row,
+  .db-row,
+  .item-row,
+  .event-card {
+    transition: transform var(--dur-fast) var(--ease), border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  }
+
+  .category-card:hover,
+  .wikelo-card:hover,
+  .market-row:hover,
+  .db-row:hover,
+  .item-row:hover,
+  .event-card:hover {
+    border-color: rgb(var(--accent-rgb) / 0.42);
+    box-shadow: var(--shadow-md), var(--glass-inset);
+  }
+
+  .wikelo-card:hover,
+  .market-row:hover,
+  .db-row:hover,
+  .item-row:hover {
+    transform: translateY(-1px);
+  }
+
+  .category-card {
+    height: 100%;
+  }
+
+  .me-page .me-link:hover {
+    color: var(--ink);
+    background: rgb(var(--accent-rgb) / 0.06);
   }
 
   /* ---------- Home ---------- */
@@ -662,7 +877,7 @@
   /* ---------- Search ---------- */
 
   .search-page .page-pad > .search-box {
-    max-width: 760px;
+    max-width: 860px;
   }
 
   .search-start,

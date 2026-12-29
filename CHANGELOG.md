@@ -26,6 +26,11 @@
   `Ctrl+K` / `Ctrl+,` shortcuts.
 - NSIS installer `Starport_0.7.2_x64-setup.exe` and portable zip built and
   published as v0.7.2 release assets; Windows builds are currently **unsigned**.
+- Desktop polish (2026-12-29): 240px rail; mobile-style utility bar removed from
+  top-level pages; ship mode switch + search, market search + sort chips and
+  database tabs + search aligned in shared desktop toolbars; ship cards become
+  three-column vertical posters (at the default window) with equal-height rows;
+  market/database lists use two columns; desktop hover states for cards.
 
 ## v0.7.1 — 2026-12-24
 

@@ -14,10 +14,10 @@ Binary release files are intentionally ignored by git (see the repository
 
 ## Windows v0.7.2 (Tauri 2 + WebView2)
 
-- NSIS installer: `release/starport-0.7.2-windows-x64-setup.exe` — 26,663,904 bytes (about 25.4 MiB)
-  - SHA-256 `411ea976b7a966c210c590f275b2e6b0d8702a541e53aae82a48b93857698a4f`
-- Portable zip: `release/starport-0.7.2-windows-x64-portable.zip` — 27,434,850 bytes (contains `starport.exe` + `LICENSE.txt`)
-  - SHA-256 `807591a76937b48297bf50422d44702e337a190b3d1add69c731106e3b951345`
+- NSIS installer: `release/starport-0.7.2-windows-x64-setup.exe` — 26,667,058 bytes (about 25.4 MiB)
+  - SHA-256 `2f5b5e2577604b54a71a438a55dc3606d90e41bff71af3fdd2946bfb0249febc`
+- Portable zip: `release/starport-0.7.2-windows-x64-portable.zip` — 27,435,226 bytes (contains `starport.exe` + `LICENSE.txt`)
+  - SHA-256 `4315b099eb62e2a8cb91371af75036ac435c9f9b0aecabb342af1d25b9bff1d4`
 - Built on 2026-12-29 from `platforms/windows` with Tauri 2.13.1; default window 1360×860, minimum 1100×720; requires WebView2 Runtime.
 - Published as GitHub Release assets on <https://github.com/Flanchan-Tech/Starport/releases/tag/v0.7.2>; `.sha256` files are attached too.
 - **Unsigned**: neither the installer nor `starport.exe` has a code-signing certificate. SmartScreen may warn about an unknown publisher; verify SHA-256 before running.

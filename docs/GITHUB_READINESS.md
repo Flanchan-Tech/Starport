@@ -15,7 +15,7 @@
 - **许可证**：项目原创代码、文档与其他原创内容采用 **CC BY-NC 4.0**，完整文本见 [`LICENSE`](../LICENSE)；根 README、`package.json`、`docs/PROJECT_REFERENCE.md` 与 `docs/THIRD_PARTY_NOTICES.md` 已同步。第三方数据、社区汉化与游戏素材不在此许可范围内。
 - **签名**：`platforms/android/app/build.gradle` 的 release buildType 使用 `signingConfigs.debug`；`assembleRelease` 产出的 `app-release.apk` 由本机 Android debug keystore 签名（证书 DN `C=US, O=Android, CN=Android Debug`，证书 SHA-256 `2d094f9518592578faddfb4d9fd3113190bfe5baa31ffe18b7fdfe7a008e9b61`）。早期演示 keystore 不再被构建引用。
 - **APK 发布**：Release `v0.7.2` 的资产包含 `starport-0.7.2-android.apk`（26,968,986 字节，SHA-256 `79e7b6a17a89eb89b6401b07ddf47dc62ba631de2dc944bec950ce6228d5d30e`）与对应的 `.sha256`。
-- **Windows 发布**：Release `v0.7.2` 增加 `starport-0.7.2-windows-x64-setup.exe`（26,663,904 字节，SHA-256 `411ea976b7a966c210c590f275b2e6b0d8702a541e53aae82a48b93857698a4f`）、`starport-0.7.2-windows-x64-portable.zip`（27,434,850 字节，SHA-256 `807591a76937b48297bf50422d44702e337a190b3d1add69c731106e3b951345`）及对应 `.sha256`。Windows 安装包/exe **未做代码签名**。
+- **Windows 发布**：Release `v0.7.2` 增加 `starport-0.7.2-windows-x64-setup.exe`（26,667,058 字节，SHA-256 `2f5b5e2577604b54a71a438a55dc3606d90e41bff71af3fdd2946bfb0249febc`）、`starport-0.7.2-windows-x64-portable.zip`（27,435,226 字节，SHA-256 `4315b099eb62e2a8cb91371af75036ac435c9f9b0aecabb342af1d25b9bff1d4`）及对应 `.sha256`。Windows 安装包/exe **未做代码签名**。
 - 已添加远程 `origin` 并推送 `main`；仓库简介与 topics 已更新。
 
 ## 仍需处理 / 注意事项

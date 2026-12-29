@@ -202,6 +202,7 @@ export function DatabasePage() {
         </Link>
         </div>
 
+        <div className="database-controls">
         <div className="segmented glass" role="tablist" aria-label="资料库分类">
           {TABS.map((t) => {
             const Icon = t.icon;
@@ -236,6 +237,7 @@ export function DatabasePage() {
               <X size={16} aria-hidden="true" />
             </button>
           )}
+        </div>
         </div>
 
         {tab === "missions" && (

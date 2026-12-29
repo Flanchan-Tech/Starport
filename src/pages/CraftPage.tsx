@@ -187,8 +187,8 @@ export function CraftPage() {
   return (
     <div className="page craft-page">
       <TopBar
-        title="星港"
         back
+        title="蓝图制造台"
         right={
           <Link to="/settings" className="icon-btn" aria-label="设置">
             <Settings size={19} aria-hidden="true" />

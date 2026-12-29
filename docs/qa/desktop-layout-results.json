@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-29T11:15:30.520Z",
+  "generatedAt": "2026-12-29T11:32:56.075Z",
   "viewports": [
     "1440x900",
     "1100x720",
     "390x844"
   ],
-  "passed": 20,
-  "total": 20,
+  "passed": 25,
+  "total": 25,
   "checks": [
     {
       "name": "Wide home shows the persistent desktop sidebar",
@@ -59,14 +59,39 @@
       "detail": "{\"display\":\"grid\",\"columns\":3,\"rows\":1}"
     },
     {
+      "name": "Top-level pages drop the mobile utility bar on desktop",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "name": "Ship filters share one aligned desktop toolbar",
+      "pass": true,
+      "detail": "{\"mode\":{\"x\":276,\"y\":175,\"width\":352,\"height\":54,\"right\":628},\"search\":{\"x\":642,\"y\":176,\"width\":762,\"height\":52,\"right\":1404},\"cardList\":{\"x\":276,\"y\":399,\"width\":1128,\"height\":1553,\"right\":1404}}"
+    },
+    {
+      "name": "Ship cards become vertical desktop posters with a full-width image",
+      "pass": true,
+      "detail": "{\"cardWidth\":367,\"mediaWidth\":365,\"mediaHeight\":150,\"ratio\":0.99}"
+    },
+    {
       "name": "Filter sheet becomes a centered desktop dialog",
       "pass": true,
-      "detail": "{\"x\":310,\"y\":65.46823120117188,\"width\":820,\"height\":774.0000305175781}"
+      "detail": "{\"x\":310,\"y\":66.81314849853516,\"width\":820,\"height\":774.0000228881836}"
+    },
+    {
+      "name": "Market search and sort chips share one aligned desktop toolbar",
+      "pass": true,
+      "detail": "{\"search\":{\"x\":276,\"y\":249,\"width\":748,\"height\":46,\"right\":1024},\"chips\":{\"x\":1036,\"y\":250,\"width\":368,\"height\":44,\"right\":1404},\"list\":{\"x\":276,\"y\":335,\"width\":1128,\"height\":1199,\"right\":1404}}"
+    },
+    {
+      "name": "Database tabs and search share one aligned desktop toolbar",
+      "pass": true,
+      "detail": "{\"tabs\":{\"x\":276,\"y\":340,\"width\":380,\"height\":54,\"right\":656},\"search\":{\"x\":668,\"y\":341,\"width\":736,\"height\":52,\"right\":1404},\"list\":{\"x\":276,\"y\":430,\"width\":1128,\"height\":1141,\"right\":1404}}"
     },
     {
       "name": "Calculator splits into sticky side rail + main column",
       "pass": true,
-      "detail": "{\"display\":\"grid\",\"sideWidth\":360,\"sideRight\":652,\"mainLeft\":680}"
+      "detail": "{\"display\":\"grid\",\"sideWidth\":360,\"sideRight\":636,\"mainLeft\":664}"
     },
     {
       "name": "Settings uses two desktop columns",
