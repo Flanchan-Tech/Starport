@@ -1,4 +1,4 @@
-# 星港当前状态盘点（2026-12-28）
+# 星港当前状态盘点（2026-12-29）
 
 ## 1. 版本与平台
 
@@ -9,7 +9,7 @@
 | Web 核心 | 根目录 `src/` + Vite + React 19 + TypeScript；E2E 与数据校验脚本已移到 `tests/`、`tools/` |
 | Windows | **仅脚手架**：`platforms/windows/` 为 Tauri 2 目录与配置，所在机器无 Rust，因此尚未编译验证；见 `docs/WINDOWS_PLAN.md` |
 | Android 壳 | 从旧根目录 `android/` 移到 `platforms/android/`；`capacitor.config.ts` 设置 `android.path = "platforms/android"`；已从新路径重新构建成功 |
-| 仓库 | 已推送至 GitHub `main`：<https://github.com/Flanchan-Tech/Starport>（2026-12-28）；仓库整理、忽略规则、CI/Actions、协作模板与宣传版 README 均已提交 |
+| 仓库 | 已推送至 GitHub `main`：<https://github.com/Flanchan-Tech/Starport>（2026-12-28）；v0.7.2 APK（debug 签名）随 GitHub Releases 发布（2026-12-29）；许可证为 CC BY-NC 4.0 |
 
 ## 2. 功能面
 
@@ -38,13 +38,13 @@
 - 浏览器：首页 35/35；新增首页路线图/众筹 11/11；语言/档案 33/33；`smoke` 0 页面错误；其他专项（配装/配装方案/制造/维克洛/贸易采矿/中文映射）通过。
 - 浏览器 `qa-calculator` 的最后一步外部 erkul 数据更新检查仍在 51/51 后超时（依赖第三方下载速度；与本次整理无关；原生 calculator 18/18 通过）。
 - Android 原生（Xiaomi 13 真机与 Android 16 模拟器）：首页 29/29、配装 18/18、语言/档案 18/18、v0.6 专项 19/19、配装电力 12/12、贸易/采矿 12/12、中文数据 7/7，均 0 JS 异常、0 条网络错误日志。
-- 2026-12-28 移动 Android 工程后已重新执行 `npm run build`、`npx cap sync android` 和 `platforms/android/gradlew assembleRelease`，构建成功。整理后的浏览器/原生回归尚未再次整套执行；旧结果仍代表同一应用代码。
+- 2026-12-28 移动 Android 工程后已重新执行 `npm run build`、`npx cap sync android` 和 `platforms/android/gradlew assembleRelease`，构建成功。2026-12-29 仅为公开包切换为 Android debug 签名并重新构建，应用代码与 Web 资源未变；上述浏览器/原生回归结果仍代表同一应用代码。
 
 ## 5. 风险与待办
 
-- **签名密钥**：旧 README 曾公开演示 keystore 密码，`platforms/android/keystore.properties` 和 keystore 现在虽被 git 忽略，但公开分发前应生成新密钥并替换；详见 `docs/GITHUB_READINESS.md`。
+- **签名方案**：公开 APK 使用 Android 标准 debug 证书（`signingConfigs.debug`，证书 `C=US, O=Android, CN=Android Debug`）签名；旧演示 keystore 不再参与构建，也已从发布链路移除。debug 密钥是公开的通用测试密钥，不能证明发布者身份；若未来切换私有 release 密钥，需要提升 `versionCode` 并另行发布安装包，详见 `docs/GITHUB_READINESS.md`。
 - **自动更新缺口**：蓝图/任务/UEX 明细、贸易/采矿/维克洛/新闻没有自动更新；首页只给总数。需要按 `docs/AUTO_UPDATE_AUDIT.md` 的优先级补数据包/定时脚本。
 - **汉化**：42Kit 构建期更新已自动化；运行期热更新尚未实现，需公开托管派生映射后再做。
 - **Windows**：Tauri 脚手架未编译；共享代码仍有 2 处 Capacitor 直接调用（`rsi.ts`、`liveCounts.ts`），需要平台适配层；汉化注入/设置/日志功能尚未落地。
-- **发布**：APK 被 `.gitignore` 排除，应走 GitHub Releases；`platforms/android` 的 release build 需要本地 JDK/Android SDK/签名配置。当前 APK（`48bb5f09…`）已包含指向 GitHub 仓库的关于页链接，但尚未上传为 Release 资产。
+- **发布**：APK 被 `.gitignore` 排除，通过 GitHub Releases 分发。v0.7.2 资产为 `starport-0.7.2-android.apk`（26,968,986 字节，SHA-256 `79e7b6a17a89eb89b6401b07ddf47dc62ba631de2dc944bec950ce6228d5d30e`）与 `.sha256`；`platforms/android` 的 release build 使用 debug 签名，可直接由 `gradlew assembleRelease` 复现。
 - **体积**：数据快照、图片、i18n 映射与 42Kit 文件较大；`_research`/`node_modules`/`dist`/APK 不应进入 git。 

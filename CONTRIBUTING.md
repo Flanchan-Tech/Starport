@@ -62,3 +62,12 @@ node tests/smoke.mjs
   require explicit user action, backup and restore support.
 - Do not add runtime downloads of executable code or unlicensed assets.
 - Third-party data keeps its original attribution; see `docs/THIRD_PARTY_NOTICES.md` and `docs/DATA_SOURCES.md`.
+
+## License
+
+By contributing, you agree that your contributions to Starport's original
+code, documentation, and other original content are licensed under the
+Creative Commons Attribution-NonCommercial 4.0 International License
+(CC BY-NC 4.0), the same license as the project; see [`LICENSE`](LICENSE).
+Third-party data and assets keep their own licenses and are not relicensed by
+your contribution.

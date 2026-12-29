@@ -1,5 +1,16 @@
 # Third-party notices
 
+## Project license
+
+Starport's original code, documentation, and other original content are
+licensed under the Creative Commons Attribution-NonCommercial 4.0 International
+License (CC BY-NC 4.0). See [`LICENSE`](../LICENSE) and
+<https://creativecommons.org/licenses/by-nc/4.0/>.
+
+Third-party components, data, community localizations, fonts, images, and
+Star Citizen game assets listed below remain under their own licenses or
+rights and are not relicensed by the project.
+
 ## opencc-js
 
 This app bundles opencc-js for Simplified → Traditional Chinese conversion at runtime.

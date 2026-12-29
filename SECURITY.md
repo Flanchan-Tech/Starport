@@ -12,11 +12,17 @@ No bug bounty is offered.
 
 ## Secrets and signing
 
-- Android signing material belongs in `platforms/android/keystore.properties`
-  and a keystore file; both are gitignored. See `platforms/android/keystore.properties.example`.
-- The demo keystore that existed in early local builds had its password shown in
-  an older README. **Do not publish or use that key for public releases.** Generate
-  a new keystore and keep it in a password manager or GitHub Actions Secrets.
+- Public Android builds (v0.7.2) are signed with the standard Android **debug
+  keystore** (`signingConfigs.debug`). The debug key is a shared, publicly known
+  test key: it is suitable for sideloading and testing but provides no proof of
+  publisher identity. Do not rely on it for trust or integrity guarantees.
+- If the project moves to a private release key, keep the keystore and
+  `keystore.properties` local or in GitHub Actions Secrets; both are gitignored.
+  Never commit signing material. See `platforms/android/keystore.properties.example`
+  and `docs/GITHUB_READINESS.md`.
+- The legacy demo keystore from early local builds had its password shown in an
+  older README. **Do not publish or reuse that key.** It is no longer referenced
+  by the build.
 - The repository should not contain API tokens, personal local paths, or game
   installation files. `_research/`, `_qa/`, `release/*.apk` and build outputs are ignored.
 

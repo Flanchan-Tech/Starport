@@ -3,6 +3,7 @@
   "private": true,
   "version": "0.7.2",
   "description": "星港 · 星际公民辅助终端（Android / Web；Windows 端准备中）",
+  "license": "CC-BY-NC-4.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173",

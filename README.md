@@ -10,9 +10,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Flanchan-Tech/Starport/releases"><img src="https://img.shields.io/badge/version-v0.7.2-38bdf8?style=for-the-badge" alt="Version v0.7.2" /></a>
+  <a href="https://github.com/Flanchan-Tech/Starport/releases/tag/v0.7.2"><img src="https://img.shields.io/badge/version-v0.7.2-38bdf8?style=for-the-badge" alt="Version v0.7.2" /></a>
   <img src="https://img.shields.io/badge/platform-Android%208.0%2B%20%7C%20Web-0f172a?style=for-the-badge" alt="Android 8.0+ / Web" />
   <img src="https://img.shields.io/badge/UI%20languages-4-0ea5e9?style=for-the-badge" alt="4 UI languages" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-CC%20BY--NC%204.0-16a34a?style=for-the-badge" alt="License: CC BY-NC 4.0" /></a>
   <a href="https://github.com/Flanchan-Tech/Starport/actions/workflows/ci.yml"><img src="https://github.com/Flanchan-Tech/Starport/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
 </p>
 
@@ -132,14 +133,14 @@
 ### Android（推荐）
 
 - 版本 **v0.7.2**（`versionCode 13`），要求 **Android 8.0+**（minSdk 26，targetSdk 37）；APK 约 **26.9 MB**。
-- APK 体积超过仓库常规管理范围，因此不进入 Git 历史，计划通过 [GitHub Releases](https://github.com/Flanchan-Tech/Starport/releases) 分发；**发布附件尚未上传**，现阶段可按下方「从源码构建 Android APK」生成。构建说明见 [release/README.md](release/README.md)。
-- 本地构建产物 `release/starport-0.7.2-android.apk` 的 SHA-256：
+- 在 [GitHub Releases](https://github.com/Flanchan-Tech/Starport/releases/tag/v0.7.2) 下载 `starport-0.7.2-android.apk` 与对应 `.sha256`；APK 不进入 Git 历史，由 Releases 分发。构建说明见 [release/README.md](release/README.md)。
+- 下载后可用 SHA-256 校验：
 
 ```text
-48bb5f09eed459a05c803a6c2e4ecb98c33ef1994fbd386eccf612f712c70a9b  starport-0.7.2-android.apk
+79e7b6a17a89eb89b6401b07ddf47dc62ba631de2dc944bec950ce6228d5d30e  starport-0.7.2-android.apk
 ```
 
-- 当前签名使用的是开发期演示证书，**公开分发前需先轮换新密钥**（见 [docs/GITHUB_READINESS.md](docs/GITHUB_READINESS.md)）。
+- **debug 签名**：v0.7.2 的公开 APK 使用 Android 标准 debug 证书签名（`C=US, O=Android, CN=Android Debug`，证书 SHA-256 `2d094f9518592578faddfb4d9fd3113190bfe5baa31ffe18b7fdfe7a008e9b61`）。debug 密钥是公开的通用测试密钥，适合直接安装体验；后续升级包需使用同一签名密钥才能覆盖安装。若将来切换私有 release 密钥，需要另行发布安装包；详见 [docs/GITHUB_READINESS.md](docs/GITHUB_READINESS.md)。
 
 ### Web 开发运行
 
@@ -168,7 +169,7 @@ cd platforms/android
 # 产物：platforms/android/app/build/outputs/apk/release/app-release.apk
 ```
 
-签名配置模板见 [`platforms/android/keystore.properties.example`](platforms/android/keystore.properties.example)；`keystore.properties` 与 keystore 文件已被 git 忽略，**切勿提交**。
+release 构建默认使用 Android debug keystore（`signingConfigs.debug`），因此无需本地签名文件即可复现发布包。若改用私有 release 密钥，需在 `platforms/android/app/build.gradle` 中增加 release signingConfig；模板见 [`platforms/android/keystore.properties.example`](platforms/android/keystore.properties.example)，`keystore.properties` 与 keystore 文件已被 git 忽略，**切勿提交**。
 
 ### Windows
 
@@ -257,7 +258,7 @@ Starport/
 | [docs/QA.md](docs/QA.md) | 浏览器 / 原生 QA 记录与限制 |
 | [docs/REPO_STRUCTURE.md](docs/REPO_STRUCTURE.md) | 仓库目录、平台边界、命令 |
 | [docs/WINDOWS_PLAN.md](docs/WINDOWS_PLAN.md) | Windows / Tauri 准备与规划 |
-| [docs/GITHUB_READINESS.md](docs/GITHUB_READINESS.md) | GitHub 发布清单、密钥轮换与 Actions 说明 |
+| [docs/GITHUB_READINESS.md](docs/GITHUB_READINESS.md) | GitHub 发布清单、debug 签名与 Actions 说明 |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Android / Windows 后续功能 |
 | [docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md) | 第三方依赖、数据与许可说明 |
 | [CHANGELOG.md](CHANGELOG.md) | 版本更新记录 |
@@ -278,8 +279,8 @@ Starport/
 ## 许可证与免责声明
 
 - **非官方粉丝项目**：星港与 Cloud Imperium Games、Roberts Space Industries 无任何关联，也未获其认可或背书。*Star Citizen*、*Squadron 42* 及相关名称、舰船、图片、视频与游戏内文本版权归 CIG / RSI 所有。
-- **代码许可**：项目代码目前可供个人与非商业用途使用；仓库**尚未附带标准 `LICENSE` 文件**，正式开源许可证待维护者确认后再发布。商业使用请先联系维护者。
-- **第三方数据与社区汉化**：erkul.games、Star Citizen Wiki API、UEX Corp、RSI 官网、SeekND/Wikelo、42Kit、字体与 opencc-js 等版权归各自权利人，不因本项目代码许可而被重新授权；详见 [docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md)。
+- **项目许可证**：本项目原创代码、文档与其他原创内容采用 [Creative Commons Attribution-NonCommercial 4.0 International（CC BY-NC 4.0）](LICENSE) 许可。你可以在**署名、注明是否修改、且不用于商业目的**的前提下分享与改编；完整法律文本见 [`LICENSE`](LICENSE)，摘要见 <https://creativecommons.org/licenses/by-nc/4.0/>。如需商业使用，请先联系维护者获得单独授权。
+- **第三方数据与社区汉化**：erkul.games、Star Citizen Wiki API、UEX Corp、RSI 官网、SeekND/Wikelo、42Kit、字体与 opencc-js 等版权归各自权利人，**不适用本项目的 CC BY-NC 4.0 许可**，也不因本项目许可而重新授权；详见 [docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md) 与 [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md)。
 - **数据仅供参考**：游戏数据、行情、路线利润、制造品质、采矿与配装计算均为社区资料或近似模型，可能滞后于游戏版本或与实际结果有差异，最终以游戏内为准。
 - **安全承诺**：Android / Web 版本对游戏安装目录只读，不修改游戏内存，也不绕过任何反作弊或在线检查。请勿在 Issue 中粘贴 keystore、密码、令牌或个人敏感信息。
 

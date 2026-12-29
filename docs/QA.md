@@ -172,10 +172,11 @@
 ## 4. Android 构建、签名与原生 WebView 验证
 
 - 构建：`gradlew.bat assembleRelease --no-daemon`（JDK 25，Android SDK Platform 37 / Build-Tools 37，AGP 9.4.1，Gradle 9.8.2）；中文路径工程已配置 `android.overridePathCheck=true`。
-- 产物：`release/starport-0.7.2-android.apk`，26,969,022 字节（约 26.9 MB）；`applicationId=com.starport.companion`，`versionName=0.7.2`，`versionCode=13`，`minSdk=26`，`targetSdk=37`，`application-label=星港`。
-- 签名：`apksigner verify --verbose --print-certs` 通过（APK Signature Scheme v2，证书 `CN=Starport Companion, OU=Mobile, O=Starport, L=Shanghai, ST=Shanghai, C=CN`）。APK SHA-256：`48bb5f09eed459a05c803a6c2e4ecb98c33ef1994fbd386eccf612f712c70a9b`。
+- 产物：`release/starport-0.7.2-android.apk`，26,968,986 字节（约 26.9 MB）；`applicationId=com.starport.companion`，`versionName=0.7.2`，`versionCode=13`，`minSdk=26`，`targetSdk=37`，`application-label=星港`。
+- 签名：`apksigner verify --verbose --print-certs` 通过（APK Signature Scheme v2，debug 证书 `C=US, O=Android, CN=Android Debug`，证书 SHA-256 `2d094f9518592578faddfb4d9fd3113190bfe5baa31ffe18b7fdfe7a008e9b61`）。APK SHA-256：`79e7b6a17a89eb89b6401b07ddf47dc62ba631de2dc944bec950ce6228d5d30e`。
 - 两台设备：Android 16（API 36）x86_64 模拟器（无硬件 GPU，视口 540×1100 / density 210）与 **Xiaomi 13（M2102K1G，Android 13，1080×2400，density 396）** 真机；真机由 v0.5.1 通过 `adb install -r` 覆盖升级，v0.7.2 安装在两台设备上。
 - 2026-12-28 仓库整理后，Android 工程移到 `platforms/android/` 并从这里重新执行 `npm run build`、`npx cap sync android` 与 `gradlew assembleRelease`；随后为接入 GitHub 仓库链接（`src/lib/about.ts`）再次构建，产物刷新为上述哈希。下方原生 QA 结果来自同一 v0.7.2 应用代码在目录迁移前的签名包；迁移后已重新执行浏览器首页/路线图/中文映射专项与构建验证，并将 GitHub 链接相关测试断言更新为 `https://github.com/Flanchan-Tech/Starport`。
+- 2026-12-29 按维护者要求把 release buildType 改为 Android debug 签名（`signingConfigs.debug`）并重新构建 APK，大小、SHA-256 与证书以上述为准；应用代码与 Web 资源未变，APK 随 GitHub Release `v0.7.2` 发布。
 
 ### 4.1 原生首页 / 图鉴 QA（`tests/webview-cdp-home.mjs`）
 

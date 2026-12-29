@@ -38,7 +38,7 @@ starport/
 ├─ _research/                # 原始缓存/中间数据（git 忽略）
 ├─ .github/                  # CI、自动更新、源站审计、issue/PR 模板
 ├─ .gitignore / .gitattributes / .editorconfig
-├─ README.md / CONTRIBUTING.md / SECURITY.md / CHANGELOG.md
+├─ README.md / LICENSE / CONTRIBUTING.md / SECURITY.md / CHANGELOG.md
 ```
 
 ## 当前归类

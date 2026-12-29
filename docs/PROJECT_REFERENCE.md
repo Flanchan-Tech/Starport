@@ -12,7 +12,7 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `release/starport-0.7.2-android.apk` | 已签名 release APK，可直接安装到 Android 8.0+（minSdk 26） |
+| `release/starport-0.7.2-android.apk` | debug 签名的 release APK，可直接安装到 Android 8.0+（minSdk 26） |
 | `release/starport-0.7.2-android.apk.sha256` | APK 校验值（SHA-256） |
 | `README.md` | 本文件：功能、运行、构建、数据说明 |
 | `docs/ROADMAP.md` | 扩展功能思路与 Windows 桌面端方案 |
@@ -188,7 +188,7 @@ cd platforms/android
 .\gradlew.bat assembleRelease --no-daemon
 ```
 
-产物位置：`platforms/android/app/build/outputs/apk/release/app-release.apk`。`release/starport-0.7.2-android.apk` 即由该流程构建（26,969,022 字节，约 26.9 MB，versionCode 13，versionName 0.7.2，minSdk 26，targetSdk 37）。
+产物位置：`platforms/android/app/build/outputs/apk/release/app-release.apk`。`release/starport-0.7.2-android.apk` 即由该流程构建（26,968,986 字节，约 26.9 MB，versionCode 13，versionName 0.7.2，minSdk 26，targetSdk 37，debug 签名；详见 [QA.md](QA.md) 与 [GITHUB_READINESS.md](GITHUB_READINESS.md)）。
 
 > 首页官网头图、服务器状态与自动计数在 `npm run dev` 下通过 `vite.config.ts` 中的 `/rsi-proxy`、`/rsi-status-proxy`、`/uex-proxy` 同源代理请求官方；Android 包用 Capacitor 原生 HTTP 直连；直接部署静态 Web 时使用公共 CORS 中转兜底（见「数据口径与已知限制」）。
 
@@ -222,8 +222,9 @@ python tools/update_game_localization.py --offline # 使用本地缓存
 
 ### 签名说明
 
-- 签名配置在 `platforms/android/keystore.properties`，keystore 位于 `platforms/android/app/`；**两者都已加入 `.gitignore`，不得提交到 GitHub**。模板见 `platforms/android/keystore.properties.example`。
-- 当前本地工作区保留的演示签名密钥仅供本机覆盖安装；旧 README 曾公开过它的演示密码，**公开分发前必须生成新的 keystore 并替换，妥善保管**。GitHub Actions 若构建签名 APK，请把 keystore 放入 Secrets（Base64）并在工作流临时还原，不要写入仓库：
+- 当前公开构建使用 **Android debug 签名**：`platforms/android/app/build.gradle` 的 release buildType 配置为 `signingConfig signingConfigs.debug`，由本机 Android debug keystore（`~/.android/debug.keystore`，证书 `C=US, O=Android, CN=Android Debug`）签名。**debug 密钥是公开的通用测试密钥，不能证明发布者身份**；后续正式发行如需私有 release 密钥，应提升 `versionCode` 并另行发布安装包。
+- 早期本地构建使用的演示 keystore（`platforms/android/keystore.properties` 与 `platforms/android/app/starport-release.keystore`）已不再被构建引用，并继续被 `.gitignore` 忽略；旧 README 曾公开其演示密码，**不要再用该密钥发布任何 APK，也不要提交到 GitHub**。模板见 `platforms/android/keystore.properties.example`。
+- 若将来在 GitHub Actions 中构建私有签名 APK，请把 keystore 放入 Secrets（Base64）并在工作流临时还原，不要写入仓库：
   ```powershell
   keytool -genkeypair -v -keystore platforms/android/app/starport-release.keystore -alias starport `
     -keyalg RSA -keysize 2048 -validity 10000
@@ -337,7 +338,7 @@ python tools/update_game_localization.py --offline # 使用本地缓存
 
 ## License / Credits
 
-- 代码：本仓库内项目代码可自由用于个人与非商业用途。
+- 代码与原创内容：本项目原创代码、文档与其他原创内容采用 [Creative Commons Attribution-NonCommercial 4.0 International（CC BY-NC 4.0）](../LICENSE) 许可；可在署名、注明修改、非商业用途的前提下分享与改编。完整法律文本见 [`LICENSE`](../LICENSE)。
 - 数据与素材：erkul.games 公共目录、Star Citizen Wiki API、UEX Corp、Roberts Space Industries 官网头图与媒体、Star Citizen Wiki 节日活动图（`Luminalia_Celebration_Logo.jpg`、`LNY_Envelopes_012021.jpg`、`Ilw-2953-logo.png`、`Foundation_Festival_-_Fleet_with_FF_Skins_flying_fast.jpg`）；维克洛兑换清单来自 [SeekND/Wikelo](https://github.com/SeekND/Wikelo)（游戏数据引用，上游 README 未附独立许可证文件）；Star Citizen 相关名称、舰船、图片、视频版权归 Cloud Imperium Games / RSI 所有；中文游戏名称/描述映射来自用户提供的 42Kit 双语 `global.ini`（<https://ini.42kit.com/both/global.ini>），非官方社区汉化数据。
 - 字体：Chakra Petch（Cadson Demak，SIL OFL 1.1）。
 - 繁简转换：OpenCC / opencc-js（MIT，许可证全文见 [`docs/THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)）；日本語/English 界面的翻译初稿由 MyMemory Translation API 生成，并经开发期术语覆盖与人工校对；中文游戏专有名词按 42Kit 社区译名显示，English / 日本語保留官方英文名。

@@ -7,6 +7,10 @@
 - Both use 6-hour local caches, manual refresh and retry-friendly fallbacks.
 - Adds source audit tooling, 42Kit localization fetch/rebuild automation and repository
   preparation for Windows/GitHub (repository-only changes, 2026-12-28).
+- Repository published at <https://github.com/Flanchan-Tech/Starport> with a
+  feature/promo README, CI and dependency updates (2026-12-28).
+- Project license set to **CC BY-NC 4.0** (`LICENSE`); the public v0.7.2 APK now
+  uses Android debug signing and is distributed via GitHub Releases (2026-12-29).
 
 ## v0.7.1 — 2026-12-24
 

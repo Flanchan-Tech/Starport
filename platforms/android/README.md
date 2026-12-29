@@ -22,8 +22,9 @@ Output: `platforms/android/app/build/outputs/apk/release/app-release.apk`.
 
 ## Signing and secrets
 
-- `keystore.properties` and `app/starport-release.keystore` are local-only and ignored by git. Template: `keystore.properties.example`.
-- The old README exposed the demo keystore password. Treat that key as compromised for public distribution and create a fresh keystore before publishing signed APKs. See [`docs/GITHUB_READINESS.md`](../../docs/GITHUB_READINESS.md).
+- `assembleRelease` currently signs with the standard Android debug keystore (`signingConfigs.debug`, certificate `C=US, O=Android, CN=Android Debug`). The v0.7.2 APK on GitHub Releases is debug-signed; the output is still `app/build/outputs/apk/release/app-release.apk`. Debug signing is for sideloading/testing and does not prove publisher identity.
+- `keystore.properties` and `app/starport-release.keystore` are legacy local-only files (ignored by git). They are no longer referenced by the build. To use a private release key later, add a release signingConfig in `app/build.gradle`; template: `keystore.properties.example`. See [`docs/GITHUB_READINESS.md`](../../docs/GITHUB_READINESS.md).
+- The old README exposed the demo keystore password. That key is not used for public builds and must not be reused for releases.
 - `app/src/main/assets/public/` and generated Capacitor config files are ignored; `cap sync` recreates them after every web build.
 
 ## Native QA
