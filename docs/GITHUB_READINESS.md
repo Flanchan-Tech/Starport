@@ -15,7 +15,7 @@
 - **许可证**：项目原创代码、文档与其他原创内容采用 **CC BY-NC 4.0**，完整文本见 [`LICENSE`](../LICENSE)；根 README、`package.json`、`docs/PROJECT_REFERENCE.md` 与 `docs/THIRD_PARTY_NOTICES.md` 已同步。第三方数据、社区汉化与游戏素材不在此许可范围内。
 - **签名**：`platforms/android/app/build.gradle` 的 release buildType 使用 `signingConfigs.debug`；`assembleRelease` 产出的 `app-release.apk` 由本机 Android debug keystore 签名（证书 DN `C=US, O=Android, CN=Android Debug`，证书 SHA-256 `2d094f9518592578faddfb4d9fd3113190bfe5baa31ffe18b7fdfe7a008e9b61`）。早期演示 keystore 不再被构建引用。
 - **APK 发布**：Release `v0.7.2` 的资产包含 `starport-0.7.2-android.apk`（26,968,986 字节，SHA-256 `79e7b6a17a89eb89b6401b07ddf47dc62ba631de2dc944bec950ce6228d5d30e`）与对应的 `.sha256`。
-- **Windows 发布**：Release `v0.7.2` 增加 `starport-0.7.2-windows-x64-setup.exe`（27,193,233 字节，SHA-256 `d73c2317b8e2e8d1cee640f3d599f60881e4dc40660f5f29e7afc658ee56bc89`）、`starport-0.7.2-windows-x64-portable.zip`（28,227,652 字节，SHA-256 `18655e4187c0fec3c03a054923657de6543844a5272e5ea4559ffd32d6a8a366`）及对应 `.sha256`。2027-01-01 重新构建的 Windows 资产包含原生游戏工具（只读 `Game.log` 航行日志、42Kit 四档汉化下载校验 / 备份注入 / 恢复）。Windows 安装包/exe **未做代码签名**。
+- **Windows 发布**：Release `v0.7.2` 增加 `starport-0.7.2-windows-x64-setup.exe`（27,382,352 字节，SHA-256 `77a0d5452fe85dfcae144976f6890071efb29e993163b17f41dd30265dd756a4`）、`starport-0.7.2-windows-x64-portable.zip`（28,518,464 字节，SHA-256 `e6a44196a6a3bc4b7b36ce2e9d2711bd9a14a30c0018e767216883f03262ee0c`）及对应 `.sha256`。2027-01-01 重新构建的 Windows 资产包含原生游戏工具（只读 `Game.log` 航行日志、42Kit 四档汉化下载校验 / 备份注入 / 恢复、`user.cfg` 白名单游戏设置、可自定义全局热键的搜索悬浮窗与舰载娱乐系统迷你浏览器）。Windows 安装包/exe **未做代码签名**。
 - 已添加远程 `origin` 并推送 `main`；仓库简介与 topics 已更新。
 
 ## 仍需处理 / 注意事项
@@ -26,7 +26,7 @@
 2. **确认 42Kit 再分发条款**：当前只提交派生的紧凑映射 `game-zh.json` 和来源哈希，不提交约 11 MB 的原始 `global.ini`；请核对 42Kit / 社区汉化组的使用条款。`_research/` 已被忽略，不会上传。
 3. **决定 Actions 权限**：自动本地化 PR 需要 `contents: write` 与 `pull-requests: write`；若组织策略禁止，可先只保留 `--check` 或手动运行。
 4. **分支保护与密钥**：建议在 `main` 上启用分支保护：要求 PR 与 CI 通过；禁止直接 push 二进制/密钥。不要提交 `release/*.apk`、`release/*.exe`、`release/*.zip`、`release/archive/`、keystore、`keystore.properties`、`local.properties`、`.env`、`_research/`、`_qa/`、`dist/`、`node_modules/`、`platforms/windows/src-tauri/target/`。
-5. **Windows 签名与更新**：当前 Windows 构建未签名（SmartScreen 会提示未知发布者），且未接入自动更新。正式发布前应配置代码签名证书并设计 Tauri updater 的签名/公钥。原生游戏工具已交付：游戏目录检测、只读 `Game.log` 航行日志、42Kit 四档汉化下载 / 校验 / 备份注入 / 恢复与 `user.cfg` 的 `g_language` 维护；`Game.log` 实测不含玩家世界坐标，因此不提供坐标轨迹；后续待补通用 `user.cfg` 编辑、置顶小窗等。
+5. **Windows 签名与更新**：当前 Windows 构建未签名（SmartScreen 会提示未知发布者），且未接入自动更新。正式发布前应配置代码签名证书并设计 Tauri updater 的签名/公钥。原生游戏工具与悬浮功能已交付：游戏目录检测、只读 `Game.log` 航行日志、42Kit 四档汉化下载 / 校验 / 备份注入 / 恢复、`user.cfg` 的 `g_language` 与 11 项白名单设置编辑、可自定义全局热键的磨玻璃搜索悬浮窗与独立置顶舰载娱乐系统迷你浏览器；`Game.log` 实测不含玩家世界坐标，因此不提供坐标轨迹；测试机无法启动游戏，未在游戏全屏内实测悬浮显示（部分独占全屏可能遮挡置顶窗口，建议无边框窗口）；后续待补更多 `user.cfg` / 启动参数字段、游戏信息置顶小窗（舰船 / DPS / 活动）等。
 6. **许可证范围**：CC BY-NC 4.0 是非商业许可，不能因为项目采用该许可而重新授权第三方数据/素材；商业使用需另行联系维护者。GitHub 的许可证识别可能显示 `Other` 或 `CC-BY-NC-4.0`，以仓库内 [`LICENSE`](../LICENSE) 文本为准。
 
 ## 推送命令

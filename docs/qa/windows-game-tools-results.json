@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T02:48:14.305Z",
+  "generatedAt": "2027-01-01T11:54:13.046Z",
   "base": "http://127.0.0.1:5173",
   "checks": [
     {
@@ -53,6 +53,36 @@
       "detail": "sw=1440 cw=1440"
     },
     {
+      "name": "/game-settings route renders the game-tool page",
+      "pass": true,
+      "detail": "\"游戏设置\""
+    },
+    {
+      "name": "/game-settings shows the Windows-only fallback",
+      "pass": true,
+      "detail": "仅 Windows 桌面版支持 游戏设置修改、全局快捷键与悬浮窗都依赖 Windows 桌面版的本机文件 / 全局热键 / WebView2 能力，浏览器与 Android 不提供。 回到首页"
+    },
+    {
+      "name": "/game-settings does not render native-only controls in web",
+      "pass": true,
+      "detail": "gt-install=0"
+    },
+    {
+      "name": "/game-settings has no horizontal overflow in a desktop browser",
+      "pass": true,
+      "detail": "sw=1440 cw=1440"
+    },
+    {
+      "name": "/overlay shows a Windows-only fallback instead of a fake search window",
+      "pass": true,
+      "detail": "全局搜索悬浮窗仅在 Windows 桌面版提供 请在 Windows 桌面版的「游戏设置 → 悬浮窗与快捷键」中打开。 回到首页"
+    },
+    {
+      "name": "/overlay fallback has no horizontal overflow",
+      "pass": true,
+      "detail": "{\"text\":\"全局搜索悬浮窗仅在 Windows 桌面版提供 请在 Windows 桌面版的「游戏设置 → 悬浮窗与快捷键」中打开。 回到首页\",\"results\":0,\"sw\":1440,\"cw\":1440}"
+    },
+    {
       "name": "Mobile fallback for game tools keeps its heading",
       "pass": true,
       "detail": "\"航行日志\""
@@ -78,6 +108,11 @@
       "detail": "{\"title\":\"游戏汉化\",\"sw\":390,\"cw\":390}"
     },
     {
+      "name": "Mobile game-settings fallback loads without overflow",
+      "pass": true,
+      "detail": "{\"title\":\"游戏设置\",\"empty\":\"仅 Windows 桌面版支持 游戏设置修改、全局快捷键与悬浮窗都依赖 Windows 桌面版的本机文件 / 全局热键 / WebView2 能力，浏览器与 Android 不提供。 回到首页\",\"sw\":390,\"cw\":390}"
+    },
+    {
       "name": "No JavaScript errors were logged",
       "pass": true,
       "detail": ""
@@ -85,8 +120,8 @@
   ],
   "errors": [],
   "summary": {
-    "total": 16,
-    "passed": 16,
+    "total": 23,
+    "passed": 23,
     "failed": 0
   }
 }

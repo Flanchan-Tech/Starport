@@ -12,6 +12,7 @@ import {
   ScrollText,
   Search,
   Settings,
+  SlidersHorizontal,
   TrendingUp,
   UserRound,
 } from "lucide-react";
@@ -57,6 +58,7 @@ const TOOLS: NavItem[] = [
 const GAME: NavItem[] = [
   { to: "/logbook", label: "航行日志", icon: ScrollText, active: (p) => p === "/logbook" },
   { to: "/localization", label: "游戏汉化", icon: Languages, active: (p) => p === "/localization" },
+  { to: "/game-settings", label: "游戏设置", icon: SlidersHorizontal, active: (p) => p === "/game-settings" },
 ];
 
 function SideLink({ item, pathname, small = false }: { item: NavItem; pathname: string; small?: boolean }) {

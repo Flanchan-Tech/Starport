@@ -2,7 +2,8 @@ import { useDeferredValue, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ChevronRight, Clock, Hammer, Search, SearchX, Sparkles, TrendingUp, X } from "lucide-react";
 import { useData } from "../data";
-import { gameZh, normalizeChineseQuery } from "../i18n/gameZh";
+import { normalizeChineseQuery } from "../i18n/gameZh";
+import { searchStarport } from "../lib/starportSearch";
 import { usePersistentState } from "../lib/store";
 import { TopBar } from "../components/TopBar";
 import { EmptyState, PageIntro, Tag } from "../components/Ui";
@@ -31,32 +32,17 @@ export function SearchPage() {
   };
 
   const results = useMemo(() => {
-    if (!q) return null;
-    const shipsAll = data.ships.filter((s) =>
-      `${s.name} ${s.gameName} ${s.manufacturer} ${s.manufacturerZh} ${s.roleZh} ${s.careerZh} ${s.sizeLabel} ${gameZh(s.name)} ${gameZh(s.gameName)} ${gameZh(s.manufacturer)} ${gameZh(s.role)} ${gameZh(s.career)}`.toLowerCase().includes(q),
-    );
-    const itemsAll = data.uexItems.filter((it) =>
-      `${it.name} ${it.company} ${it.category} ${it.categoryZh} ${it.sectionZh} ${it.size} ${gameZh(it.name)} ${gameZh(it.company)}`.toLowerCase().includes(q),
-    );
-    const commoditiesAll = data.commodities.filter((c) =>
-      `${c.name} ${c.code} ${c.kind} ${c.slug} ${gameZh(c.name)}`.toLowerCase().includes(q),
-    );
-    const blueprintsAll = data.blueprints.filter((b) =>
-      `${b.name} ${b.typeLabel} ${b.type} ${b.key} ${b.ingredients.map((i) => i.name).join(" ")} ${gameZh(b.name)} ${b.ingredients.map((i) => gameZh(i.name)).join(" ")}`.toLowerCase().includes(q),
-    );
-    const missionsAll = data.missions.filter((m) =>
-      `${m.title} ${m.giver} ${m.faction} ${m.rewardScope} ${m.systems.join(" ")} ${m.description} ${gameZh(m.title)} ${gameZh(m.description)} ${gameZh(m.giver)} ${gameZh(m.faction)} ${gameZh(m.rewardScope)} ${m.systems.map((s) => gameZh(s)).join(" ")}`.toLowerCase().includes(q),
-    );
-    const total = shipsAll.length + itemsAll.length + commoditiesAll.length + blueprintsAll.length + missionsAll.length;
+    const all = searchStarport(data, deferred);
+    if (!all) return null;
     return {
-      total,
-      ships: shipsAll.slice(0, 5),
-      items: itemsAll.slice(0, 6),
-      commodities: commoditiesAll.slice(0, 5),
-      blueprints: blueprintsAll.slice(0, 5),
-      missions: missionsAll.slice(0, 5),
+      total: all.total,
+      ships: all.ships.slice(0, 5),
+      items: all.items.slice(0, 6),
+      commodities: all.commodities.slice(0, 5),
+      blueprints: all.blueprints.slice(0, 5),
+      missions: all.missions.slice(0, 5),
     };
-  }, [q, data]);
+  }, [deferred, data]);
 
   const setQueryAndMaybeRemember = (value: string) => {
     setQuery(value);

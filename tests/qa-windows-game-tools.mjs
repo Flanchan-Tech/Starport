@@ -60,9 +60,10 @@ try {
   );
   check("Web sidebar still labels itself as web layout", sidebarText.includes("桌面布局"));
 
-  for (const [route, title, emptyTitle] of [
-    ["/logbook", "航行日志", "仅 Windows 桌面版支持"],
-    ["/localization", "游戏汉化", "仅 Windows 桌面版支持"],
+  for (const [route, title, emptyTitle, mentions] of [
+    ["/logbook", "航行日志", "仅 Windows 桌面版支持", "Game.log"],
+    ["/localization", "游戏汉化", "仅 Windows 桌面版支持", "global.ini"],
+    ["/game-settings", "游戏设置", "仅 Windows 桌面版支持", "WebView2"],
   ]) {
     await page.goto(BASE + route, { waitUntil: "domcontentloaded" });
     await page.waitForSelector(".page-title", { timeout: 20000 });
@@ -75,7 +76,6 @@ try {
       cw: document.documentElement.clientWidth,
     }));
     check(`${route} route renders the game-tool page`, info.title === title, JSON.stringify(info.title));
-    const mentions = route === "/logbook" ? "Game.log" : "global.ini";
     check(
       `${route} shows the Windows-only fallback`,
       info.empty.includes(emptyTitle) && info.empty.includes(mentions),
@@ -84,6 +84,23 @@ try {
     check(`${route} does not render native-only controls in web`, info.installs === 0, `gt-install=${info.installs}`);
     check(`${route} has no horizontal overflow in a desktop browser`, info.sw <= info.cw + 1, `sw=${info.sw} cw=${info.cw}`);
   }
+
+  // The overlay route must not expose a fake search palette on the web.
+  await page.goto(BASE + "/overlay", { waitUntil: "domcontentloaded" });
+  await page.waitForSelector(".ov-fallback", { timeout: 20000 });
+  await page.waitForTimeout(400);
+  const overlayFallback = await page.evaluate(() => ({
+    text: document.querySelector(".ov-fallback")?.innerText?.replace(/\s+/g, " ").trim() ?? "",
+    results: document.querySelectorAll(".ov-result").length,
+    sw: document.documentElement.scrollWidth,
+    cw: document.documentElement.clientWidth,
+  }));
+  check(
+    "/overlay shows a Windows-only fallback instead of a fake search window",
+    overlayFallback.text.includes("全局搜索悬浮窗仅在 Windows 桌面版提供") && overlayFallback.results === 0,
+    overlayFallback.text.slice(0, 120),
+  );
+  check("/overlay fallback has no horizontal overflow", overlayFallback.sw <= overlayFallback.cw + 1, JSON.stringify(overlayFallback));
   await wide.context.close();
 
   // ---------- Mobile fallback ----------
@@ -111,6 +128,21 @@ try {
     cw: document.documentElement.clientWidth,
   }));
   check("Mobile localization fallback loads without overflow", mobileLoc.title === "游戏汉化" && mobileLoc.sw <= mobileLoc.cw + 1, JSON.stringify(mobileLoc));
+  await mpage.goto(BASE + "/game-settings", { waitUntil: "domcontentloaded" });
+  await mpage.waitForSelector(".empty-state", { timeout: 20000 });
+  const mobileSettings = await mpage.evaluate(() => ({
+    title: document.querySelector(".page-title")?.textContent?.trim(),
+    empty: document.querySelector(".empty-state")?.innerText?.replace(/\s+/g, " ").trim() ?? "",
+    sw: document.documentElement.scrollWidth,
+    cw: document.documentElement.clientWidth,
+  }));
+  check(
+    "Mobile game-settings fallback loads without overflow",
+    mobileSettings.title === "游戏设置" &&
+      mobileSettings.empty.includes("仅 Windows 桌面版支持") &&
+      mobileSettings.sw <= mobileSettings.cw + 1,
+    JSON.stringify(mobileSettings),
+  );
   await mobile.context.close();
 
   check("No JavaScript errors were logged", errors.length === 0, errors.slice(0, 3).join(" | "));

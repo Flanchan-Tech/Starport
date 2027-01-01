@@ -19,7 +19,7 @@ starport/
 │  │  ├─ keystore.properties.example
 │  │  └─ README.md
 │  └─ windows/               # Windows 桌面端（Tauri 2 + WebView2，v0.7.2 已实现）
-│     ├─ src-tauri/          # Cargo / tauri.conf.json / capabilities / icons / src/{main,game,localization,util}.rs
+│     ├─ src-tauri/          # Cargo / tauri.conf.json / capabilities / icons / src/{main,game,localization,game_settings,overlay,entertainment,util}.rs
 │     └─ README.md
 ├─ tools/                    # 数据抓取/构建、42Kit 自动更新、素材生成、源站审计
 ├─ tests/                    # 浏览器 QA、原生 WebView QA、smoke
@@ -47,7 +47,7 @@ starport/
 - **Android 原生工程**已移到 `platforms/android/`。Capacitor CLI 通过 `capacitor.config.ts` 的 `android.path` 找到它；`npx cap sync android` 会生成正确的 `../../node_modules` 相对 Gradle 路径。
 - **数据与构建脚本**已从 `_research/` / `scripts/` 分到 `tools/`；`_research/` 只保留下载缓存、API 原始响应和中间 JSON，可随时重新生成。
 - **测试脚本**全部在 `tests/`，从仓库根目录运行（`node tests/qa-*.mjs`）。原生测试需要 APK、adb forward 与 CDP 端口，详见 `docs/QA.md`。
-- **Windows 原生工程**在 `platforms/windows/`：Tauri 2 + WebView2，已与 Android 对齐全部功能，并新增原生游戏工具（`game.rs` 目录检测 / 只读 `Game.log` 解析、`localization.rs` 42Kit 下载校验 / 备份注入 / 恢复、`util.rs` 工具）；共享前端通过 `src/lib/gameDesktop.ts` 与小尺寸平台判断调用，网页 / Android 显示「仅 Windows 桌面版支持」，不渲染原生控件。平台差异通过 `src/lib/platform.ts`（网络桥、外链）和 `src/styles/desktop.css` / `src/styles/game-tools.css` 隔离。
+- **Windows 原生工程**在 `platforms/windows/`：Tauri 2 + WebView2（开启 `unstable` 以使用多 WebView 同窗 API），已与 Android 对齐全部功能，并新增原生游戏工具与悬浮功能（`game.rs` 目录检测 / 只读 `Game.log` 解析、`localization.rs` 42Kit 下载校验 / 备份注入 / 恢复、`game_settings.rs` `user.cfg` 白名单 / diff / 备份 / 恢复、`overlay.rs` 全局快捷键 + 透明搜索悬浮窗、`entertainment.rs` 双 WebView 娱乐系统 / 穿透锁 / 保留 Cookie 清缓存 / 关闭销毁、`util.rs` 工具）；共享前端通过 `src/lib/gameDesktop.ts`、`src/lib/windowsTools.ts`、`src/lib/starportSearch.ts` 与平台判断调用，网页 / Android 显示「仅 Windows 桌面版支持」或降级提示，不渲染原生控件。平台差异通过 `src/lib/platform.ts`（网络桥、外链）和 `src/styles/desktop.css` / `src/styles/game-tools.css` 隔离；娱乐系统工具栏使用独立轻量入口 `entertainment.html`（`src/entertainment/` + `src/styles/entertainment.css`），起始页为 `public/entertainment-start.html`。
 - **发布产物**在 `release/`，二进制被 git 忽略；GitHub 上请用 Releases 分发。
 
 ## 常用命令
@@ -65,8 +65,8 @@ cd platforms/android
 npm run desktop:dev           # Tauri 开发模式（自动启动根目录 Vite）
 npm run desktop:build         # Tauri release + NSIS 安装包
 npm run test:desktop          # 桌面布局/断点/居中弹层 QA（需 dev server）
-npm run test:game-tools       # 航行日志 / 游戏汉化降级页 QA（需 dev server）
-cd platforms/windows/src-tauri && cargo test   # Game.log / user.cfg / 文件校验（7 项）
+npm run test:game-tools       # 游戏工具 / 悬浮窗 / 设置降级页 QA（需 dev server，23 项）
+cd platforms/windows/src-tauri && cargo test   # Game.log / user.cfg / 设置校验等（12 项）
 
 node tools/audit_sources.mjs  # 源站健康审计
 python tools/update_game_localization.py
@@ -77,7 +77,7 @@ node tests/qa-game-zh-v071.mjs
 node tests/smoke.mjs
 ```
 
-Windows 端已完成 Rust `cargo check`、`cargo test`、release 构建与 NSIS 安装包；原生游戏工具（游戏目录检测、只读航行日志、42Kit 四档汉化注入 / 备份 / 恢复）已实现并在 WebView2 与 `_qa` 沙盒验证；运行时验证记录见 [`QA.md`](QA.md)，构建命令见 [`../platforms/windows/README.md`](../platforms/windows/README.md)。
+Windows 端已完成 Rust `cargo check`、`cargo test`（12 项）、release 构建与 NSIS 安装包；原生游戏工具与悬浮功能（游戏目录检测、只读航行日志、42Kit 四档汉化注入 / 备份 / 恢复、`user.cfg` 白名单设置、可自定义全局热键的搜索悬浮窗与舰载娱乐系统）已实现并在 WebView2 与 `_qa` 沙盒验证；运行时验证记录见 [`QA.md`](QA.md)，构建命令见 [`../platforms/windows/README.md`](../platforms/windows/README.md)。
 
 ## 为什么不把共享 UI 放进 `apps/android`
 

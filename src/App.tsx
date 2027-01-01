@@ -4,6 +4,7 @@ import { Capacitor } from "@capacitor/core";
 import { App as CapacitorApp } from "@capacitor/app";
 import { SplashScreen } from "@capacitor/splash-screen";
 import { StatusBar, Style } from "@capacitor/status-bar";
+import { listen } from "@tauri-apps/api/event";
 import { Compass } from "lucide-react";
 import { DataProvider } from "./data";
 import { ThemeProvider, useTheme } from "./context/ThemeContext";
@@ -28,6 +29,8 @@ import { SettingsPage } from "./pages/SettingsPage";
 import { SearchPage } from "./pages/SearchPage";
 import { GameLogPage } from "./pages/GameLogPage";
 import { LocalizationPage } from "./pages/LocalizationPage";
+import { GameSettingsPage } from "./pages/GameSettingsPage";
+import { OverlaySearchPage } from "./pages/OverlaySearchPage";
 import { isTauriDesktop, openExternal } from "./lib/platform";
 
 function ScrollToTop() {
@@ -114,6 +117,28 @@ function DesktopBridge() {
   const navigate = useNavigate();
   useEffect(() => {
     if (!isTauriDesktop()) return;
+    let alive = true;
+    let unlisten: (() => void) | undefined;
+    void listen<string>("overlay:navigate", (event) => {
+      const path = event.payload;
+      // The overlay window must stay on its own palette route even if it also
+      // receives the navigation event.
+      if (window.location.hash.startsWith("#/overlay")) return;
+      if (typeof path === "string" && path.startsWith("/") && !path.startsWith("//")) navigate(path);
+    })
+      .then((fn) => {
+        if (alive) unlisten = fn;
+        else fn();
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+      unlisten?.();
+    };
+  }, [navigate]);
+
+  useEffect(() => {
+    if (!isTauriDesktop()) return;
     const onKeyDown = (event: KeyboardEvent) => {
       const modifier = event.ctrlKey || event.metaKey;
       if (!modifier || event.altKey) return;
@@ -173,6 +198,7 @@ export default function App() {
               <NativeBridge />
               <DesktopBridge />
               <Routes>
+                <Route path="/overlay" element={<OverlaySearchPage />} />
                 <Route element={<AppShell />}>
                   <Route path="/" element={<HomePage />} />
                   <Route path="/ships" element={<ShipsPage />} />
@@ -191,6 +217,7 @@ export default function App() {
                   <Route path="/search" element={<SearchPage />} />
                   <Route path="/logbook" element={<GameLogPage />} />
                   <Route path="/localization" element={<LocalizationPage />} />
+                  <Route path="/game-settings" element={<GameSettingsPage />} />
                   <Route path="*" element={<NotFoundPage />} />
                 </Route>
               </Routes>

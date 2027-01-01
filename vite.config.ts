@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { resolve } from "node:path";
 
 export default defineConfig({
   plugins: [react()],
@@ -50,5 +51,11 @@ export default defineConfig({
     outDir: "dist",
     assetsInlineLimit: 0,
     chunkSizeWarningLimit: 2500,
+    rolldownOptions: {
+      input: {
+        main: resolve(__dirname, "index.html"),
+        entertainment: resolve(__dirname, "entertainment.html"),
+      },
+    },
   },
 });

@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Default capability for the Starport main window",
-  "windows": ["main"],
+  "description": "Capabilities for the Starport main window, global-search overlay and entertainment mini browser",
+  "windows": ["main", "search-overlay", "entertainment"],
   "permissions": ["core:default"]
 }

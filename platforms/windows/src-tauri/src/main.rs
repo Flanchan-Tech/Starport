@@ -6,8 +6,11 @@ use std::time::Duration;
 use base64::Engine as _;
 use serde::Serialize;
 
+mod entertainment;
 mod game;
+mod game_settings;
 mod localization;
+mod overlay;
 mod util;
 
 #[derive(Serialize)]
@@ -108,15 +111,48 @@ fn open_external(url: String) -> Result<(), String> {
 
 fn main() {
     tauri::Builder::default()
+        .plugin(
+            tauri_plugin_global_shortcut::Builder::new()
+                .with_handler(overlay::handle_shortcut)
+                .build(),
+        )
+        .manage(overlay::HotkeyState::new())
+        .manage(entertainment::EntertainmentState::new())
+        .setup(|app| {
+            overlay::init(app.handle());
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
             http_request,
             open_external,
             game::detect_game_installations,
             game::inspect_game_installation,
             game::analyze_game_log,
+            game_settings::get_game_settings,
+            game_settings::preview_game_settings,
+            game_settings::apply_game_settings,
+            game_settings::restore_game_settings_backup,
             localization::get_localization_state,
             localization::install_localization,
-            localization::restore_localization_backup
+            localization::restore_localization_backup,
+            overlay::get_overlay_config,
+            overlay::update_overlay_config,
+            overlay::toggle_search_overlay_command,
+            overlay::hide_search_overlay_command,
+            overlay::overlay_pick_result,
+            entertainment::open_entertainment,
+            entertainment::entertainment_toolbar_ready,
+            entertainment::entertainment_get_state,
+            entertainment::entertainment_navigate,
+            entertainment::entertainment_back,
+            entertainment::entertainment_forward,
+            entertainment::entertainment_reload,
+            entertainment::entertainment_home,
+            entertainment::entertainment_clear_cache,
+            entertainment::entertainment_toggle_lock,
+            entertainment::entertainment_start_drag,
+            entertainment::entertainment_minimize,
+            entertainment::entertainment_close
         ])
         .run(tauri::generate_context!())
         .expect("error while running Starport");

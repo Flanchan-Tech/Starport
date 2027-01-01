@@ -299,11 +299,11 @@
 - 工具链：Rust `1.101.0`（stable-x86_64-pc-windows-msvc）、Tauri CLI `2.13.1`、WebView2 Runtime `159.0.4402.78`、Node 24；Rust 依赖通过 sparse 镜像下载（`rsproxy.cn`），只影响本机构建环境，不写入仓库。
 - `cargo check` 通过；`platforms/windows` 下 `npm run build`（即 `tauri build`）成功，Rust release 编译约 6 分钟（首次），NSIS 打包成功。
 - 产物：
-  - `platforms/windows/src-tauri/target/release/starport.exe`（37,446,656 字节）
-  - `platforms/windows/src-tauri/target/release/bundle/nsis/Starport_0.7.2_x64-setup.exe`（27,193,233 字节，约 25.9 MiB）
+  - `platforms/windows/src-tauri/target/release/starport.exe`（38,488,576 字节）
+  - `platforms/windows/src-tauri/target/release/bundle/nsis/Starport_0.7.2_x64-setup.exe`（27,382,352 字节，约 26.1 MiB）
 - 本地发布副本（不提交）：
-  - `release/starport-0.7.2-windows-x64-setup.exe`，SHA-256 `d73c2317b8e2e8d1cee640f3d599f60881e4dc40660f5f29e7afc658ee56bc89`
-  - `release/starport-0.7.2-windows-x64-portable.zip`（28,227,652 字节），SHA-256 `18655e4187c0fec3c03a054923657de6543844a5272e5ea4559ffd32d6a8a366`
+  - `release/starport-0.7.2-windows-x64-setup.exe`，SHA-256 `77a0d5452fe85dfcae144976f6890071efb29e993163b17f41dd30265dd756a4`
+  - `release/starport-0.7.2-windows-x64-portable.zip`（28,518,464 字节），SHA-256 `e6a44196a6a3bc4b7b36ce2e9d2711bd9a14a30c0018e767216883f03262ee0c`
 
 ### 5.2 Web 端桌面布局回归（`tests/qa-desktop-layout.mjs`）
 
@@ -351,6 +351,49 @@
 | 合成日志 UI | 2 个 PU 会话（第 2 个显示「日志结束时仍在进行」）、3 艘载具、22 条事件；无 JS 错误 |
 | 最小窗口 | WebView2 模拟 1084×720 视口：侧边栏 `scrollHeight=720 / clientHeight=720`，无横向溢出 |
 
-**浏览器 / 移动端降级（`tests/qa-windows-game-tools.mjs`，结果文件 `docs/qa/windows-game-tools-results.json`）**：**16/16** 通过，0 JS 错误。网页版侧边栏不显示 Windows「游戏」分组；`/logbook`、`/localization` 显示「仅 Windows 桌面版支持」且不渲染原生控件；1440×900 与 390×844 均无横向溢出；移动端保留 5 项底部栏。
+**浏览器 / 移动端降级（`tests/qa-windows-game-tools.mjs`，结果文件 `docs/qa/windows-game-tools-results.json`）**：**23/23** 通过，0 JS 错误。网页版侧边栏不显示 Windows「游戏」分组；`/logbook`、`/localization`、`/game-settings` 显示「仅 Windows 桌面版支持」且不渲染原生控件；`/overlay` 显示非桌面版提示且不渲染搜索面板；1440×900 与 390×844 均无横向溢出；移动端保留 5 项底部栏。
 
 **已知限制（界面已明确告知）**：`Game.log` 不包含玩家世界坐标，航行日志只能基于通知 / 频道 / 控制令牌 / 交通 / 配装 / 索赔记录重建事件序列，不能还原连续 2D/3D 轨迹；没有写入日志的行为（如自由飞行、站内步行）不会出现在时间线。会话、区域与载具名称为推断结果；当前会话若日志仍在写入则标记为进行中。注入前必须关闭游戏；启动器校验文件后可能需要重新注入。42Kit 文件以服务器最新版本为准，上游换版后 `approxSize` 与已知哈希只用于提示，注入前始终重新校验。
+
+### 5.5 Windows 游戏设置、全局热键、搜索悬浮窗与舰载娱乐系统（2027-01-01）
+
+**Rust 单元测试**：`cargo test` **12/12** 通过。新增 5 项 `user.cfg` 白名单编辑测试：白名单更新 / 其余行（注释、`g_language`、`g_languageAudio`、未知 CVar、CRLF、BOM）保留；移除键与重复键合并；未知键 / 超范围 / 非步进 / 非法开关值拒绝；独占全屏与无边框窗口同时为 1 的警告；大小写不敏感的旧键名与缺失结尾换行处理。
+
+**游戏设置端到端（`_qa/game-tools-sandbox/LIVE`，真实 WebView2 UI + Tauri API）**：
+
+| 项目 | 结果 |
+| --- | --- |
+| 页面结构 | `/game-settings` 两标签（游戏配置 / 悬浮窗与快捷键）；11 个白名单设置项按「显示与性能 / 画面效果 / 显示模式 / 分辨率」分组；支持手动目录；当前值 / 未设置（游戏默认）标签正确 |
+| 修改与预览 | UI 修改 5 项（`r_DisplayInfo` 1→3、新增 `r_VSync=1` / `sys_MaxFPS=120` / `r_Sharpening=0.25`、移除 `r_MotionBlur`）；「待修改 5 项设置」；预览显示 5 条 diff 与原始旧 / 新行；预览后文件 SHA-256 不变 |
+| 应用 | 确认后写入前自动备份；结果「已应用 5 项设置」；文件保留注释、`g_language = english`、`g_languageAudio = english`、CRLF；`r_VSync` / `sys_MaxFPS` / `r_Sharpening` 新增，`r_MotionBlur` 行移除；状态刷新后当前值正确 |
+| 恢复 | 点击「恢复最近备份」后 `user.cfg` 与测试前**字节级一致**（SHA-256 与文本完全相同）；同时生成「恢复设置前」快照，备份数 2 |
+| 校验 | 未知键 `r_Evil`、`sys_MaxFPS=999`、`r_Sharpening=0.33`、`r_VSync=2` 均被拒绝并返回中文原因 |
+| 运行保护 | 同名 `StarCitizen.exe` 测试进程运行中：`gameRunning=true`；`apply_game_settings` 被拒绝；界面刷新后显示「正在运行，修改设置已禁用」警告；结束后恢复 `false` |
+| E 盘只读保护 | 测试前后 E 盘真实 `user.cfg` 哈希不变（测试仅操作 `_qa` 沙盒） |
+
+**全局快捷键与搜索悬浮窗（真实 WebView2 + 系统级按键注入）**：
+
+- 设置页录制自定义热键：点击录制后按下 `Ctrl+Shift+F9` / `Ctrl+Shift+F10` / `Ctrl+Shift+F11`，显示为 `Ctrl Shift F9` 等键帽；「保存并生效」后 `get_overlay_config` 返回新键值，`game-tools/overlay.json` 已持久化；重复组合、无修饰键（`F9`）、未知键（`Ctrl+Shift+Nope`）均被拒绝，失败后旧快捷键保持不变。
+- 用系统级 `keybd_event` 实测默认热键 `Ctrl+Shift+Space`：`overlayVisible=true` 且 CDP 出现 `http://tauri.localhost/index.html#/overlay` 目标；`Ctrl+Shift+E` 打开娱乐系统（`entertainmentOpen=true`）；`Ctrl+Shift+L` 使 `entertainmentLocked` 在 `true/false` 间切换。
+- 悬浮窗路由 `#/overlay`：`html.overlay-window` 透明背景；面板 `backdrop-filter: blur(28px) saturate(1.6)`、圆角 22px、半透明渐变；内尺寸 760×640；搜索框与建议词自动聚焦。
+- 搜索覆盖：`Gladius` → 找到 21 条（舰船 + UEX 物品）；`量子` → 70 条（蓝图 + UEX 物品 + 商品行情 + 任务）；`Agricium` → 201 条（蓝图 + 物品 + 行情）；`货运` → 59 条（舰船 + 物品 + 任务）。与 `/search` 共用索引。
+- 键盘操作：`ArrowDown` / `ArrowUp` 改变高亮，`Enter` 让主窗口跳转到 `#/ships/b6b59889-7226-458e-a6b0-1c9392128a3c`，悬浮窗自身仍保持 `#/overlay` 并被隐藏；`Escape` 隐藏；触发 `blur` 事件（点击其他窗口时）隐藏；已聚焦可见时再次按热键切换为隐藏。
+- 窗口样式：系统枚举确认「星港 · 全局搜索」与「星港 · 舰载娱乐系统」均带 `WS_EX_TOPMOST`。
+- 侧边栏：Tauri 窗口在 1084×720 视口下含 3 个「游戏」条目时 `scrollHeight=720 / clientHeight=720`；≤820px 高度时自动隐藏分组小标题并收紧行高，无内部滚动、无横向溢出。
+
+**舰载娱乐系统端到端（真实双 WebView）**：
+
+| 项目 | 结果 |
+| --- | --- |
+| 创建 | `open_entertainment` 创建 `entertainment-toolbar`（960×40）与 `entertainment-content`（960×580）两个 WebView；起始页 6 个入口磁贴；工具栏 8 个按钮 + 地址栏 |
+| 导航 | 地址栏输入 `http://tauri.localhost/entertainment-start.html?via=bar` 后内容区 URL 更新、状态 `url` 同步；后退回到起始页；起始页按钮、刷新均正常 |
+| 保留 Cookie 清缓存 | 先在内容页写入 Cookie `starport_keep=1`、localStorage `starport_keep=1`、CacheStorage `starport-test`；点击「清缓存」后 Cookie 与 localStorage 仍保留，`caches.keys()` 变为 `[]`（仅清 `DISK_CACHE | CACHE_STORAGE`） |
+| 失焦隐藏顶部控件 | 聚焦主窗口后内容区高度由 580 → 620、`toolbarVisible=false`；重新聚焦娱乐窗口后恢复 580、`toolbarVisible=true`（工具栏 WebView 同步隐藏 / 显示并重排） |
+| 自由缩放 | `MoveWindow` 将窗口改为 820×520 后内容区 804×472、工具栏 804×40；恢复后内容区同步变化，网页随窗口缩放 |
+| 鼠标穿透锁 | 点击工具栏「穿透」后 `locked=true`、`toolbarVisible=false`、内容区恢复为整窗高度（612）；用系统级热键 `Ctrl+Shift+L` 解锁后 `locked=false`、`toolbarVisible=true`、内容区回到 572（扣除 40px 工具栏） |
+| 关闭释放 | 点击 × 后两个娱乐 WebView 的 CDP 目标消失、`entertainmentOpen=false`；再次打开会创建全新 WebView（起始页、未锁定、960×580）；再次关闭后目标再次消失 |
+| 进程 / 资源 | 娱乐窗口为独立原生窗口（`WindowBuilder` + 多 WebView）；关闭走 `window.destroy()`，两个 WebView2 实例一并销毁，无隐藏常驻 WebView |
+
+**浏览器 / 移动端降级**：`tests/qa-windows-game-tools.mjs` **23/23** 通过，0 JS 错误。网页 / 移动端访问 `/game-settings` 显示「仅 Windows 桌面版支持」；访问 `/overlay` 显示「全局搜索悬浮窗仅在 Windows 桌面版提供」且不渲染结果列表；所有降级页无横向溢出，移动端保留 5 项底部栏。桌面布局回归 **25/25** 通过。
+
+**验证边界与已知限制**：测试机性能不足以启动《星际公民》，**未在游戏全屏内实测悬浮显示**；全部悬浮窗 / 娱乐窗口测试在真实桌面窗口与 WebView2 上进行（系统级按键注入全局热键、真实焦点切换、Win32 缩放与置顶样式检查）。部分游戏的独占全屏会遮挡系统置顶窗口——若悬浮窗或娱乐系统未显示在游戏之上，请在游戏内使用「无边框窗口」或窗口化全屏。`user.cfg` 白名单字段属于社区常用 CVar，不同游戏版本可能忽略个别项（如 `r_SSDO`）或被游戏内设置界面覆盖；本页只修改 `user.cfg` 并明确提示，写入前备份、可恢复、运行中拒绝写入。娱乐系统内嵌真实浏览器，访问的网站遵循其自身条款与隐私政策；Cookie / 缓存保存在本机 WebView2 数据目录，「清缓存」保留 Cookie 与 localStorage。

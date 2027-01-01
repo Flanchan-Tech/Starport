@@ -1353,4 +1353,18 @@
   .desktop-sidebar-spacer {
     min-height: 2px;
   }
+
+  /* Three entries in the Windows "游戏" group need a little more room at the
+     720px minimum height: hide the small group captions and tighten rows. */
+  .desktop-nav-label {
+    display: none;
+  }
+
+  .desktop-nav-item {
+    min-height: 34px;
+  }
+
+  .desktop-nav-item.is-tool {
+    min-height: 29px;
+  }
 }
