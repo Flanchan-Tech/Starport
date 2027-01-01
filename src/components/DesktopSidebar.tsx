@@ -5,9 +5,11 @@ import {
   Database,
   Hammer,
   House,
+  Languages,
   Pickaxe,
   Rocket,
   Route,
+  ScrollText,
   Search,
   Settings,
   TrendingUp,
@@ -50,6 +52,11 @@ const TOOLS: NavItem[] = [
     icon: Boxes,
     active: (p) => p === "/uex" || p.startsWith("/codex/item/"),
   },
+];
+
+const GAME: NavItem[] = [
+  { to: "/logbook", label: "航行日志", icon: ScrollText, active: (p) => p === "/logbook" },
+  { to: "/localization", label: "游戏汉化", icon: Languages, active: (p) => p === "/localization" },
 ];
 
 function SideLink({ item, pathname, small = false }: { item: NavItem; pathname: string; small?: boolean }) {
@@ -105,6 +112,15 @@ export function DesktopSidebar() {
           <SideLink key={item.to} item={item} pathname={pathname} small />
         ))}
       </nav>
+
+      {desktopShell && (
+        <nav className="desktop-nav" aria-label="游戏">
+          <span className="desktop-nav-label">游戏</span>
+          {GAME.map((item) => (
+            <SideLink key={item.to} item={item} pathname={pathname} small />
+          ))}
+        </nav>
+      )}
 
       <div className="desktop-sidebar-spacer" />
 

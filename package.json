@@ -20,6 +20,7 @@
     "test:home": "node tests/qa-home-v04.mjs",
     "test:localization": "node tests/qa-game-zh-v071.mjs",
     "test:desktop": "node tests/qa-desktop-layout.mjs",
+    "test:game-tools": "node tests/qa-windows-game-tools.mjs",
     "desktop:dev": "npm --prefix platforms/windows run dev",
     "desktop:build": "npm --prefix platforms/windows run build"
   },

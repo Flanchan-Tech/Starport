@@ -32,6 +32,34 @@
   three-column vertical posters (at the default window) with equal-height rows;
   market/database lists use two columns; desktop hover states for cards.
 
+## Windows game tools — 2027-01-01
+
+- Native game installation detection (`detect_game_installations` /
+  `inspect_game_installation`): scans common RSI locations on A–Z drives for
+  LIVE / PTU / EPTU / HOTFIX / TECH-PREVIEW and accepts a validated manual path.
+- **航行日志** (`/logbook`): read-only `Game.log` analysis in Rust — PU sessions,
+  jurisdiction / monitored-space notifications, vehicle channel board/leave,
+  driver-control release, internal transit, vehicle spawn/stow, loadout changes
+  and insurance claims; vehicle activity summary. The page states that
+  `Game.log` has no player world coordinates and the route is an event
+  reconstruction, not a continuous track.
+- **游戏汉化** (`/localization`): 42Kit full / both / half / original
+  `global.ini` variants with streamed download, size + UTF-8 + key-count
+  validation, cache reuse via HEAD `Content-Length`, progress events; backups
+  of `global.ini` + `user.cfg` under the app data directory; atomic injection
+  into `data\Localization\chinese_(simplified)\global.ini`; only the
+  `g_language` line in `user.cfg` is replaced (comments, other settings, CRLF
+  and `g_languageAudio` preserved); restore latest / per-backup with a
+  pre-restore snapshot; injection and restore refuse while `StarCitizen.exe`
+  is running.
+- Windows-only sidebar group「游戏」, shared installation picker, new
+  `game-tools.css`; web / Android show an explicit「仅 Windows 桌面版支持」
+  fallback and never render native controls.
+- Tests: Rust `cargo test` 7/7; browser fallback QA 16/16
+  (`tests/qa-windows-game-tools.mjs`); sandbox end-to-end verification of all
+  four variants, cache reuse, byte-identical restore, running-game guard and
+  read-only E: hashes; sidebar fits 1100×720 (`scrollHeight=720`).
+
 ## v0.7.1 — 2026-12-24
 
 - 42Kit `global.ini` Chinese game-data map for missions, blueprints, ores, locations,

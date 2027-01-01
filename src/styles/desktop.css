@@ -1293,3 +1293,64 @@
     display: none;
   }
 }
+
+/* Compact rail for very short windows (1100×720 minimum and the 1280×800
+   test screen). The Windows game group adds two entries; on these heights the
+   footer is dropped and spacing tightened so the rail still fits without
+   internal scrolling. */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .desktop-sidebar {
+    gap: 7px;
+    padding: 12px 14px 8px;
+  }
+
+  .desktop-brand {
+    padding-top: 2px;
+    padding-bottom: 0;
+  }
+
+  .desktop-brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
+
+  .desktop-brand-text b {
+    font-size: 21px;
+  }
+
+  .desktop-search {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .desktop-nav-item {
+    min-height: 36px;
+  }
+
+  .desktop-nav-item.is-tool {
+    min-height: 30px;
+  }
+
+  .desktop-nav-icon {
+    width: 25px;
+    height: 25px;
+  }
+
+  .desktop-nav-item.is-tool .desktop-nav-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .desktop-nav-compact {
+    padding-top: 8px;
+  }
+
+  .desktop-sidebar-foot {
+    display: none;
+  }
+
+  .desktop-sidebar-spacer {
+    min-height: 2px;
+  }
+}

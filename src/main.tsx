@@ -4,6 +4,7 @@ import App from "./App";
 import "./styles/tokens.css";
 import "./styles/app.css";
 import "./styles/desktop.css";
+import "./styles/game-tools.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

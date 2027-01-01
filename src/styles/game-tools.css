@@ -1,0 +1,1349 @@
+/* ==========================================================================
+   星港 · Starport — Windows game tools (Game.log analysis & localization)
+   Imported after app.css / desktop.css. Only used by the Windows desktop
+   pages (/logbook, /localization), with a low-key fallback for web previews.
+   ========================================================================== */
+
+.game-tools-page .page-pad {
+  padding-top: 6px;
+  padding-bottom: 34px;
+}
+
+@media (max-width: 1023px) {
+  .game-tools-page .page-pad {
+    padding-top: calc(var(--safe-top) + 8px);
+    padding-bottom: 34px;
+  }
+}
+
+.gt-loading {
+  display: flex;
+  justify-content: center;
+  padding: 46px 0;
+}
+
+.gt-muted {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ---------- Shared installation picker ---------- */
+
+.gt-install {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 14px 16px;
+}
+
+.gt-install-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.gt-install-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.gt-install-title svg {
+  color: var(--accent-strong);
+}
+
+.gt-install-hint {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.gt-install-head .text-btn {
+  margin-left: auto;
+}
+
+.gt-install-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gt-install-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px 13px 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--glass-bg-soft);
+  color: var(--ink-2);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.gt-install-chip:hover:not(:disabled) {
+  border-color: rgb(var(--accent-rgb) / 0.5);
+  color: var(--ink);
+}
+
+.gt-install-chip.is-active {
+  border-color: rgb(var(--accent-rgb) / 0.65);
+  background: rgb(var(--accent-rgb) / 0.11);
+  box-shadow: inset 0 0 0 1px rgb(var(--accent-rgb) / 0.22);
+  color: var(--ink);
+}
+
+.gt-install-chip:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.gt-install-dot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+}
+
+.gt-install-chip.is-active .gt-install-dot {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.16);
+}
+
+.gt-install-chip-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.gt-install-chip-text b {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+}
+
+.gt-install-chip-text b small {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.gt-install-chip-text > span {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.gt-install-empty {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.gt-install-manual {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.gt-input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--glass-bg-soft);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  outline: none;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.gt-input::placeholder {
+  color: var(--faint);
+}
+
+.gt-input:focus {
+  border-color: rgb(var(--accent-rgb) / 0.6);
+  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.12);
+}
+
+.gt-input:disabled {
+  opacity: 0.6;
+}
+
+.gt-inline-error {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--bad);
+}
+
+.game-tools-page .error-note {
+  margin-top: 12px;
+}
+
+/* ---------- Game.log report ---------- */
+
+.gt-logfile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-top: 14px;
+  padding: 14px 18px;
+}
+
+.gt-logfile-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 260px;
+  flex: 1 1 360px;
+}
+
+.gt-logfile-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  color: var(--accent-strong);
+  background: rgb(var(--accent-rgb) / 0.12);
+  border: 1px solid rgb(var(--accent-rgb) / 0.18);
+}
+
+.gt-logfile-text {
+  min-width: 0;
+}
+
+.gt-logfile-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.gt-logfile-name b {
+  color: var(--ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.gt-logfile-path {
+  margin-top: 2px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 11px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.gt-logfile-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px 16px;
+  max-width: 560px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.gt-logfile-meta b {
+  color: var(--ink-2);
+  font-weight: 600;
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+.gt-kpis {
+  margin-top: 12px;
+  padding: 8px;
+}
+
+.gt-kpis .stat-cell {
+  padding: 12px 16px 11px;
+}
+
+.gt-kpis .stat-cell-value {
+  font-family: var(--font-display);
+}
+
+.gt-filter-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 2px 12px;
+}
+
+.gt-filter-hint {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: var(--faint);
+}
+
+.gt-log-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 306px;
+  gap: 16px;
+  align-items: start;
+}
+
+.gt-sessions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.gt-session {
+  padding: 16px 18px 10px;
+}
+
+.gt-session-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.gt-session-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.gt-session-index {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: rgb(var(--accent-rgb) / 0.9);
+}
+
+.gt-session-title h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.gt-session-time {
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.gt-session-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gt-session-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 10px 0 4px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.gt-session-meta code {
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: rgb(127 150 170 / 0.12);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 11px;
+  color: var(--ink-2);
+}
+
+.gt-session-empty {
+  margin: 0;
+  padding: 12px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.gt-timeline {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.gt-event {
+  display: grid;
+  grid-template-columns: 62px 26px minmax(0, 1fr);
+  column-gap: 7px;
+  padding: 7px 0;
+}
+
+.gt-event-time {
+  padding-top: 4px;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.gt-event-rail {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.gt-event-rail::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  bottom: -16px;
+  width: 1px;
+  background: var(--line);
+}
+
+.gt-event:last-child .gt-event-rail::before {
+  display: none;
+}
+
+.gt-event-dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: rgb(127 150 170 / 0.12);
+  color: var(--ink-2);
+}
+
+.gt-event.is-move .gt-event-dot {
+  color: var(--accent-strong);
+  background: rgb(var(--accent-rgb) / 0.12);
+  border-color: rgb(var(--accent-rgb) / 0.22);
+}
+
+.gt-event.is-vehicle .gt-event-dot {
+  color: var(--good);
+  background: var(--good-soft);
+  border-color: rgb(20 150 105 / 0.22);
+}
+
+.gt-event.is-ops .gt-event-dot {
+  color: var(--warn);
+  background: var(--warn-soft);
+  border-color: rgb(230 150 40 / 0.22);
+}
+
+.gt-event-body {
+  min-width: 0;
+  padding-bottom: 2px;
+}
+
+.gt-event-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gt-event-title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.gt-event-tag {
+  padding: 1px 6px;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.gt-event-detail {
+  margin-top: 1px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.gt-changes {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 6px 0 2px;
+  padding: 0;
+}
+
+.gt-change {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11.5px;
+}
+
+.gt-change-port {
+  flex-shrink: 0;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: rgb(127 150 170 / 0.12);
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.gt-change-parts {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--muted);
+}
+
+.gt-part {
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--glass-bg-soft);
+  color: var(--ink-2);
+}
+
+.gt-part-new {
+  border-color: rgb(20 150 105 / 0.28);
+  background: var(--good-soft);
+  color: var(--good);
+}
+
+.gt-part-empty {
+  color: var(--faint);
+}
+
+.gt-rail {
+  position: sticky;
+  top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.gt-panel {
+  padding: 16px 18px;
+}
+
+.gt-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.gt-panel-head .eyebrow {
+  margin: 0;
+}
+
+.gt-panel-head > svg {
+  color: var(--muted);
+}
+
+.gt-panel-count {
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.gt-vehicle-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+}
+
+.gt-vehicle {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+
+.gt-vehicle:first-child {
+  padding-top: 2px;
+  border-top: 0;
+}
+
+.gt-vehicle-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.gt-vehicle-top b {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.gt-vehicle-top .tag {
+  padding: 1px 6px;
+  font-size: 10px;
+}
+
+.gt-vehicle-class {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 10.5px;
+  color: var(--faint);
+}
+
+.gt-vehicle-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.gt-vehicle-stats span {
+  display: flex;
+  flex-direction: column;
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.gt-vehicle-stats b {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.gt-vehicle-foot {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--faint);
+}
+
+.gt-notes ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.gt-notes li {
+  position: relative;
+  padding-left: 12px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.gt-notes li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 8px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgb(var(--accent-rgb) / 0.65);
+}
+
+.gt-notes-wide {
+  padding: 18px 20px;
+}
+
+/* ---------- Localization page ---------- */
+
+.gt-status-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.gt-mode-badge {
+  padding: 3px 8px;
+  border: 1px solid rgb(var(--accent-rgb) / 0.2);
+  border-radius: 8px;
+  background: rgb(var(--accent-rgb) / 0.12);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--accent-strong);
+}
+
+.gt-loc-current {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.gt-loc-current-main {
+  min-width: 0;
+}
+
+.gt-loc-current-label {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.gt-loc-current-name {
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.gt-loc-current-match {
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.gt-loc-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.gt-dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+  margin: 14px 0 0;
+  padding: 0;
+}
+
+.gt-dl > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+}
+
+.gt-dl dt {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.gt-dl dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.gt-warn {
+  margin-top: 12px;
+  padding: 9px 11px;
+  border: 1px solid rgb(230 150 40 / 0.22);
+  border-radius: 11px;
+  background: var(--warn-soft);
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--warn);
+}
+
+.gt-warn.is-neutral {
+  border-color: var(--line);
+  background: rgb(127 150 170 / 0.1);
+  color: var(--muted);
+}
+
+.gt-config-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+
+.gt-config-row:first-of-type {
+  border-top: 0;
+}
+
+.gt-config-row > span {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.gt-config-row code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgb(127 150 170 / 0.1);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 11.5px;
+  color: var(--ink-2);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.gt-config-row code.is-ok {
+  background: var(--good-soft);
+  color: var(--good);
+}
+
+.gt-config-row code.is-warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.gt-config-row.is-stack {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.gt-config-row.is-stack code {
+  padding: 0;
+  background: transparent;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: left;
+}
+
+.gt-break {
+  word-break: break-all;
+}
+
+.gt-variant-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gt-variant-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.gt-variant {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 14px 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background: var(--glass-bg);
+  box-shadow: var(--shadow-sm), var(--glass-inset);
+  color: var(--ink);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease), border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+
+.gt-variant:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: rgb(var(--accent-rgb) / 0.5);
+  box-shadow: var(--shadow-md), var(--glass-inset);
+}
+
+.gt-variant.is-selected {
+  border-color: rgb(var(--accent-rgb) / 0.75);
+  background: linear-gradient(160deg, rgb(var(--accent-rgb) / 0.14), var(--glass-bg));
+  box-shadow: var(--shadow-md), inset 0 0 0 1px rgb(var(--accent-rgb) / 0.22);
+}
+
+.gt-variant:disabled,
+.gt-original:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.gt-variant-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gt-radio {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.gt-variant.is-selected .gt-radio,
+.gt-original.is-selected .gt-radio {
+  border-color: var(--accent);
+  background: radial-gradient(circle, var(--accent) 0 42%, transparent 48%);
+  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.14);
+}
+
+.gt-variant-name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+.gt-variant-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px;
+  margin-left: auto;
+}
+
+.gt-variant-tags .tag {
+  padding: 1px 6px;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.gt-variant-tagline {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.gt-variant.tone-both .gt-variant-tagline {
+  color: var(--accent-strong);
+}
+
+.gt-variant-desc {
+  flex: 1;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.gt-variant-foot {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 2px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--faint);
+}
+
+.gt-original {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  color: var(--ink-2);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+
+.gt-original:hover:not(:disabled) {
+  border-color: rgb(var(--accent-rgb) / 0.5);
+}
+
+.gt-original.is-selected {
+  border-color: rgb(var(--accent-rgb) / 0.7);
+  background: linear-gradient(120deg, rgb(var(--accent-rgb) / 0.1), var(--glass-bg));
+}
+
+.gt-original-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.gt-original-text b {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.gt-original-text b .tag {
+  padding: 1px 6px;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.gt-original-text > span {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.gt-original-meta {
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.gt-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-top: 12px;
+  padding: 14px 18px;
+}
+
+.gt-action-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 260px;
+}
+
+.gt-action-text b {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.gt-action-text span {
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.gt-install-btn {
+  justify-content: center;
+  gap: 7px;
+  min-width: 190px;
+}
+
+.gt-install-btn:disabled {
+  cursor: default;
+}
+
+.gt-spin {
+  animation: gt-spin 0.9s linear infinite;
+}
+
+@keyframes gt-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.gt-progress-wrap {
+  margin-top: 10px;
+  padding: 13px 16px;
+}
+
+.gt-progress-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.gt-progress-head b:first-child {
+  margin-right: 6px;
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  color: var(--accent-strong);
+}
+
+.gt-progress-percent {
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.gt-progress-track {
+  position: relative;
+  height: 7px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: rgb(127 150 170 / 0.16);
+  overflow: hidden;
+}
+
+.gt-progress-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgb(var(--accent-rgb) / 0.75), var(--accent));
+  box-shadow: 0 0 12px rgb(var(--accent-rgb) / 0.5);
+  transition: width 180ms linear;
+}
+
+.gt-progress-track.is-indeterminate > span {
+  animation: gt-indeterminate 1.2s ease-in-out infinite;
+}
+
+@keyframes gt-indeterminate {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(280%);
+  }
+}
+
+.gt-progress-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+  color: var(--faint);
+}
+
+.gt-result-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 12px 16px;
+  border-color: rgb(20 150 105 / 0.25);
+  background: linear-gradient(120deg, var(--good-soft), var(--glass-bg));
+  color: var(--good);
+}
+
+.gt-result-note > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.gt-result-note b {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--good);
+}
+
+.gt-result-note span {
+  font-size: 11px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.gt-backups {
+  padding: 16px 18px;
+}
+
+.gt-backup-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.gt-backup-head > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 260px;
+}
+
+.gt-backup-head b {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.gt-backup-head span {
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.gt-backup-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.gt-backup-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+
+.gt-backup-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 240px;
+}
+
+.gt-backup-main b {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.gt-backup-main > span {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: var(--faint);
+}
+
+.gt-backup-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.gt-source {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid var(--line);
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.gt-source a {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+:root[data-theme="dark"] .gt-source a {
+  color: var(--accent);
+}
+
+/* ---------- Responsive fallbacks (browser preview / narrow window) ---------- */
+
+@media (max-width: 1260px) {
+  .gt-log-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gt-rail {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+@media (max-width: 1180px) {
+  .gt-status-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gt-variant-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .gt-rail,
+  .gt-variant-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gt-logfile-meta {
+    justify-content: flex-start;
+  }
+
+  .gt-loc-badges {
+    align-items: flex-start;
+  }
+
+  .gt-dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gt-event {
+    grid-template-columns: 54px 26px minmax(0, 1fr);
+  }
+}

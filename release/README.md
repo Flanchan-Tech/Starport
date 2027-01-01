@@ -14,11 +14,11 @@ Binary release files are intentionally ignored by git (see the repository
 
 ## Windows v0.7.2 (Tauri 2 + WebView2)
 
-- NSIS installer: `release/starport-0.7.2-windows-x64-setup.exe` — 26,667,058 bytes (about 25.4 MiB)
-  - SHA-256 `2f5b5e2577604b54a71a438a55dc3606d90e41bff71af3fdd2946bfb0249febc`
-- Portable zip: `release/starport-0.7.2-windows-x64-portable.zip` — 27,435,226 bytes (contains `starport.exe` + `LICENSE.txt`)
-  - SHA-256 `4315b099eb62e2a8cb91371af75036ac435c9f9b0aecabb342af1d25b9bff1d4`
-- Built on 2026-12-29 from `platforms/windows` with Tauri 2.13.1; default window 1360×860, minimum 1100×720; requires WebView2 Runtime.
+- NSIS installer: `release/starport-0.7.2-windows-x64-setup.exe` — 27,193,233 bytes (about 25.9 MiB)
+  - SHA-256 `d73c2317b8e2e8d1cee640f3d599f60881e4dc40660f5f29e7afc658ee56bc89`
+- Portable zip: `release/starport-0.7.2-windows-x64-portable.zip` — 28,227,652 bytes (contains `starport.exe` + `LICENSE.txt`)
+  - SHA-256 `18655e4187c0fec3c03a054923657de6543844a5272e5ea4559ffd32d6a8a366`
+- Built on 2027-01-01 from `platforms/windows` with Tauri 2.13.1; default window 1360×860, minimum 1100×720; requires WebView2 Runtime. This rebuild includes the native game tools: read-only `Game.log` 航行日志 (sessions, route events, vehicles, loadout/claims) and 游戏汉化 (42Kit full / both / half / original download, validation, backup, injection into `global.ini` + `user.cfg` with restore).
 - Published as GitHub Release assets on <https://github.com/Flanchan-Tech/Starport/releases/tag/v0.7.2>; `.sha256` files are attached too.
 - **Unsigned**: neither the installer nor `starport.exe` has a code-signing certificate. SmartScreen may warn about an unknown publisher; verify SHA-256 before running.
 - Build from source:

@@ -1,0 +1,92 @@
+{
+  "generatedAt": "2027-01-01T02:48:14.305Z",
+  "base": "http://127.0.0.1:5173",
+  "checks": [
+    {
+      "name": "Windows game group stays hidden in the web sidebar",
+      "pass": true,
+      "detail": "星港 STARPORT · ORIGIN UI 搜索星港… Ctrl K 导航 首页 舰船 配装 资料库 我的机库 工具 蓝图制造台 贸易行情 贸易航线 采矿求解 UEX 物品图鉴 外观与设置 本地数据 · 离线可用 星港 STARPORT v0.7.2 桌面布局 · Web"
+    },
+    {
+      "name": "Web sidebar still labels itself as web layout",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "/logbook route renders the game-tool page",
+      "pass": true,
+      "detail": "\"航行日志\""
+    },
+    {
+      "name": "/logbook shows the Windows-only fallback",
+      "pass": true,
+      "detail": "仅 Windows 桌面版支持 航行日志需要读取本机安装的《星际公民》Game.log，只在 Windows 桌面版中提供。手机与网页版不会读取本机文件。 回到首页"
+    },
+    {
+      "name": "/logbook does not render native-only controls in web",
+      "pass": true,
+      "detail": "gt-install=0"
+    },
+    {
+      "name": "/logbook has no horizontal overflow in a desktop browser",
+      "pass": true,
+      "detail": "sw=1440 cw=1440"
+    },
+    {
+      "name": "/localization route renders the game-tool page",
+      "pass": true,
+      "detail": "\"游戏汉化\""
+    },
+    {
+      "name": "/localization shows the Windows-only fallback",
+      "pass": true,
+      "detail": "仅 Windows 桌面版支持 游戏汉化注入需要写入本机《星际公民》安装目录（global.ini 与 user.cfg），只在 Windows 桌面版中提供。 回到首页"
+    },
+    {
+      "name": "/localization does not render native-only controls in web",
+      "pass": true,
+      "detail": "gt-install=0"
+    },
+    {
+      "name": "/localization has no horizontal overflow in a desktop browser",
+      "pass": true,
+      "detail": "sw=1440 cw=1440"
+    },
+    {
+      "name": "Mobile fallback for game tools keeps its heading",
+      "pass": true,
+      "detail": "\"航行日志\""
+    },
+    {
+      "name": "Mobile fallback explains the Windows-only requirement",
+      "pass": true,
+      "detail": "仅 Windows 桌面版支持 航行日志需要读取本机安装的《星际公民》Game.log，只在 Windows 桌面版中提供。手机与网页版不会读取本机文件。 回到首页"
+    },
+    {
+      "name": "Mobile fallback has no horizontal overflow",
+      "pass": true,
+      "detail": "sw=390 cw=390"
+    },
+    {
+      "name": "Mobile fallback hides the desktop sidebar and keeps the bottom bar",
+      "pass": true,
+      "detail": "{\"sidebar\":0,\"tabs\":5}"
+    },
+    {
+      "name": "Mobile localization fallback loads without overflow",
+      "pass": true,
+      "detail": "{\"title\":\"游戏汉化\",\"sw\":390,\"cw\":390}"
+    },
+    {
+      "name": "No JavaScript errors were logged",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0
+  }
+}

@@ -26,6 +26,8 @@ import { MiningPage } from "./pages/MiningPage";
 import { MePage } from "./pages/MePage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { SearchPage } from "./pages/SearchPage";
+import { GameLogPage } from "./pages/GameLogPage";
+import { LocalizationPage } from "./pages/LocalizationPage";
 import { isTauriDesktop, openExternal } from "./lib/platform";
 
 function ScrollToTop() {
@@ -187,6 +189,8 @@ export default function App() {
                   <Route path="/me" element={<MePage />} />
                   <Route path="/settings" element={<SettingsPage />} />
                   <Route path="/search" element={<SearchPage />} />
+                  <Route path="/logbook" element={<GameLogPage />} />
+                  <Route path="/localization" element={<LocalizationPage />} />
                   <Route path="*" element={<NotFoundPage />} />
                 </Route>
               </Routes>

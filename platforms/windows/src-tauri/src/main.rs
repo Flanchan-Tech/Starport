@@ -6,6 +6,10 @@ use std::time::Duration;
 use base64::Engine as _;
 use serde::Serialize;
 
+mod game;
+mod localization;
+mod util;
+
 #[derive(Serialize)]
 struct HttpResponse {
     status: u16,
@@ -104,7 +108,16 @@ fn open_external(url: String) -> Result<(), String> {
 
 fn main() {
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![http_request, open_external])
+        .invoke_handler(tauri::generate_handler![
+            http_request,
+            open_external,
+            game::detect_game_installations,
+            game::inspect_game_installation,
+            game::analyze_game_log,
+            localization::get_localization_state,
+            localization::install_localization,
+            localization::restore_localization_backup
+        ])
         .run(tauri::generate_context!())
         .expect("error while running Starport");
 }

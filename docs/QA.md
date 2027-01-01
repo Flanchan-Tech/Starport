@@ -290,7 +290,7 @@
 - **采矿求解（v0.7.0）**：单激光头、最多 3 个模块槽、最多 1 个装置；破岩为社区线性模型（非 CIG 官方）；没有 RS 信号表、矿点分布、精炼厂、多激光头/多船员、充能与热过程；参考造价缺失时显示 `≥`。详见 `docs/findings/mining.md`。
 - **首页路线图与众筹数据（v0.7.2）**：路线图首次无缓存需下载约 866 KB 官方看板，之后 6 小时本地缓存；多数 feature 名称保持英文，状态标签翻译；命中 42Kit 译名的条目会跟随中文。众筹统计来自 Star Citizen Wiki API 日级快照，非 RSI 实时到账；下一里程碑按下一整数 1 亿美元计算，是展示口径而非官方 stretch goal。无缓存且网络失败时显示可重试占位，不编造数据。
 - **蓝图制造台**：品质快照 `4.10.3-LIVE.13165946`；3 张 Aztalan 护腿含组合槽（ASPECTS）不支持模拟；电源段数（additive pips）因 API 没有增减量只显示说明；护甲减伤、量子燃料消耗与部分属性暂无基础值映射，仅显示倍率；武器后坐力基础值以 100% 归一化。Q500 归一、跨槽位因子相乘、混装加权平均与“成品综合品质”为社区拆解/规划估算（见 `docs/DATA_SOURCES.md` 第 7 节），最终以游戏内制造机为准；制造台数据不参与 erkul 自动更新。
-- 旧版 `tests/webview-cdp-test.mjs`（首页/舰船/详情/配装/资料库/UEX 基线巡检）已同步改为点击「图鉴」进入资料库，再点击 UEX 入口进入分类卡；v0.7.2 的功能验收以 `tests/qa-game-zh-v071.mjs`、`tests/webview-cdp-game-zh-v071.mjs`、`tests/qa-craft-v06.mjs`、`tests/qa-loadout-v06.mjs`、`tests/qa-wikelo-v061.mjs`、`tests/qa-loadout-v062.mjs`、`tests/qa-trade-mining-v070.mjs`、`tests/webview-cdp-v06.mjs`、`tests/webview-cdp-loadout-v062.mjs`、`tests/webview-cdp-trade-mining-v070.mjs`、`tests/qa-profile-i18n.mjs`、`tests/webview-cdp-profile.mjs`、`tests/qa-home-v04.mjs`、`tests/qa-home-feeds-v072.mjs`、`tests/webview-cdp-home.mjs`、`tests/qa-calculator.mjs`、`tests/webview-cdp-calculator.mjs`、`tests/qa-desktop-layout.mjs` 和 `tests/smoke.mjs` 为准。
+- 旧版 `tests/webview-cdp-test.mjs`（首页/舰船/详情/配装/资料库/UEX 基线巡检）已同步改为点击「图鉴」进入资料库，再点击 UEX 入口进入分类卡；v0.7.2 的功能验收以 `tests/qa-game-zh-v071.mjs`、`tests/webview-cdp-game-zh-v071.mjs`、`tests/qa-craft-v06.mjs`、`tests/qa-loadout-v06.mjs`、`tests/qa-wikelo-v061.mjs`、`tests/qa-loadout-v062.mjs`、`tests/qa-trade-mining-v070.mjs`、`tests/webview-cdp-v06.mjs`、`tests/webview-cdp-loadout-v062.mjs`、`tests/webview-cdp-trade-mining-v070.mjs`、`tests/qa-profile-i18n.mjs`、`tests/webview-cdp-profile.mjs`、`tests/qa-home-v04.mjs`、`tests/qa-home-feeds-v072.mjs`、`tests/webview-cdp-home.mjs`、`tests/qa-calculator.mjs`、`tests/webview-cdp-calculator.mjs`、`tests/qa-desktop-layout.mjs`、`tests/qa-windows-game-tools.mjs` 和 `tests/smoke.mjs` 为准。
 
 ## 5. Windows 桌面版验证（Tauri 2 + WebView2，2026-12-29）
 
@@ -299,11 +299,11 @@
 - 工具链：Rust `1.101.0`（stable-x86_64-pc-windows-msvc）、Tauri CLI `2.13.1`、WebView2 Runtime `159.0.4402.78`、Node 24；Rust 依赖通过 sparse 镜像下载（`rsproxy.cn`），只影响本机构建环境，不写入仓库。
 - `cargo check` 通过；`platforms/windows` 下 `npm run build`（即 `tauri build`）成功，Rust release 编译约 6 分钟（首次），NSIS 打包成功。
 - 产物：
-  - `platforms/windows/src-tauri/target/release/starport.exe`（35,188,224 字节）
-  - `platforms/windows/src-tauri/target/release/bundle/nsis/Starport_0.7.2_x64-setup.exe`（26,667,058 字节，约 25.4 MiB）
+  - `platforms/windows/src-tauri/target/release/starport.exe`（37,446,656 字节）
+  - `platforms/windows/src-tauri/target/release/bundle/nsis/Starport_0.7.2_x64-setup.exe`（27,193,233 字节，约 25.9 MiB）
 - 本地发布副本（不提交）：
-  - `release/starport-0.7.2-windows-x64-setup.exe`，SHA-256 `2f5b5e2577604b54a71a438a55dc3606d90e41bff71af3fdd2946bfb0249febc`
-  - `release/starport-0.7.2-windows-x64-portable.zip`（27,435,226 字节），SHA-256 `4315b099eb62e2a8cb91371af75036ac435c9f9b0aecabb342af1d25b9bff1d4`
+  - `release/starport-0.7.2-windows-x64-setup.exe`，SHA-256 `d73c2317b8e2e8d1cee640f3d599f60881e4dc40660f5f29e7afc658ee56bc89`
+  - `release/starport-0.7.2-windows-x64-portable.zip`（28,227,652 字节），SHA-256 `18655e4187c0fec3c03a054923657de6543844a5272e5ea4559ffd32d6a8a366`
 
 ### 5.2 Web 端桌面布局回归（`tests/qa-desktop-layout.mjs`）
 
@@ -325,4 +325,32 @@
 - 端到端：`/#/ships` 经侧边栏点击进入，显示 18 张舰船卡片；`Ctrl+K` 打开 `/#/search`（搜索星港）；`/#/settings` 显示「星际公民辅助终端 · Windows」与「星港 Windows 桌面版…」文案；`/#/me` 显示「Windows 桌面版 · 完整功能已就绪」。
 - erkul 自动更新：设置页显示「当前已是最新数据（erkul 5.0.0-LIVE.13486822）」，本地数据已从内置 `13468618` 升级到 `13486822`；说明二进制响应、base64 解码与 raw-deflate 解压在 WebView2 中工作正常。
 - 行情端到端：`/#/market?q=Saldynium` 点击商品，居中弹层加载 1 条终端报价（弧光集团采矿站 045，34,000,000 aUEC/SCU）；无 JS 错误。
-- **已知限制**：UEX 由 Cloudflare 保护，短时间快速连续请求会出现限流/断流；失败时保留缓存并显示可重试错误。测试机由 1280×800 桌面约束，无法显示 1360×860 完整默认窗口尺寸；布局在 1440×900、1100×720 浏览器视口中均验证通过。Windows 构建未做代码签名；Tauri 原生游戏能力尚未实现。
+- **已知限制**：UEX 由 Cloudflare 保护，短时间快速连续请求会出现限流/断流；失败时保留缓存并显示可重试错误。测试机由 1280×800 桌面约束，无法显示 1360×860 完整默认窗口尺寸；布局在 1440×900、1100×720 浏览器视口中均验证通过。Windows 构建未做代码签名；Tauri 原生游戏能力见 5.4。
+
+### 5.4 Windows 原生游戏工具（2027-01-01，`game.rs` / `localization.rs` + WebView2 实测）
+
+**Rust 单元测试**：在 `platforms/windows/src-tauri` 下 `cargo test` **7/7** 通过，覆盖 `Game.log` 会话 / 路线 / 操作解析、载具名称归一、`user.cfg` 语言行替换与注释 / CRLF 保留、汉化文件键值校验、ISO 时间戳换算。
+
+**真实 E 盘只读验证（WebView2 CDP）**：
+
+- 目录检测：识别 `E:\Roberts Space Industries\StarCitizen\LIVE` 与 `PTU`；LIVE `Game.log` 2,014,770 字节；`global.ini` 11,167,371 字节、94,907 键；`user.cfg` 为 `g_language = chinese_(simplified)` / `g_languageAudio = english`。
+- 日志解析：2 个 PU 会话（11:59:37→12:12:38 = 13 分 01 秒；12:48:46→13:34:21 = 45 分 36 秒），合计 58 分 37 秒；5 艘载具（HM6 Auxilia、Liberator、HM6 Centurion、MTC、MDC）；92 条事件：区域通知 4、登舰 16、离舰 16、驾驶控制释放 13、站内交通 7、载具出货 8、载具入库 18、配装调整 2、索赔 4、会话开始 / 结束各 2。两段会话的区域推断均为 `Area18`（只认城市名，不被 `TransportManager_Elevator_*` 干扰）。
+- 当前状态识别：LIVE `global.ini` 的 SHA-256 `de005d55…` 匹配 42Kit 双语汉化（`match=hash`），`user.cfg` 已启用中文，游戏未运行；界面显示「双语汉化 · 已安装 · 已启用」。
+- 测试前后 E 盘 `global.ini` / `user.cfg` / `Game.log` 的 SHA-256 与大小不变（只读）。
+
+**沙盒注入 / 备份 / 恢复（`_qa/game-tools-sandbox/LIVE`：合成 `Game.log` 51 行、占位 `Data.p4k`、带注释与 CRLF 的自定义 `user.cfg`、837,783 字节旧 `global.ini`）**：
+
+| 项目 | 结果 |
+| --- | --- |
+| 四档下载校验 | 完整 10,805,239 字节 SHA `cbc12009…`；双语 11,167,371 字节 SHA `de005d55…`；半汉化 10,778,331 字节 SHA `06b096f2…`；英文原版 11,304,293 字节 SHA `2f95fad1…`；均 94,907 键值、UTF-8 BOM |
+| 缓存复用 | 二次注入半汉化 / 英文原版时 `usedCache=true`（HEAD `Content-Length` 相等）；首次下载 `usedCache=false` 并持续回传进度事件（0%→41%→100%） |
+| `user.cfg` | 保留注释、`r_DisplayInfo`、`r_MotionBlur`、CRLF 与 `g_languageAudio = english`，仅 `g_language` 变为 `chinese_(simplified)` |
+| 备份 | 注入前备份 `global.ini` + `user.cfg` 到应用数据目录 `game-tools\localization\backups\<rootHash>\<timestamp>`，manifest 记录原变体 / 大小 / 哈希 / 语言 |
+| 恢复 | 恢复最近备份后 `global.ini` 与 `user.cfg` 的 SHA-256 与测试前完全一致；同时新增「恢复备份前」快照，可再次还原 |
+| 运行保护 | 以同名测试进程模拟 `StarCitizen.exe` 运行中：`gameRunning=true`，安装与恢复均被拒绝；界面禁用按钮并显示警告 |
+| 合成日志 UI | 2 个 PU 会话（第 2 个显示「日志结束时仍在进行」）、3 艘载具、22 条事件；无 JS 错误 |
+| 最小窗口 | WebView2 模拟 1084×720 视口：侧边栏 `scrollHeight=720 / clientHeight=720`，无横向溢出 |
+
+**浏览器 / 移动端降级（`tests/qa-windows-game-tools.mjs`，结果文件 `docs/qa/windows-game-tools-results.json`）**：**16/16** 通过，0 JS 错误。网页版侧边栏不显示 Windows「游戏」分组；`/logbook`、`/localization` 显示「仅 Windows 桌面版支持」且不渲染原生控件；1440×900 与 390×844 均无横向溢出；移动端保留 5 项底部栏。
+
+**已知限制（界面已明确告知）**：`Game.log` 不包含玩家世界坐标，航行日志只能基于通知 / 频道 / 控制令牌 / 交通 / 配装 / 索赔记录重建事件序列，不能还原连续 2D/3D 轨迹；没有写入日志的行为（如自由飞行、站内步行）不会出现在时间线。会话、区域与载具名称为推断结果；当前会话若日志仍在写入则标记为进行中。注入前必须关闭游戏；启动器校验文件后可能需要重新注入。42Kit 文件以服务器最新版本为准，上游换版后 `approxSize` 与已知哈希只用于提示，注入前始终重新校验。
