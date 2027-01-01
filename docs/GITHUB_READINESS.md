@@ -15,7 +15,7 @@
 - **许可证**：项目原创代码、文档与其他原创内容采用 **CC BY-NC 4.0**，完整文本见 [`LICENSE`](../LICENSE)；根 README、`package.json`、`docs/PROJECT_REFERENCE.md` 与 `docs/THIRD_PARTY_NOTICES.md` 已同步。第三方数据、社区汉化与游戏素材不在此许可范围内。
 - **签名**：`platforms/android/app/build.gradle` 的 release buildType 使用 `signingConfigs.debug`；`assembleRelease` 产出的 `app-release.apk` 由本机 Android debug keystore 签名（证书 DN `C=US, O=Android, CN=Android Debug`，证书 SHA-256 `2d094f9518592578faddfb4d9fd3113190bfe5baa31ffe18b7fdfe7a008e9b61`）。早期演示 keystore 不再被构建引用。
 - **APK 发布**：Release `v0.7.2` 的资产包含 `starport-0.7.2-android.apk`（26,968,986 字节，SHA-256 `79e7b6a17a89eb89b6401b07ddf47dc62ba631de2dc944bec950ce6228d5d30e`）与对应的 `.sha256`。
-- **Windows 发布**：Release `v0.7.2` 增加 `starport-0.7.2-windows-x64-setup.exe`（27,382,352 字节，SHA-256 `77a0d5452fe85dfcae144976f6890071efb29e993163b17f41dd30265dd756a4`）、`starport-0.7.2-windows-x64-portable.zip`（28,518,464 字节，SHA-256 `e6a44196a6a3bc4b7b36ce2e9d2711bd9a14a30c0018e767216883f03262ee0c`）及对应 `.sha256`。2027-01-01 重新构建的 Windows 资产包含原生游戏工具（只读 `Game.log` 航行日志、42Kit 四档汉化下载校验 / 备份注入 / 恢复、`user.cfg` 白名单游戏设置、可自定义全局热键的搜索悬浮窗与舰载娱乐系统迷你浏览器）。Windows 安装包/exe **未做代码签名**。
+- **Windows 发布**：Release `v0.7.2` 增加 `starport-0.7.2-windows-x64-setup.exe`（27,427,796 字节，SHA-256 `c2fc34206c9d27249a1148f6323636aaf5d82a9262b824fb6e768a057096d47e`）、`starport-0.7.2-windows-x64-portable.zip`（28,590,982 字节，SHA-256 `6738b85f42c823f387395a3082aca33f16e67b80960729c5a375b83ceff765b9`）及对应 `.sha256`。2027-01-01 重新构建的 Windows 资产包含原生游戏工具（只读 `Game.log` 航行日志、42Kit 四档汉化下载校验 / 备份注入 / 恢复、`user.cfg` 白名单游戏设置、可自定义全局热键的搜索悬浮窗与舰载娱乐系统迷你浏览器）。Windows 安装包/exe **未做代码签名**。
 - 已添加远程 `origin` 并推送 `main`；仓库简介与 topics 已更新。
 
 ## 仍需处理 / 注意事项

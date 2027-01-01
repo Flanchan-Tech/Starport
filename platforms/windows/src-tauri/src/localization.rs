@@ -789,7 +789,9 @@ fn build_state(app: &AppHandle, root_input: &str) -> Result<LocalizationState, S
 
 #[tauri::command]
 pub async fn get_localization_state(app: AppHandle, root: String) -> Result<LocalizationState, String> {
-    build_state(&app, &root)
+    tauri::async_runtime::spawn_blocking(move || build_state(&app, &root))
+        .await
+        .map_err(|error| format!("读取汉化状态的后台任务失败：{error}"))?
 }
 
 // ---------------------------------------------------------------------------

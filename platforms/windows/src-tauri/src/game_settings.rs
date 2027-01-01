@@ -823,11 +823,26 @@ fn build_state(app: &AppHandle, root_input: &str) -> Result<GameSettingsState, S
 
 #[tauri::command]
 pub async fn get_game_settings(app: AppHandle, root: String) -> Result<GameSettingsState, String> {
+    tauri::async_runtime::spawn_blocking(move || get_game_settings_inner(app, root))
+        .await
+        .map_err(|error| format!("读取游戏设置的后台任务失败：{error}"))?
+}
+
+fn get_game_settings_inner(app: AppHandle, root: String) -> Result<GameSettingsState, String> {
     build_state(&app, &root)
 }
 
 #[tauri::command]
 pub async fn preview_game_settings(
+    root: String,
+    updates: BTreeMap<String, Option<String>>,
+) -> Result<SettingsPreview, String> {
+    tauri::async_runtime::spawn_blocking(move || preview_game_settings_inner(root, updates))
+        .await
+        .map_err(|error| format!("预览游戏设置的后台任务失败：{error}"))?
+}
+
+fn preview_game_settings_inner(
     root: String,
     updates: BTreeMap<String, Option<String>>,
 ) -> Result<SettingsPreview, String> {
@@ -861,6 +876,16 @@ impl Drop for SettingsBusyGuard {
 
 #[tauri::command]
 pub async fn apply_game_settings(
+    app: AppHandle,
+    root: String,
+    updates: BTreeMap<String, Option<String>>,
+) -> Result<SettingsActionResult, String> {
+    tauri::async_runtime::spawn_blocking(move || apply_game_settings_inner(app, root, updates))
+        .await
+        .map_err(|error| format!("应用游戏设置的后台任务失败：{error}"))?
+}
+
+fn apply_game_settings_inner(
     app: AppHandle,
     root: String,
     updates: BTreeMap<String, Option<String>>,
@@ -907,6 +932,18 @@ pub async fn apply_game_settings(
 
 #[tauri::command]
 pub async fn restore_game_settings_backup(
+    app: AppHandle,
+    root: String,
+    backup_id: Option<String>,
+) -> Result<SettingsActionResult, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        restore_game_settings_backup_inner(app, root, backup_id)
+    })
+    .await
+    .map_err(|error| format!("恢复游戏设置的后台任务失败：{error}"))?
+}
+
+fn restore_game_settings_backup_inner(
     app: AppHandle,
     root: String,
     backup_id: Option<String>,

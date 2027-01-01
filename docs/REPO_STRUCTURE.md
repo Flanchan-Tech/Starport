@@ -66,7 +66,7 @@ npm run desktop:dev           # Tauri 开发模式（自动启动根目录 Vite�
 npm run desktop:build         # Tauri release + NSIS 安装包
 npm run test:desktop          # 桌面布局/断点/居中弹层 QA（需 dev server）
 npm run test:game-tools       # 游戏工具 / 悬浮窗 / 设置降级页 QA（需 dev server，23 项）
-cd platforms/windows/src-tauri && cargo test   # Game.log / user.cfg / 设置校验等（12 项）
+cd platforms/windows/src-tauri && cargo test   # Game.log / user.cfg / 设置校验 / 原生进程枚举等（14 项）
 
 node tools/audit_sources.mjs  # 源站健康审计
 python tools/update_game_localization.py
@@ -77,7 +77,7 @@ node tests/qa-game-zh-v071.mjs
 node tests/smoke.mjs
 ```
 
-Windows 端已完成 Rust `cargo check`、`cargo test`（12 项）、release 构建与 NSIS 安装包；原生游戏工具与悬浮功能（游戏目录检测、只读航行日志、42Kit 四档汉化注入 / 备份 / 恢复、`user.cfg` 白名单设置、可自定义全局热键的搜索悬浮窗与舰载娱乐系统）已实现并在 WebView2 与 `_qa` 沙盒验证；运行时验证记录见 [`QA.md`](QA.md)，构建命令见 [`../platforms/windows/README.md`](../platforms/windows/README.md)。
+Windows 端已完成 Rust `cargo check`、`cargo test`（14 项）、release 构建与 NSIS 安装包；原生游戏工具与悬浮功能（游戏目录检测、只读航行日志、42Kit 四档汉化注入 / 备份 / 恢复、`user.cfg` 白名单设置、可自定义全局热键的搜索悬浮窗与舰载娱乐系统）已实现并在 WebView2 与 `_qa` 沙盒验证；游戏工具命令全部后台执行，运行进程检测使用原生 Toolhelp 快照 + 3 秒硬超时；运行时验证记录见 [`QA.md`](QA.md)，构建命令见 [`../platforms/windows/README.md`](../platforms/windows/README.md)。
 
 ## 为什么不把共享 UI 放进 `apps/android`
 

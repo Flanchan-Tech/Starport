@@ -18,7 +18,7 @@ import { GameInstallPicker } from "../components/GameInstallPicker";
 import { useGameInstallations } from "../hooks/useGameInstallations";
 import { classNames } from "../lib/format";
 import { isTauriDesktop } from "../lib/platform";
-import { errorMessage, fmtBytes, fmtDateTime } from "../lib/gameDesktop";
+import { errorMessage, fmtBytes, fmtDateTime, withTimeout } from "../lib/gameDesktop";
 import {
   applyGameSettings,
   getGameSettings,
@@ -143,7 +143,11 @@ export function GameSettingsPage() {
     setLoading(true);
     setError(null);
     try {
-      const next = await getGameSettings(target);
+      const next = await withTimeout(
+        getGameSettings(target),
+        20_000,
+        "读取游戏设置超时（20 秒）。请点击「刷新配置」或稍后重试。",
+      );
       if (requestId !== requestRef.current) return;
       setSettingsState(next);
       setDraft(draftFromState(next));
@@ -473,7 +477,7 @@ export function GameSettingsPage() {
               onRefresh={refreshInstallations}
             />
             {installError && <ErrorNote message={installError} onRetry={refreshInstallations} />}
-            {error && <ErrorNote message={error} />}
+            {error && <ErrorNote message={error} onRetry={() => root && void loadSettings(root)} />}
             {(installLoading || (loading && !settingsState)) && (
               <div className="gt-loading">
                 <Spinner label="正在读取 user.cfg…" />

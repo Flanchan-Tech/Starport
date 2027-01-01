@@ -104,8 +104,8 @@ npm run build:exe      # tauri build --no-bundle
 ## 验证
 
 - 共享前端测试：`npm run typecheck`、`npm run build`、`npm run test:desktop`（浏览器桌面布局回归，25 项）、`npm run test:game-tools`（游戏工具网页 / 移动端降级页，23 项）。
-- Tauri / Rust：`cargo check`、`cargo test`（12 项）、`npm run build`（release + NSIS）。
-- 运行时：Windows 构建产物在本机 WebView2 中启动并验证页面、数据桥与原生游戏工具；真实 `Game.log` 只读解析、四档 42Kit 汉化下载 / 缓存 / 注入 / 恢复、`user.cfg` 白名单设置预览 / 应用 / 恢复与运行保护均在 `_qa` 沙盒验证，E 盘真实游戏文件测试前后不变；用系统级按键注入验证三个全局热键，验证悬浮窗搜索 / 跳转 / 隐藏、娱乐系统双 WebView 导航 / 失焦隐藏工具栏 / 窗口缩放 / 穿透锁 / 保留 Cookie 清缓存 / 关闭销毁 WebView2；测试机无法启动游戏，未在游戏全屏内实测悬浮显示（独占全屏可能遮挡置顶窗口，建议无边框窗口）；详见 [`docs/QA.md`](../../docs/QA.md) 的 Windows 章节 5.4–5.5 与 [`docs/APP_STATUS.md`](../../docs/APP_STATUS.md)。
+- Tauri / Rust：`cargo check`、`cargo test`（14 项）、`npm run build`（release + NSIS）。
+- 运行时：Windows 构建产物在本机 WebView2 中启动并验证页面、数据桥与原生游戏工具；真实 `Game.log` 只读解析、四档 42Kit 汉化下载 / 缓存 / 注入 / 恢复、`user.cfg` 白名单设置预览 / 应用 / 恢复与运行保护均在 `_qa` 沙盒验证，E 盘真实游戏文件测试期间保持只读；用系统级按键注入验证三个全局热键，验证悬浮窗搜索 / 跳转 / 隐藏、娱乐系统双 WebView 导航 / 失焦隐藏工具栏 / 窗口缩放 / 穿透锁 / 保留 Cookie 清缓存 / 关闭销毁 WebView2；游戏工具命令在后台线程执行，进程运行检测改用原生 Toolhelp 快照 + 3 秒硬超时（不依赖 `tasklist` / WMI），前端对目录检测与状态读取设 15–20 秒超时与重试；优化版探针 `detect_game_installations` 平均耗时由约 235 ms 降至约 16 ms，快速切页 / 并发调用无超时；测试机无法启动游戏，未在游戏全屏内实测悬浮显示（独占全屏可能遮挡置顶窗口，建议无边框窗口）；详见 [`docs/QA.md`](../../docs/QA.md) 的 Windows 章节 5.4–5.6 与 [`docs/APP_STATUS.md`](../../docs/APP_STATUS.md)。
 
 ## 许可证
 

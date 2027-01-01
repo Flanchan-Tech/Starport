@@ -379,3 +379,22 @@ export function errorMessage(error: unknown): string {
     return String(error);
   }
 }
+
+/**
+ * Bound a native call so a stalled backend can never leave a game-tool page
+ * spinning forever. The underlying Tauri invocation is not cancelled (the
+ * backend finishes on its own), but its late result is ignored by the caller.
+ */
+export async function withTimeout<T>(promise: Promise<T>, timeoutMs: number, message: string): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error(message)), timeoutMs);
+      }),
+    ]);
+  } finally {
+    if (timer !== undefined) clearTimeout(timer);
+  }
+}

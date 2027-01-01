@@ -200,13 +200,13 @@
 ### Windows 桌面版（v0.7.2）
 
 - 要求 **Windows 10 / 11**，需要系统自带或已安装的 **WebView2 Runtime**（Windows 11 通常自带）；默认窗口 1360×860，最小 1100×720。
-- 推荐安装包：[starport-0.7.2-windows-x64-setup.exe](https://github.com/Flanchan-Tech/Starport/releases/download/v0.7.2/starport-0.7.2-windows-x64-setup.exe)（约 **26.1 MiB**，NSIS 安装程序）。
+- 推荐安装包：[starport-0.7.2-windows-x64-setup.exe](https://github.com/Flanchan-Tech/Starport/releases/download/v0.7.2/starport-0.7.2-windows-x64-setup.exe)（约 **26.2 MiB**，NSIS 安装程序）。
 - 便携版：[starport-0.7.2-windows-x64-portable.zip](https://github.com/Flanchan-Tech/Starport/releases/download/v0.7.2/starport-0.7.2-windows-x64-portable.zip)（解压后直接运行 `starport.exe`）。
 - 下载后可用 SHA-256 校验：
 
 ```text
-77a0d5452fe85dfcae144976f6890071efb29e993163b17f41dd30265dd756a4  starport-0.7.2-windows-x64-setup.exe
-e6a44196a6a3bc4b7b36ce2e9d2711bd9a14a30c0018e767216883f03262ee0c  starport-0.7.2-windows-x64-portable.zip
+c2fc34206c9d27249a1148f6323636aaf5d82a9262b824fb6e768a057096d47e  starport-0.7.2-windows-x64-setup.exe
+6738b85f42c823f387395a3082aca33f16e67b80960729c5a375b83ceff765b9  starport-0.7.2-windows-x64-portable.zip
 ```
 
 - **未签名提示**：当前 Windows 安装包与 exe **没有代码签名**，Windows SmartScreen 可能提示「未知发布者」；请从本仓库 GitHub Releases 下载并核对上方 SHA-256。Windows 端已实现 Android 的全部功能与适合宽屏的桌面布局，并新增原生「航行日志」「游戏汉化」「游戏设置」「全局搜索悬浮窗」与「舰载娱乐系统」（`Game.log` 只读分析；42Kit 下载校验、备份注入、`user.cfg` 维护与恢复；白名单式 `user.cfg` 设置编辑与备份；可自定义全局快捷键的磨玻璃搜索悬浮窗与独立置顶迷你浏览器），详见 [docs/WINDOWS_PLAN.md](docs/WINDOWS_PLAN.md)。
@@ -290,7 +290,7 @@ node tools/audit_sources.mjs
 - ✅ **浏览器 QA**：首页 35/35、首页路线图 / 众筹 11/11、中文游戏映射 29/29、档案与四语 33/33、配装 26/26、制造 21/21、维克洛 21/21、贸易与采矿 35/35、桌面布局 **25/25**、Windows 游戏工具降级页 **23/23** 通过，0 个 JavaScript 错误。
 - ✅ **源站审计**：11/11 端点可达；42Kit 两份源文件哈希与本地记录一致。
 - ✅ **Android**：`assembleRelease` 构建成功，APK Signature Scheme v2 校验通过；已在 Android 16 模拟器与 Xiaomi 13 真机上验证核心页面与原生 WebView 流程。
-- ✅ **Windows**：Rust `cargo check`、`cargo test`（**12/12**）与 Tauri release / NSIS 构建成功；在 WebView2 实际窗口中验证了首页实时数据、侧边导航、`Ctrl+K` 搜索、erkul 自动更新与 UEX 行情弹窗；桌面端完成第二轮美观度调整（240px 侧边栏、主页面移除手机样式顶部栏、搜索/筛选工具栏对齐、三列纵向舰船卡片、2 列行情/数据库卡片）；**原生游戏工具**在真实 `Game.log` 上解析出 2 个 PU 会话 / 5 艘载具 / 92 条事件，在 `_qa` 沙盒完成「完整 / 双语 / 半汉化 / 英文原版」下载校验、缓存复用、注入、备份与字节级恢复，并用运行中的同名进程验证了游戏运行保护；**游戏设置**在沙盒完成 5 项设置预览 / 应用 / 恢复与拒绝非法值；**悬浮窗与娱乐系统**用系统级按键注入验证了三个全局热键、悬浮窗搜索与 Enter 跳转、Esc / 失焦隐藏、娱乐窗口失焦隐藏工具栏、缩放自适应、穿透锁切换、保留 Cookie 的缓存清理与关闭销毁 WebView2；E 盘真实游戏文件在测试前后哈希 / 大小不变；详见 [docs/QA.md](docs/QA.md#windows-桌面版验证)。
+- ✅ **Windows**：Rust `cargo check`、`cargo test`（**14/14**）与 Tauri release / NSIS 构建成功；在 WebView2 实际窗口中验证了首页实时数据、侧边导航、`Ctrl+K` 搜索、erkul 自动更新与 UEX 行情弹窗；桌面端完成第二轮美观度调整（240px 侧边栏、主页面移除手机样式顶部栏、搜索/筛选工具栏对齐、三列纵向舰船卡片、2 列行情/数据库卡片）；**原生游戏工具**在真实 `Game.log` 上解析出 2 个 PU 会话 / 5 艘载具 / 92 条事件，在 `_qa` 沙盒完成「完整 / 双语 / 半汉化 / 英文原版」下载校验、缓存复用、注入、备份与字节级恢复，并用运行中的同名进程验证了游戏运行保护；**游戏设置**在沙盒完成 5 项设置预览 / 应用 / 恢复与拒绝非法值；**悬浮窗与娱乐系统**用系统级按键注入验证了三个全局热键、悬浮窗搜索与 Enter 跳转、Esc / 失焦隐藏、娱乐窗口失焦隐藏工具栏、缩放自适应、穿透锁切换、保留 Cookie 的缓存清理与关闭销毁 WebView2；**游戏工具卡死修复**：目录检测 / 日志解析 / 状态读取全部改为后台线程执行，运行检测改用原生 Toolhelp 进程枚举 + 3 秒硬超时（不依赖 tasklist / WMI），优化版 `detect_game_installations` 平均耗时由约 235 ms 降至约 16 ms，快速切页与并发调用无超时；E 盘真实游戏文件测试期间保持只读，写入测试均在 `_qa` 沙盒完成；详见 [docs/QA.md](docs/QA.md#windows-桌面版验证)。
 - 🧪 **自动化脚本**：`tests/` 下 21 个浏览器 / WebView QA 与冒烟脚本；对应结果记录在 [docs/QA.md](docs/QA.md) 与 [docs/qa/](docs/qa)。
 
 ```powershell

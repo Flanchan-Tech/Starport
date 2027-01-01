@@ -60,6 +60,40 @@
   four variants, cache reuse, byte-identical restore, running-game guard and
   read-only E: hashes; sidebar fits 1100×720 (`scrollHeight=720`).
 
+## Windows game tools hang fix — 2027-01-01
+
+- **Root cause**: `check_game_running()` ran `tasklist.exe …` through
+  `Command::output()` with no timeout. `tasklist.exe` goes through WMI
+  (`framedynos.dll`); when WMI stalled, both `get_localization_state` (async)
+  and `detect_game_installations` never returned. The logbook page's
+  “正在解析 Game.log…” spinner was actually waiting on installation
+  detection. `detect_game_installations`, `inspect_game_installation` and
+  `analyze_game_log` also executed blocking work on the Tauri / WebView2 UI
+  thread, freezing the whole window.
+- **Fix**: replaced the `tasklist` subprocess with native Toolhelp process
+  enumeration (`CreateToolhelp32Snapshot` / `Process32FirstW` /
+  `Process32NextW`) wrapped in a 3-second hard timeout — no WMI, no child
+  process, no redirected pipes. `detect_game_installations`,
+  `inspect_game_installation` and `analyze_game_log` are now `async` commands
+  running through `spawn_blocking`; localization state and game-settings
+  read / preview / apply / restore also run on the blocking pool.
+- Frontend: shared `withTimeout` guard (15 s installation detection and manual
+  folder inspection, 20 s log / localization / settings reads) with retry
+  actions, so a slow backend can no longer leave the game-tool pages spinning
+  forever.
+- Tests: Rust `cargo test` **14/14** (added native process-enumeration and
+  bounded-check tests); `npm run typecheck`; browser fallback **23/23**;
+  desktop layout **25/25**; smoke. On the optimized QA build,
+  `detect_game_installations` average dropped 235 → 16 ms, localization state
+  336 → 106 ms and game-settings state 225 → 15 ms, with zero `tasklist`
+  processes spawned; 100 concurrent / 84 heavy calls and 42 rapid route loads
+  completed with no timeouts. Fake `StarCitizen.exe` guard verified for
+  detection, localization state and settings, with localization injection
+  refused. Production package loaded logbook / localization / settings via
+  real mouse clicks while remaining responsive. Rebuilt release: setup
+  `c2fc3420…` (27,427,796 bytes), portable `6738b85f…` (28,590,982 bytes),
+  `starport.exe` `c3aa952b…` (38,789,120 bytes).
+
 ## Windows game settings, search overlay & entertainment — 2027-01-01
 
 - **游戏设置** (`/game-settings`, Rust `game_settings.rs`): whitelist editing of

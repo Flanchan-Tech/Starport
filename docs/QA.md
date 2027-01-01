@@ -299,11 +299,11 @@
 - 工具链：Rust `1.101.0`（stable-x86_64-pc-windows-msvc）、Tauri CLI `2.13.1`、WebView2 Runtime `159.0.4402.78`、Node 24；Rust 依赖通过 sparse 镜像下载（`rsproxy.cn`），只影响本机构建环境，不写入仓库。
 - `cargo check` 通过；`platforms/windows` 下 `npm run build`（即 `tauri build`）成功，Rust release 编译约 6 分钟（首次），NSIS 打包成功。
 - 产物：
-  - `platforms/windows/src-tauri/target/release/starport.exe`（38,488,576 字节）
-  - `platforms/windows/src-tauri/target/release/bundle/nsis/Starport_0.7.2_x64-setup.exe`（27,382,352 字节，约 26.1 MiB）
+  - `platforms/windows/src-tauri/target/release/starport.exe`（38,789,120 字节）
+  - `platforms/windows/src-tauri/target/release/bundle/nsis/Starport_0.7.2_x64-setup.exe`（27,427,796 字节，约 26.2 MiB）
 - 本地发布副本（不提交）：
-  - `release/starport-0.7.2-windows-x64-setup.exe`，SHA-256 `77a0d5452fe85dfcae144976f6890071efb29e993163b17f41dd30265dd756a4`
-  - `release/starport-0.7.2-windows-x64-portable.zip`（28,518,464 字节），SHA-256 `e6a44196a6a3bc4b7b36ce2e9d2711bd9a14a30c0018e767216883f03262ee0c`
+  - `release/starport-0.7.2-windows-x64-setup.exe`，SHA-256 `c2fc34206c9d27249a1148f6323636aaf5d82a9262b824fb6e768a057096d47e`
+  - `release/starport-0.7.2-windows-x64-portable.zip`（28,590,982 字节），SHA-256 `6738b85f42c823f387395a3082aca33f16e67b80960729c5a375b83ceff765b9`
 
 ### 5.2 Web 端桌面布局回归（`tests/qa-desktop-layout.mjs`）
 
@@ -397,3 +397,43 @@
 **浏览器 / 移动端降级**：`tests/qa-windows-game-tools.mjs` **23/23** 通过，0 JS 错误。网页 / 移动端访问 `/game-settings` 显示「仅 Windows 桌面版支持」；访问 `/overlay` 显示「全局搜索悬浮窗仅在 Windows 桌面版提供」且不渲染结果列表；所有降级页无横向溢出，移动端保留 5 项底部栏。桌面布局回归 **25/25** 通过。
 
 **验证边界与已知限制**：测试机性能不足以启动《星际公民》，**未在游戏全屏内实测悬浮显示**；全部悬浮窗 / 娱乐窗口测试在真实桌面窗口与 WebView2 上进行（系统级按键注入全局热键、真实焦点切换、Win32 缩放与置顶样式检查）。部分游戏的独占全屏会遮挡系统置顶窗口——若悬浮窗或娱乐系统未显示在游戏之上，请在游戏内使用「无边框窗口」或窗口化全屏。`user.cfg` 白名单字段属于社区常用 CVar，不同游戏版本可能忽略个别项（如 `r_SSDO`）或被游戏内设置界面覆盖；本页只修改 `user.cfg` 并明确提示，写入前备份、可恢复、运行中拒绝写入。娱乐系统内嵌真实浏览器，访问的网站遵循其自身条款与隐私政策；Cookie / 缓存保存在本机 WebView2 数据目录，「清缓存」保留 Cookie 与 localStorage。
+
+### 5.6 Windows 游戏工具卡死修复（2027-01-01）
+
+**问题现象**：在 Windows 发布版中打开「航行日志」后，页面停在「正在检测本机安装… / 正在解析 Game.log…」，窗口标题出现「（未响应）」；「游戏汉化」的状态读取也一直停在加载中。被卡住的进程 CPU 几乎不再增长，说明是在等待而不是计算。
+
+**根因**：
+
+- 航行日志挂载时调用同步（主线程）Tauri 命令 `detect_game_installations`；汉化 / 设置状态调用 `get_localization_state` / `get_game_settings`。三者都会先执行 `check_game_running()`。
+- `check_game_running()` 使用 `std::process::Command::new("tasklist")…output()`，**没有超时**。`tasklist.exe` 依赖 WMI（导入 `framedynos.dll`），WMI 繁忙 / 异常时 `tasklist` 可能长时间不返回；本机也曾观察到一次 WMI 查询超过 30 秒。此时同步的日志检测占住 WebView2 UI 线程，整窗未响应；异步的汉化状态请求则卡在同一个 `tasklist` 上，永远等不到返回。
+- 日志页的加载文案 `正在解析 Game.log…` 实际由 `installLoading` 触发，因此卡在目录检测时也会显示这句，容易误判为日志解析问题。
+- 此外 `detect_game_installations` / `inspect_game_installation` / `analyze_game_log` 是同步 Tauri 命令，任何磁盘、目录扫描或日志解析变慢都会冻结 UI。
+
+**修复**：
+
+| 层 | 修改 |
+| --- | --- |
+| `util.rs` | 新增 `process_exists_by_name()`，用 `CreateToolhelp32Snapshot` / `Process32FirstW` / `Process32NextW` 枚举进程（不区分大小写匹配 `StarCitizen.exe`）；`check_game_running()` 在线程中执行并 `recv_timeout(3s)`；不再启动 `tasklist.exe`，不经过 WMI、不创建子进程和重定向管道。 |
+| `game.rs` | `detect_game_installations` / `inspect_game_installation` / `analyze_game_log` 改为 `async` 命令，经 `tauri::async_runtime::spawn_blocking` 执行；目录扫描 / 日志解析不在 UI 线程运行。 |
+| `game_settings.rs` / `localization.rs` | `get_game_settings`、`preview_game_settings`、`apply_game_settings`、`restore_game_settings_backup`、`get_localization_state` 的阻塞文件与进程工作移入 `spawn_blocking`。 |
+| 前端 | `withTimeout`：目录检测 / 手动读取目录 15 秒，日志解析 / 汉化状态 / 游戏设置读取 20 秒；超时显示明确错误与重试（「重新检测」「刷新状态」「刷新配置」「重试」），不再无限转圈。 |
+
+**验证**（2027-01-01，优化版 QA 构建 CDP 实机 + 生产包真实点击）：
+
+| 项目 | 修复前 | 修复后 |
+| --- | --- | --- |
+| `detect_game_installations` 串行 30 次平均 / 最大 | 235 / 394 ms | **16 / 27 ms** |
+| `get_localization_state` 12 次平均 / 最大 | 336 / 366 ms | **106 / 123 ms** |
+| `get_game_settings` 12 次平均 / 最大 | 225 / 259 ms | **15 / 17 ms** |
+| `analyze_game_log` 12 次平均 / 最大 | 137 / 154 ms | 139 / 179 ms |
+| 调用期间 `tasklist.exe` 进程数 | 检测 / 状态读取会创建（约 150 ms / 次） | **始终为 0** |
+
+- 优化版并发压力：20 轮 × 5 并发调用（100 次）、12 轮 × 7 高并发调用（84 次）全部成功，0 超时、0 错误，最大约 171 / 173 ms。
+- 真实路由快速切换 30 轮（航行日志 / 游戏汉化 / 游戏设置 / 首页间重叠切换）：**42/42** 页面加载成功，0 超时，最终无 `.gt-loading` 残留，0 JS 错误。
+- 运行保护：以改名 `ping.exe` 的假 `StarCitizen.exe` 运行时，`detect_game_installations.gameRunning` / `get_localization_state.gameRunning` / `get_game_settings.gameRunning` 均为 `true`；`install_localization` 被拒绝（提示先关闭游戏）；结束后三者恢复 `false`。
+- 现有设置验证脚本（沙盒）：5 项设置预览 / 应用 / 恢复字节级一致、非法值拒绝、运行中拒绝写入、UI 警告显示，`ERRORS 0`；现有汉化沙盒脚本：四档下载缓存、沙盒注入 / 字节级恢复均成功，`ERRORS 0`。
+- 生产包（无 CDP）：真实鼠标依次点击航行日志 / 游戏汉化 / 游戏设置，窗口 `Responding=True`、标题无「未响应」，三页均完整加载；期间 `tasklist=0`；截图见 `_qa/desktop-game/fix-logbook.png`、`fix-localization.png`、`fix-settings.png`（不提交）。
+- 自动化：Rust `cargo test` **14/14**（新增原生进程枚举与有界检查 2 项）；`npm run typecheck` 通过；浏览器降级页 **23/23**、桌面布局 **25/25**、冒烟通过。
+- 构建 / 发布：Windows release + NSIS 重新构建成功；安装包 27,427,796 字节、SHA-256 `c2fc34206c9d27249a1148f6323636aaf5d82a9262b824fb6e768a057096d47e`；便携包 28,590,982 字节、SHA-256 `6738b85f42c823f387395a3082aca33f16e67b80960729c5a375b83ceff765b9`；`starport.exe` 38,789,120 字节、SHA-256 `c3aa952bf2ba6b6c7231931d01a43d7385d9c164adc21aa65b68ed5f844d7282`。
+
+**E 盘数据说明**：本次复测运行 `_qa/tools/verify-gametools-sandbox.mjs` 时，脚本的 `E_DRIVE_UNCHANGED` 输出为 `false`：E 盘 `global.ini` 与 `Game.log` 的 SHA-256 与当日上午 `_qa/tools/e-drive-before.json` 基线不同，但大小、mtime 相同；当前 `global.ini` 仍是 11,167,371 字节，只能按大小识别为「双语汉化」，键值数 90,950（42Kit 标准 `both.ini` 为 94,907），且文件头部不是 INI 起始内容。星港在 E 盘没有备份目录或写入记录，本次修复及所有写入测试均只使用 `_qa/game-tools-sandbox`，无法确认该差异的来源（可能为外部工具 / 启动器 / 备份替换）；未对 E 盘做任何写入或回滚。建议在启动器中校验文件，或在确认备份后通过「游戏汉化」重新注入标准 42Kit 文件。

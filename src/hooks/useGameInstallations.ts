@@ -3,6 +3,7 @@ import {
   detectGameInstallations,
   errorMessage,
   inspectGameInstallation,
+  withTimeout,
   type GameModeInfo,
 } from "../lib/gameDesktop";
 import { isTauriDesktop } from "../lib/platform";
@@ -25,7 +26,11 @@ export function useGameInstallations() {
     }
     setLoading(true);
     try {
-      const result = await detectGameInstallations();
+      const result = await withTimeout(
+        detectGameInstallations(),
+        15_000,
+        "检测游戏目录超时（15 秒）。请点击「重新检测」，或直接粘贴游戏目录后点击「读取目录」。",
+      );
       setInstallations(result.installations);
       setError(
         result.installations.length === 0
@@ -55,7 +60,11 @@ export function useGameInstallations() {
   }, [refresh]);
 
   const selectManual = useCallback(async (input: string) => {
-    const info = await inspectGameInstallation(input.trim());
+    const info = await withTimeout(
+      inspectGameInstallation(input.trim()),
+      15_000,
+      "读取游戏目录超时（15 秒），请确认路径可访问后重试。",
+    );
     setInstallations((previous) => {
       const exists = previous.some((item) => item.root === info.root);
       return exists ? previous.map((item) => (item.root === info.root ? info : item)) : [...previous, info];

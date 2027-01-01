@@ -15,6 +15,7 @@
   - **全局搜索悬浮窗**（`/overlay`）：独立透明、无边框、置顶的 760×640 小窗（`search-overlay`）；深色磨砂半透明面板（渐变 + `backdrop-filter` + 柔和光斑）；输入即搜舰船 / 蓝图 / UEX 物品 / 商品行情 / 任务五个资料库（与 `/search` 共用搜索索引）；↑↓ 选择、Enter 通过 Tauri 事件让主窗口打开详情并隐藏，Esc / 窗口失焦自动隐藏；再次按热键在「已聚焦可见」时切换为隐藏。
   - **舰载娱乐系统**：一个原生无边框置顶窗口（`entertainment`）内含两个 WebView：本地工具栏（`entertainment.html`，独立轻量 Vite 入口）与网页内容（`entertainment-content`，起始页 `public/entertainment-start.html`）。支持自由缩放与网页自适应、失焦自动隐藏顶部控件并让内容铺满、重新聚焦恢复；工具栏含后退 / 前进 / 刷新 / 起始页 / 地址栏 / 清缓存（WebView2 `ClearBrowsingData` 仅 `DISK_CACHE | CACHE_STORAGE`，保留 Cookie / localStorage）/ 鼠标穿透锁（`set_ignore_cursor_events`，锁定时隐藏工具栏）/ 最小化 / 关闭（销毁窗口与 WebView2，重置状态）。内置 Bilibili / YouTube / 哔哩哔哩 FM / Bing / Twitch / 网易云音乐入口，也支持任意 `http(s)` URL；多 WebView 继承主窗口 `additionalBrowserArgs`，避免 WebView2 同一数据目录环境参数不一致导致 `0x8007139F`。
   - **全局快捷键**：`tauri-plugin-global-shortcut` 注册三个可录制组合键（默认 `Ctrl+Shift+Space` 搜索悬浮窗、`Ctrl+Shift+E` 舰载娱乐系统、`Ctrl+Shift+L` 鼠标穿透锁），配置保存在应用数据目录 `game-tools/overlay.json`；保存前校验格式 / 修饰键 / 重复并在注册失败时回滚旧快捷键；启动时自动注册并在失败时显示警告。
+  - **稳定性（2027-01-01 修复）**：游戏运行检测改用 Windows 原生 Toolhelp 快照（`CreateToolhelp32Snapshot` / `Process32FirstW` / `Process32NextW`）并包裹 3 秒硬超时，不调用 `tasklist.exe`（其经 WMI `framedynos.dll`，WMI 繁忙时可能长时间无响应）；目录检测、日志解析、汉化状态读取与 `user.cfg` 设置读取 / 预览 / 应用 / 恢复均在 `spawn_blocking` 后台线程执行，不占用 WebView2 UI 线程。前端对目录检测（15 秒）与状态 / 日志读取（20 秒）设置超时与重试，后端变慢时页面不会再无限转圈。
 - **键盘**：`Ctrl+K` 搜索、`Ctrl+,` 设置、`Esc` 关闭弹层；Windows 另有三个全局热键（见上）。
 - **交付物**：`platforms/windows/src-tauri/target/release/starport.exe` 与 NSIS 安装包 `bundle/nsis/Starport_0.7.2_x64-setup.exe`；本地副本放在 `release/`，二进制不进入 Git。
 - **尚未实现**：更多受支持的 `user.cfg` / 启动参数、日志历史归档与对比、游戏信息置顶小窗（当前舰船 / DPS / 活动）；以及代码签名和自动更新。这些是后续 Native 功能，不影响现有功能使用。
@@ -62,6 +63,7 @@
 | 游戏设置白名单编辑 | ✅ 已交付 | 11 项显示 / 画面 / 分辨率字段；diff 预览、备份、恢复、范围校验、运行中拒绝写入。 |
 | 全局搜索悬浮窗 | ✅ 已交付 | 透明置顶磨砂面板；五资料库搜索；↑↓ / Enter / Esc；可自定义全局热键；失焦隐藏。 |
 | 舰载娱乐系统 | ✅ 已交付 | 独立置顶可缩放迷你浏览器；失焦隐藏顶部控件；鼠标穿透锁；保留 Cookie 清缓存；关闭销毁 WebView2；全局热键可自定义。 |
+| 游戏工具卡死修复 | ✅ 已交付 | 原生 Toolhelp 进程检测 + 3 秒硬超时；游戏工具命令全部后台执行；前端 15–20 秒超时与重试；`cargo test` 14/14。 |
 
 验证边界：测试机性能不足以启动《星际公民》，因此**未在游戏全屏内实测悬浮显示**；已通过系统级按键注入验证全局热键，并在真实 WebView2 窗口中验证置顶 / 透明属性、失焦隐藏工具栏、窗口缩放时网页自适应、鼠标穿透锁、保留 Cookie 清理缓存与关闭销毁 WebView2。部分游戏的独占全屏会遮挡系统置顶窗口，若悬浮窗或娱乐系统未显示在游戏之上，请改用无边框窗口 / 窗口化全屏。
 
@@ -101,7 +103,7 @@ npm run test:game-tools  # 游戏工具网页与移动端降级页（23 项）
 
 # Rust 后端
 cd platforms/windows/src-tauri
-cargo test               # Game.log 解析、user.cfg 编辑、设置校验、文件校验（12 项）
+cargo test               # Game.log 解析、user.cfg 编辑、设置校验、原生进程枚举（14 项）
 ```
 
 ## 推荐下一步

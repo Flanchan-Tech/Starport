@@ -3,7 +3,7 @@
 use std::fs::{self, File};
 use std::io::{Read, Write};
 use std::path::Path;
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use sha2::{Digest, Sha256};
 
@@ -164,24 +164,79 @@ pub fn read_cfg_value(text: &str, key: &str) -> Option<String> {
     None
 }
 
-/// Detect a running Star Citizen game process on Windows. Uses `tasklist`
-/// with a hidden console; if the probe itself fails, the caller is told via
-/// the warning instead of being blocked by a broken environment.
+/// Return whether an executable with this image name is currently running.
+///
+/// Windows' `tasklist.exe` goes through WMI (`framedynos.dll`); when the WMI
+/// service is busy or unhealthy that command can stall for minutes. We use
+/// the native Toolhelp snapshot instead: no WMI, no child process and no
+/// redirected pipes, so there is nothing here that can wait on the network,
+/// a console host or another service.
+#[cfg(windows)]
+pub fn process_exists_by_name(image_name: &str) -> Result<bool, String> {
+    use windows_sys::Win32::Foundation::{CloseHandle, INVALID_HANDLE_VALUE};
+    use windows_sys::Win32::System::Diagnostics::ToolHelp::{
+        CreateToolhelp32Snapshot, Process32FirstW, Process32NextW, PROCESSENTRY32W,
+        TH32CS_SNAPPROCESS,
+    };
+
+    // SAFETY: the snapshot handle is checked for INVALID_HANDLE_VALUE and is
+    // closed before returning. `entry` is initialized by the OS before it is
+    // read, with `dwSize` set to the structure's own size as required.
+    let snapshot = unsafe { CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0) };
+    if snapshot == INVALID_HANDLE_VALUE {
+        return Err(std::io::Error::last_os_error().to_string());
+    }
+
+    let wanted = image_name.trim();
+    let mut entry: PROCESSENTRY32W = unsafe { std::mem::zeroed() };
+    entry.dwSize = std::mem::size_of::<PROCESSENTRY32W>() as u32;
+    let mut found = false;
+    unsafe {
+        let mut has_entry = Process32FirstW(snapshot, &mut entry) != 0;
+        while has_entry {
+            let end = entry
+                .szExeFile
+                .iter()
+                .position(|unit| *unit == 0)
+                .unwrap_or(entry.szExeFile.len());
+            let name = String::from_utf16_lossy(&entry.szExeFile[..end]);
+            if name.eq_ignore_ascii_case(wanted) {
+                found = true;
+                break;
+            }
+            has_entry = Process32NextW(snapshot, &mut entry) != 0;
+        }
+        CloseHandle(snapshot);
+    }
+    Ok(found)
+}
+
+/// Detect a running Star Citizen game process on Windows. The native snapshot
+/// is wrapped in a hard timeout so a pathological system call can never keep
+/// a game-tool page (or a write guard) waiting forever. If the probe fails or
+/// times out the caller is told via the warning instead of being blocked.
 pub fn check_game_running() -> (bool, Option<String>) {
     #[cfg(windows)]
     {
-        use std::os::windows::process::CommandExt;
-        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
-        let output = std::process::Command::new("tasklist")
-            .args(["/FI", "IMAGENAME eq StarCitizen.exe", "/NH", "/FO", "CSV"])
-            .creation_flags(CREATE_NO_WINDOW)
-            .output();
-        match output {
-            Ok(out) => {
-                let text = String::from_utf8_lossy(&out.stdout).to_lowercase();
-                (text.contains("starcitizen.exe"), None)
-            }
-            Err(error) => (false, Some(format!("无法检查游戏进程：{error}"))),
+        let (sender, receiver) = std::sync::mpsc::channel();
+        let spawned = std::thread::Builder::new()
+            .name("starport-process-check".to_string())
+            .spawn(move || {
+                let _ = sender.send(process_exists_by_name("StarCitizen.exe"));
+            });
+        match spawned {
+            Ok(_) => match receiver.recv_timeout(Duration::from_secs(3)) {
+                Ok(Ok(found)) => (found, None),
+                Ok(Err(error)) => (false, Some(format!("无法检查游戏进程：{error}"))),
+                Err(_) => (
+                    false,
+                    Some("检查游戏进程超时（3 秒），本次跳过运行状态检测。".to_string()),
+                ),
+            },
+            Err(error) => (
+                false,
+                Some(format!("无法启动游戏进程检测线程：{error}")),
+            ),
         }
     }
     #[cfg(not(windows))]
@@ -209,5 +264,41 @@ mod tests {
         assert_eq!(read_cfg_value(text, "g_language").as_deref(), Some("chinese_(simplified)"));
         assert_eq!(read_cfg_value(text, "g_languageAudio").as_deref(), Some("english"));
         assert_eq!(read_cfg_value("# g_language = english\n", "g_language"), None);
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn native_process_enumeration_finds_current_process() {
+        let exe = std::env::current_exe().expect("current exe");
+        let name = exe
+            .file_name()
+            .expect("exe file name")
+            .to_string_lossy()
+            .to_string();
+        assert!(
+            process_exists_by_name(&name).expect("native process snapshot"),
+            "current test process {name} should be visible to Toolhelp"
+        );
+        assert!(
+            process_exists_by_name(&name.to_uppercase()).expect("native process snapshot"),
+            "image-name matching should be case-insensitive"
+        );
+        assert!(
+            !process_exists_by_name("starport-does-not-exist-9f3a.exe")
+                .expect("native process snapshot"),
+            "a bogus image name must not match"
+        );
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn game_process_check_is_bounded() {
+        let started = std::time::Instant::now();
+        let (_running, warning) = check_game_running();
+        assert!(
+            started.elapsed() < Duration::from_secs(5),
+            "check_game_running must return within its hard timeout"
+        );
+        assert!(warning.is_none(), "native process check failed: {warning:?}");
     }
 }

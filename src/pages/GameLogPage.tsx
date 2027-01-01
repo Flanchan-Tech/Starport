@@ -35,6 +35,7 @@ import {
   fmtTime,
   portLabel,
   shortHash,
+  withTimeout,
   type GameLogReport,
   type LoadoutChange,
   type TimelineEvent,
@@ -150,7 +151,11 @@ export function GameLogPage() {
     setLoading(true);
     setError(null);
     try {
-      const result = await analyzeGameLog(target);
+      const result = await withTimeout(
+        analyzeGameLog(target),
+        20_000,
+        "解析 Game.log 超时（20 秒）。请点击「重试」；若日志仍在写入或文件过大，请稍候再试。",
+      );
       if (requestId === requestRef.current) setReport(result);
     } catch (caught) {
       if (requestId === requestRef.current) {

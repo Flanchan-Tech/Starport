@@ -216,7 +216,19 @@ fn collect_base(
 }
 
 #[tauri::command]
-pub fn detect_game_installations() -> DetectedInstallations {
+pub async fn detect_game_installations() -> DetectedInstallations {
+    match tauri::async_runtime::spawn_blocking(detect_game_installations_inner).await {
+        Ok(result) => result,
+        Err(error) => DetectedInstallations {
+            game_running: false,
+            running_warning: Some(format!("检测游戏目录的后台任务失败：{error}")),
+            installations: Vec::new(),
+            scanned_roots: Vec::new(),
+        },
+    }
+}
+
+fn detect_game_installations_inner() -> DetectedInstallations {
     let mut found: BTreeMap<String, GameModeInfo> = BTreeMap::new();
     let mut scanned: Vec<String> = Vec::new();
     for letter in b'A'..=b'Z' {
@@ -253,7 +265,13 @@ pub fn detect_game_installations() -> DetectedInstallations {
 
 /// Inspect one user supplied directory (read-only).
 #[tauri::command]
-pub fn inspect_game_installation(root: &str) -> Result<GameModeInfo, String> {
+pub async fn inspect_game_installation(root: String) -> Result<GameModeInfo, String> {
+    tauri::async_runtime::spawn_blocking(move || inspect_game_installation_inner(&root))
+        .await
+        .map_err(|error| format!("检查游戏目录的后台任务失败：{error}"))?
+}
+
+fn inspect_game_installation_inner(root: &str) -> Result<GameModeInfo, String> {
     let dir = resolve_game_root(root)?;
     build_mode_info(&dir)
 }
@@ -1498,7 +1516,13 @@ fn log_notes() -> Vec<String> {
 
 /// Read and analyze `<root>/Game.log` (read-only).
 #[tauri::command]
-pub fn analyze_game_log(root: &str) -> Result<GameLogReport, String> {
+pub async fn analyze_game_log(root: String) -> Result<GameLogReport, String> {
+    tauri::async_runtime::spawn_blocking(move || analyze_game_log_inner(&root))
+        .await
+        .map_err(|error| format!("解析 Game.log 的后台任务失败：{error}"))?
+}
+
+fn analyze_game_log_inner(root: &str) -> Result<GameLogReport, String> {
     let dir = resolve_game_root(root)?;
     let log_path = dir.join("Game.log");
     let meta = fs::metadata(&log_path)
