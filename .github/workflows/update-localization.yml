@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: _research/42kit
           key: 42kit-global-${{ hashFiles('src/i18n/game-zh.source.json') }}
